@@ -223,6 +223,38 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .brand span{color:var(--acc)}
 .wplink{border:0;background:none;padding:0;min-height:32px;margin-top:2px;font-size:14px;font-weight:600;color:var(--acc)}
 .wph{font-size:20px;margin:22px 4px 6px}
+.floor{margin-top:16px;padding:20px 18px 16px;border-radius:28px}
+.fhead{font-size:clamp(32px,8.5vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.fhead span{color:var(--acc)}
+.floor.done .fhead span{color:#E8875A}
+.fsub{margin:8px 0 4px;font-size:15px;color:var(--mute)}
+.fsub b{color:var(--ink)}
+.fchart{position:relative;margin:10px -4px 4px}
+.fchart svg{display:block;width:100%;height:auto;overflow:visible}
+.fchart .grid{stroke:var(--line);stroke-width:1}
+.fchart .gl{fill:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.fchart .flr{stroke:var(--ink);stroke-width:2;opacity:.55}
+.fchart .flrl{fill:var(--ink);font-size:11px;font-weight:700;opacity:.7}
+.fchart .ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fchart .ar{fill:var(--acc);opacity:.09}
+.fchart .pt{fill:var(--acc);stroke:light-dark(#fff,#14302B);stroke-width:2}
+.fchart .vl{fill:var(--ink);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.fchart .xh{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.fchart .hit{fill:transparent}
+.ftip{position:absolute;pointer-events:none;transform:translate(-50%,-100%);margin-top:-10px;padding:6px 10px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap}
+.fempty{padding:26px 8px;text-align:center;color:var(--mute);font-size:15px}
+.fin{display:grid;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.finl{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px;font-size:15px}
+.finl span{color:var(--mute);font-size:14px}
+.fdial{margin-top:0}
+.fsave{min-height:48px;border:0;border-radius:999px;background:var(--acc);color:var(--accink);font-size:16px;font-weight:700}
+.fhow{margin-top:12px}.fhint{margin:4px 0 6px;font-size:13px;color:var(--mute);line-height:1.45}
+.ftable{margin:8px 4px 0;font-size:14px}
+.ftable summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:36px;display:flex;align-items:center}
+.ftable ul{list-style:none;margin:4px 0 0;padding:0}
+.ftable li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;border-top:1px solid var(--line)}
+.ftable li b{font-variant-numeric:tabular-nums}
+.ftable li button{min-height:32px;padding:0 12px;font-size:13px;color:var(--mute)}
 .wpi{font-size:14px;color:var(--mute);margin:0 4px 12px}
 .wplan{border-radius:24px;background:var(--glass);border:1px solid var(--edge);padding:4px 12px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 .wplan details{border-bottom:1px solid var(--line)}
@@ -492,6 +524,25 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
  <div class="wrap narrow">
   <div class="dayline">Dein Fortschritt</div>
   <h1>Kalender</h1>
+  <section class="floor glass" id="floor" aria-labelledby="fHead">
+   <h2 class="fhead" id="fHead">Das ist Bodenlos<span aria-hidden="true">.</span></h2>
+   <p class="fsub" id="fSub"></p>
+   <div class="fchart" id="fChart"></div>
+   <div class="fin">
+    <div class="finl"><b>Heute messen</b><span id="fDate"></span></div>
+    <div class="dialbox fdial">
+     <span class="dl2" id="fdL">Abstand</span>
+     <div class="dial" id="fdial" role="slider" tabindex="0" aria-labelledby="fdL" aria-valuemin="-10" aria-valuemax="50" aria-valuenow="15" aria-valuetext="15 Zentimeter über dem Boden">
+      <div class="dpill" aria-hidden="true"></div>
+      <div class="dtrack" id="ftrack"></div>
+     </div>
+     <span class="du">cm</span>
+    </div>
+    <button type="button" class="fsave" id="fSave">Speichern</button>
+   </div>
+   <details class="ftable fhow"><summary>So misst du richtig</summary><p class="fhint">Kurz warm machen, Füße zusammen, Knie gestreckt, langsam vorbeugen. Dann mit dem Zollstock den Abstand zwischen Fingerspitzen und Boden messen. Kommst du weiter als bis zum Boden, wähle einen Wert unter 0. Am besten einmal pro Woche, immer zur gleichen Tageszeit.</p></details>
+   <details class="ftable"><summary>Alle Messungen</summary><ul id="fList"></ul></details>
+  </section>
   <h2 class="wph">Dein Wochenplan</h2>
   <p class="wpi">Jeder Tag hat einen Schwerpunkt. So bekommt jede Muskelgruppe ihren Reiz und danach Zeit zur Erholung. Tippe auf einen Tag für die Erklärung.</p>
   <div class="wplan" id="wplan"></div>
@@ -1160,7 +1211,7 @@ $('archQ').oninput=ev=>{archQ=ev.target.value;renderCards()};
 /* ---------- tabs ---------- */
 function showTab(t,noScroll){for(const v of document.querySelectorAll('.view'))v.hidden=v.dataset.view!==t;
  for(const b of document.querySelectorAll('.tabbar button'))b.toggleAttribute('aria-current',b.dataset.tab===t),b.dataset.tab===t&&b.setAttribute('aria-current','page');
- if(!noScroll)scrollTo({top:0});if(t==='arch')renderCards();if(t==='cal')renderWeek()}
+ if(!noScroll)scrollTo({top:0});if(t==='arch')renderCards();if(t==='cal'){renderWeek();renderFloor()}}
 document.querySelector('.tabbar').onclick=ev=>{const b=ev.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)};
 
 /* ---------- add / edit exercises ---------- */
@@ -1379,13 +1430,85 @@ function renderWeek(){
 $('mPrev').onclick=()=>{mOff--;renderWeek()};
 $('mNext').onclick=()=>{if(mOff<0){mOff++;renderWeek()}};
 
+/* ---------- Bodenziel: Finger-Boden-Abstand ---------- */
+let floorD=ls.get('floor',{}),floorDb=null;
+const FMIN=-10,FMAX=50,ftr=$('ftrack');
+const cmTxt=v=>(v<0?'−'+(-v):String(v));
+ftr.innerHTML=Array.from({length:FMAX-FMIN+1},(_,i)=>'<span data-v="'+(FMIN+i)+'">'+cmTxt(FMIN+i)+'</span>').join('');
+let fV=15,fLock=false,fLT=null;
+function fList(){return Object.keys(floorD).sort().map(k=>({k,cm:+floorD[k].cm}))}
+function fPaint(v){fV=v;const d=$('fdial');d.setAttribute('aria-valuenow',v);d.setAttribute('aria-valuetext',v<0?(-v)+' Zentimeter unter dem Boden':v===0?'Boden berührt':v+' Zentimeter über dem Boden');for(const sp of ftr.children)sp.classList.toggle('on',+sp.dataset.v===v)}
+function fSet(v,jump){v=Math.max(FMIN,Math.min(FMAX,v));fPaint(v);const el=ftr.children[v-FMIN];if(!el||!ftr.clientWidth)return;fLock=true;clearTimeout(fLT);fLT=setTimeout(()=>fLock=false,jump?60:400);ftr.scrollTo({left:el.offsetLeft-(ftr.clientWidth-el.offsetWidth)/2,behavior:jump||reduce?'auto':'smooth'})}
+function fFromScroll(){const c=ftr.scrollLeft+ftr.clientWidth/2;let best=fV,bd=1e9;for(const sp of ftr.children){const d=Math.abs(sp.offsetLeft+sp.offsetWidth/2-c);if(d<bd){bd=d;best=+sp.dataset.v}}return best}
+ftr.addEventListener('scroll',()=>{if(fLock)return;const v=fFromScroll();if(v!==fV){fPaint(v);try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}}},{passive:true});
+ftr.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ev.preventDefault();ftr.scrollLeft+=ev.deltaY}},{passive:false});
+let fdx=null,fdl=0,fmv=0;
+ftr.addEventListener('pointerdown',ev=>{if(ev.pointerType==='touch')return;fdx=ev.clientX;fdl=ftr.scrollLeft;fmv=0;ftr.classList.add('drag');ftr.setPointerCapture(ev.pointerId)});
+ftr.addEventListener('pointermove',ev=>{if(fdx===null)return;fmv=Math.max(fmv,Math.abs(ev.clientX-fdx));ftr.scrollLeft=fdl-(ev.clientX-fdx)});
+const fEnd=ev=>{if(fdx===null)return;fdx=null;ftr.classList.remove('drag');const t=ev.target.closest&&ev.target.closest('[data-v]');fSet(fmv<5&&t?+t.dataset.v:fFromScroll())};
+ftr.addEventListener('pointerup',fEnd);ftr.addEventListener('pointercancel',fEnd);
+$('fdial').addEventListener('keydown',ev=>{const st={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[ev.key];if(!st)return;ev.preventDefault();fSet(fV+st)});
+const fDate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const fFmt=(k,long)=>fDate(k).toLocaleDateString('de-DE',long?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'short'});
+$('fSave').onclick=()=>{const k=todayKey();const doc={date:k,cm:fV};floorD[k]=doc;ls.set('floor',floorD);
+ if(floorDb)writing=writing.then(()=>floorDb.db.doc(floorDb.path+'/'+k).set(doc)).catch(()=>{});
+ $('fSave').textContent='Gespeichert ✓';setTimeout(()=>$('fSave').textContent='Speichern',1600);renderFloor()};
+$('fList').onclick=ev=>{const k=ev.target.dataset&&ev.target.dataset.fdel;if(!k)return;
+ if(ev.target.dataset.arm!=='1'){ev.target.dataset.arm='1';ev.target.textContent='Wirklich löschen?';return}
+ delete floorD[k];ls.set('floor',floorD);if(floorDb)writing=writing.then(()=>floorDb.db.doc(floorDb.path+'/'+k).delete()).catch(()=>{});renderFloor()};
+function renderFloor(){
+ const L=fList(),last=L[L.length-1],first=L[0];const done=!!last&&last.cm<=0;
+ $('floor').classList.toggle('done',done);
+ $('fHead').innerHTML=(done?'Das ist nicht mehr Bodenlos':'Das ist Bodenlos')+'<span aria-hidden="true">.</span>';
+ $('fDate').textContent=fFmt(todayKey(),true);
+ const best=L.length?Math.min(...L.map(x=>x.cm)):null;
+ $('fSub').innerHTML=!L.length?'Bis deine Fingerspitzen den Boden berühren. Trag unten deine erste Messung ein.':
+  done?'Am <b>'+fFmt((L.find(x=>x.cm<=0)||last).k)+'</b> hast du den Boden berührt. Glückwunsch! Nächstes Ziel: die ganze Handfläche.':
+  'Noch <b>'+last.cm+' cm</b> bis zum Boden'+(L.length>1?' · <b>'+(first.cm-last.cm>0?(first.cm-last.cm)+' cm':'0 cm')+'</b> geschafft seit '+fFmt(first.k):'');
+ // chart
+ const box=$('fChart');
+ if(!L.length){box.innerHTML='<div class="fempty">Hier entsteht dein Verlauf bis zum Boden.</div>';}
+ else{
+  const W=340,H=180,pl=30,pr=34,pt=16,pb=26;
+  const t0=fDate(first.k).getTime(),t1=fDate(last.k).getTime();const span=Math.max(t1-t0,6*864e5);
+  const hi=Math.max(5,Math.ceil((Math.max(...L.map(x=>x.cm))+2)/5)*5),lo=Math.min(0,Math.floor(Math.min(...L.map(x=>x.cm))/5)*5);
+  const X=k=>pl+((fDate(k).getTime()-t0)/span)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let g='';const step=hi-lo>30?10:5;
+  for(let v=lo;v<=hi;v+=step){if(v===0)continue;g+='<line class="grid" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="gl" x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+cmTxt(v)+'</text>'}
+  g+='<line class="flr" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/><text class="flrl" x="'+(pl-6)+'" y="'+(Y(0)+4)+'" text-anchor="end">0</text><text class="flrl" x="'+(W-pr+4)+'" y="'+(Y(0)+4)+'">Boden</text>';
+  const pts=L.map(x=>[X(x.k),Y(x.cm)]);
+  const d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+  if(pts.length>1)g+='<path class="ar" d="'+d+'L'+pts[pts.length-1][0].toFixed(1)+' '+Y(0)+'L'+pts[0][0].toFixed(1)+' '+Y(0)+'Z"/><path class="ln" d="'+d+'"/>';
+  g+=pts.map(q=>'<circle class="pt" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="4.5"/>').join('');
+  const lp=pts[pts.length-1],nearF=Math.abs(lp[1]-Y(0))<14;g+='<text class="vl" x="'+(nearF?lp[0]-8:lp[0]+8)+'" y="'+(nearF?lp[1]-12:lp[1]-8)+'"'+(nearF?' text-anchor="end"':'')+'>'+(last.cm===0?'Boden!':cmTxt(last.cm)+' cm')+'</text>';
+  g+='<text class="gl" x="'+pl+'" y="'+(H-6)+'">'+fFmt(first.k)+'</text>'+(L.length>1?'<text class="gl" x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">'+fFmt(last.k)+'</text>':'');
+  g+='<line class="xh" id="fxh" y1="'+pt+'" y2="'+(H-pb)+'" visibility="hidden"/>';
+  g+=L.map((x,i)=>{const a=i?(pts[i-1][0]+pts[i][0])/2:pl,b=i<L.length-1?(pts[i][0]+pts[i+1][0])/2:W-pr+20;return '<rect class="hit" data-i="'+i+'" x="'+a+'" y="0" width="'+Math.max(8,b-a)+'" height="'+H+'"/>'}).join('');
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf Finger-Boden-Abstand: '+L.length+' Messungen, zuletzt '+cmTxt(last.cm)+' Zentimeter">'+g+'</svg><div class="ftip" id="ftip" hidden></div>';
+  const svg=box.querySelector('svg'),tip=$('ftip'),xh=$('fxh');
+  const show=i=>{const q=pts[i],r=svg.getBoundingClientRect(),sc=r.width/W;xh.setAttribute('x1',q[0]);xh.setAttribute('x2',q[0]);xh.setAttribute('visibility','visible');
+   tip.hidden=false;tip.textContent=fFmt(L[i].k)+': '+(L[i].cm<=0?(L[i].cm<0?cmTxt(L[i].cm)+' cm, unter dem Boden':'Boden berührt'):L[i].cm+' cm');tip.style.left=(q[0]*sc)+'px';tip.style.top=(q[1]*sc)+'px'};
+  svg.addEventListener('pointermove',ev=>{const t=ev.target.closest('.hit');if(t)show(+t.dataset.i)});
+  svg.addEventListener('pointerleave',()=>{tip.hidden=true;xh.setAttribute('visibility','hidden')});
+ }
+ $('fList').innerHTML=L.slice().reverse().map(x=>'<li><span>'+fFmt(x.k,true)+'</span><b>'+(x.cm<=0?(x.cm<0?cmTxt(x.cm)+' cm':'Boden'):x.cm+' cm')+'</b><button type="button" data-fdel="'+x.k+'">Löschen</button></li>').join('')||'<li><span>Noch keine Messung</span></li>';
+ if(!fTouched)fSet(floorD[todayKey()]?+floorD[todayKey()].cm:last?last.cm:15,true);
+}
+let fTouched=false;for(const ev of ['pointerdown','touchstart','wheel','keydown'])$('fdial').addEventListener(ev,()=>{fTouched=true},{passive:true});
+function syncFloor(db,uid){const path='data/users/'+uid+'/lists/floor';let first=true;
+ db.collection(path).onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+  const remote={};snap.docs.forEach(d=>{const v=d.data();if(v&&typeof v.date==='string'&&isFinite(+v.cm))remote[v.date]={date:v.date,cm:+v.cm}});
+  if(first){first=false;floorDb={db,path};for(const k in floorD)if(!remote[k]){remote[k]=floorD[k];writing=writing.then(()=>db.doc(path+'/'+k).set(floorD[k])).catch(()=>{})}}
+  floorD=remote;ls.set('floor',floorD);renderFloor()},()=>{})}
+renderFloor();
+
 /* db: one private document per day */
 (async()=>{
  const timer=setTimeout(()=>{if(!loaded)$('saveNote').textContent='Fortschritt wird in diesem Browser gespeichert.'},10000);
  try{
   const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
   if(!db||!user){clearTimeout(timer);$('saveNote').textContent='Fortschritt wird in diesem Browser gespeichert.';return}
-  uid=await user.id();dbRef=db;syncEx(db,uid);
+  uid=await user.id();dbRef=db;syncEx(db,uid);syncFloor(db,uid);
   db.collection('data/users/'+uid).onSnapshot(snap=>{
    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
    clearTimeout(timer);
