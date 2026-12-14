@@ -223,11 +223,12 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .brand span{color:var(--acc)}
 .wplink{border:0;background:none;padding:0;min-height:32px;margin-top:2px;font-size:14px;font-weight:600;color:var(--acc)}
 .wph{font-size:20px;margin:22px 4px 6px}
-.floor{margin-top:16px;padding:20px 18px 16px;border-radius:28px}
-.fhead{font-size:clamp(32px,8.5vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.floor{margin-top:16px;padding:14px 16px 14px;border-radius:28px}
+.fhead{margin-top:4px;font-size:clamp(46px,13vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .fhead span{color:var(--acc)}
-.floor.done .fhead span{color:#E8875A}
-.fsub{margin:8px 0 4px;font-size:15px;color:var(--mute)}
+#vGoal.done .fhead span{color:#E8875A}
+.fsub{margin:10px 2px 0;font-size:17px;color:var(--mute);line-height:1.4}
+.zstats{padding:14px 16px 12px;border-radius:26px}.zstats .stats{margin-top:0}
 .fsub b{color:var(--ink)}
 .fchart{position:relative;margin:10px -4px 4px}
 .fchart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -376,8 +377,8 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .tagsp{display:inline-block;font-size:11px;font-weight:700;color:var(--mute);background:var(--glass2);border-radius:999px;padding:1px 8px;margin:4px 4px 0 0}
 body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .narrow{max-width:760px}
-.tabbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;width:min(420px,calc(100% - 24px));padding:6px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 34px rgba(18,48,43,.16)}
-.tabbar button{border:0;background:none;min-height:52px;padding:0 8px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute)}
+.tabbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;width:min(460px,calc(100% - 24px));padding:6px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 34px rgba(18,48,43,.16)}
+.tabbar button{border:0;background:none;min-height:52px;padding:0 2px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute)}
 .tabbar button[aria-current=page]{color:var(--acc)}
 
 .tabbar .plus{justify-self:center;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:var(--acc);color:var(--accink);box-shadow:0 6px 14px rgba(15,118,110,.3);place-items:center}
@@ -522,11 +523,28 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <div class="view" id="vCal" data-view="cal" hidden>
 <section class="band" id="weekBand">
  <div class="wrap narrow">
-  <div class="dayline">Dein Fortschritt</div>
-  <h1>Kalender</h1>
-  <section class="floor glass" id="floor" aria-labelledby="fHead">
-   <h2 class="fhead" id="fHead">Das ist Bodenlos<span aria-hidden="true">.</span></h2>
-   <p class="fsub" id="fSub"></p>
+  <div class="dayline">Woche und Monat</div>
+  <h1>Plan</h1>
+  <h2 class="wph" style="margin-top:14px">Dein Wochenplan</h2>
+  <p class="wpi">Jeder Tag hat einen Schwerpunkt. So bekommt jede Muskelgruppe ihren Reiz und danach Zeit zur Erholung. Tippe auf einen Tag für die Erklärung.</p>
+  <div class="wplan" id="wplan"></div>
+  <h2 class="wph">Monat</h2>
+  <div class="month glass">
+   <div class="mhead"><h2 id="weekTitle">Monat</h2><div class="mnav"><button type="button" id="mPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="mNext" aria-label="Nächster Monat">›</button></div></div>
+   <div class="cal" id="days" role="grid" aria-label="Trainingskalender"></div>
+   <div class="legend"><span><i class="lg goal"></i>Tagesziel erreicht</span><span><i class="lg part"></i>trainiert</span><span><i class="lg today"></i>heute</span></div>
+  </div>
+ </div>
+</section>
+</div>
+
+<div class="view" id="vGoal" data-view="goal" hidden>
+<section class="band">
+ <div class="wrap narrow">
+  <div class="dayline">Dein Ziel</div>
+  <h1 class="fhead" id="fHead">Das ist Bodenlos<span aria-hidden="true">.</span></h1>
+  <p class="fsub" id="fSub"></p>
+  <section class="floor glass" id="floor" aria-label="Finger-Boden-Abstand">
    <div class="fchart" id="fChart"></div>
    <div class="fin">
     <div class="finl"><b>Heute messen</b><span id="fDate"></span></div>
@@ -543,19 +561,13 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
    <details class="ftable fhow"><summary>So misst du richtig</summary><p class="fhint">Kurz warm machen, Füße zusammen, Knie gestreckt, langsam vorbeugen. Dann mit dem Zollstock den Abstand zwischen Fingerspitzen und Boden messen. Kommst du weiter als bis zum Boden, wähle einen Wert unter 0. Am besten einmal pro Woche, immer zur gleichen Tageszeit.</p></details>
    <details class="ftable"><summary>Alle Messungen</summary><ul id="fList"></ul></details>
   </section>
-  <h2 class="wph">Dein Wochenplan</h2>
-  <p class="wpi">Jeder Tag hat einen Schwerpunkt. So bekommt jede Muskelgruppe ihren Reiz und danach Zeit zur Erholung. Tippe auf einen Tag für die Erklärung.</p>
-  <div class="wplan" id="wplan"></div>
-  <h2 class="wph">Monat</h2>
-  <div class="month glass">
-   <div class="mhead"><h2 id="weekTitle">Monat</h2><div class="mnav"><button type="button" id="mPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="mNext" aria-label="Nächster Monat">›</button></div></div>
+  <h2 class="wph">Dranbleiben</h2>
+  <div class="glass zstats">
    <div class="stats">
     <div class="stat"><strong class="a" id="sStreak">0</strong><span>Tage in Folge</span></div>
     <div class="stat"><strong id="sWeek">0</strong><span id="sWeekL">Ziel-Tage im Monat</span></div>
     <div class="stat"><strong id="sToday">0</strong><span id="sTodayL">von 7 Min. heute</span></div>
    </div>
-   <div class="cal" id="days" role="grid" aria-label="Trainingskalender"></div>
-   <div class="legend"><span><i class="lg goal"></i>Tagesziel erreicht</span><span><i class="lg part"></i>trainiert</span><span><i class="lg today"></i>heute</span></div>
    <div class="goalrow">
     <label for="goal">Tagesziel</label>
     <select id="goal"><option>5</option><option selected>7</option><option>10</option><option>12</option><option>15</option><option>20</option><option>30</option></select>
@@ -642,8 +654,9 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 
 <nav class="tabbar" aria-label="Bereiche">
  <button type="button" data-tab="train" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5V13l2.5 1.8M10 2.8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Training</span></button>
- <button type="button" data-tab="cal"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg><span>Kalender</span></button>
+ <button type="button" data-tab="cal"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg><span>Plan</span></button>
  <button type="button" data-tab="add" class="plus" aria-label="Übungen hinzufügen"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>
+ <button type="button" data-tab="goal"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span>Ziel</span></button>
  <button type="button" data-tab="arch"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 8.5v9.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5M10 12.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Archiv</span></button>
 </nav>
 
@@ -1211,7 +1224,7 @@ $('archQ').oninput=ev=>{archQ=ev.target.value;renderCards()};
 /* ---------- tabs ---------- */
 function showTab(t,noScroll){for(const v of document.querySelectorAll('.view'))v.hidden=v.dataset.view!==t;
  for(const b of document.querySelectorAll('.tabbar button'))b.toggleAttribute('aria-current',b.dataset.tab===t),b.dataset.tab===t&&b.setAttribute('aria-current','page');
- if(!noScroll)scrollTo({top:0});if(t==='arch')renderCards();if(t==='cal'){renderWeek();renderFloor()}}
+ if(!noScroll)scrollTo({top:0});if(t==='arch')renderCards();if(t==='cal')renderWeek();if(t==='goal'){renderWeek();renderFloor()}}
 document.querySelector('.tabbar').onclick=ev=>{const b=ev.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)};
 
 /* ---------- add / edit exercises ---------- */
@@ -1395,8 +1408,8 @@ let mOff=0;
 const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function renderTRing(){const k=todayKey();const m=days[k]?days[k].items.reduce((a,it)=>a+(+it.s>0?+it.s:byId[it.id]?secs(byId[it.id]):60),0)/60:0;
  const C=2*Math.PI*19,f=Math.min(1,m/prefs.gm);const a=$('tArc');a.style.strokeDasharray=C;a.style.strokeDashoffset=C*(1-f);
- $('tVal').textContent=f>=1?'✓':Math.floor(m);$('tRing').setAttribute('aria-label','Heute '+Math.floor(m)+' von '+prefs.gm+' Minuten, zum Kalender');}
-$('tRing').onclick=()=>showTab('cal');
+ $('tVal').textContent=f>=1?'✓':Math.floor(m);$('tRing').setAttribute('aria-label','Heute '+Math.floor(m)+' von '+prefs.gm+' Minuten, zu deinem Ziel');}
+$('tRing').onclick=()=>showTab('goal');
 for(const box of document.querySelectorAll('.tfig')){const svg=mountFig(box,box.dataset.st);if(svg)heroFigs.add(svg)}
 function renderPlanWeek(){renderTRing();
  const now=new Date();const td=(now.getDay()+6)%7;const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-td);const tk=todayKey();
@@ -1458,7 +1471,7 @@ $('fList').onclick=ev=>{const k=ev.target.dataset&&ev.target.dataset.fdel;if(!k)
  delete floorD[k];ls.set('floor',floorD);if(floorDb)writing=writing.then(()=>floorDb.db.doc(floorDb.path+'/'+k).delete()).catch(()=>{});renderFloor()};
 function renderFloor(){
  const L=fList(),last=L[L.length-1],first=L[0];const done=!!last&&last.cm<=0;
- $('floor').classList.toggle('done',done);
+ $('vGoal').classList.toggle('done',done);
  $('fHead').innerHTML=(done?'Das ist nicht mehr Bodenlos':'Das ist Bodenlos')+'<span aria-hidden="true">.</span>';
  $('fDate').textContent=fFmt(todayKey(),true);
  const best=L.length?Math.min(...L.map(x=>x.cm)):null;
