@@ -46,6 +46,8 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .mode button[aria-checked=true]{color:var(--ink);font-weight:700}
 #pos{--n:3;margin-top:8px;width:min(100%,460px)}
 #pos button{font-size:14px;white-space:nowrap;padding:0 6px}
+#archMode{width:min(100%,520px)}#archMode button{font-size:14px;white-space:nowrap;padding:0 4px}
+@media(max-width:420px){#archMode button{font-size:12.5px}}
 @media(max-width:420px){#pos button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.mode .thumb,.mode button{transition:none}}
 .fld{display:flex;align-items:center;gap:8px;border:1px solid var(--edge);background:var(--glass);border-radius:999px;padding:4px 14px 4px 16px;min-height:48px;font-weight:600;color:var(--mute)}
@@ -513,7 +515,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <div class="dayline" id="archCount">Alle Übungen</div>
   <h1>Übungsarchiv</h1>
   <div class="archbar">
-   <div class="mode" id="archMode" role="radiogroup" aria-label="Archiv filtern" style="--n:3"><span class="thumb" aria-hidden="true"></span><button type="button" role="radio" data-v="alle">Alle</button><button type="button" role="radio" data-v="mobi_stabi">Mobi &amp; Stabi</button><button type="button" role="radio" data-v="stretching">Stretching</button></div>
+   <div class="mode" id="archMode" role="radiogroup" aria-label="Archiv filtern" style="--n:4"><span class="thumb" aria-hidden="true"></span><button type="button" role="radio" data-v="alle">Alle</button><button type="button" role="radio" data-v="mobi_stabi">Mobi &amp; Stabi</button><button type="button" role="radio" data-v="stretching">Stretching</button><button type="button" role="radio" data-v="eigene">Eigene</button></div>
    <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="archQ" placeholder="Suchen, z. B. Rücken" aria-label="Übungen durchsuchen"></label>
   </div>
   <div id="cards"></div>
@@ -1078,10 +1080,10 @@ const GROUPS=[['mobi_stabi','Mobi & Stabi','Aktiv: Der Muskel arbeitet und hält
 function renderCards(){
  const q=archQ.trim().toLowerCase();
  const hit=e=>!q||[e.n,e.f,e.t,e.c,e.why,zonesOf(e).join(' '),(e.fuer||[]).map(k=>SP[k].n+' '+SP[k].a).join(' ')].join(' ').toLowerCase().includes(q);
- const all=EX.filter(hit);let html='';
+ const own=archF==='eigene';const all=EX.filter(e=>hit(e)&&(!own||e.own));let html='';
  $('archCount').textContent=EX.length+' Übungen · '+EX.filter(isOn).length+' aktiv';
  for(const [kat,title,desc,subs] of GROUPS){
-  if(archF!=='alle'&&archF!==kat)continue;
+  if(archF!=='alle'&&!own&&archF!==kat)continue;
   const inK=all.filter(e=>e.kategorie===kat);if(!inK.length)continue;
   html+='<section class="agroup"><h2>'+title+' <small>'+inK.length+'</small></h2><p>'+desc+'</p>';
   for(const [sn,fn] of subs){const l=inK.filter(fn).sort((x,y)=>x.n.localeCompare(y.n,'de'));if(!l.length)continue;
@@ -1089,7 +1091,7 @@ function renderCards(){
    '<div class="arow'+(isOn(e)?'':' off')+'"><div class="stage" data-st="'+esc(figKey(e))+'"></div><div><h3>'+esc(e.n)+(e.own?'<span class="own">Eigene</span>':'')+'</h3><div class="meta"><b>'+esc(amtText(e))+'</b>'+(e.adj?' · Stufe '+(e.adj>0?'+':'')+e.adj:'')+' · '+(e.pos==='stehen'?'Im Stehen':'Sitzen & Liegen')+(e.f?' · '+esc(e.f):'')+(e.v?' · <a class="vid" style="min-height:0" href="'+esc(e.v)+'" target="_blank" rel="noopener noreferrer">Video</a>':'')+'</div>'+((e.fuer||[]).length?'<div>'+e.fuer.map(k=>'<span class="tagsp">'+esc(SP[k].n)+'</span>').join('')+'</div>':'')+'</div>'+
    '<div class="ra"><label class="sw" title="In Einheiten aufnehmen"><input type="checkbox" id="on-'+e.id+'" data-on="'+e.id+'"'+(isOn(e)?' checked':'')+' aria-label="'+esc(e.n)+' in Einheiten aufnehmen"><span></span></label><button type="button" data-ed="'+e.id+'">Bearbeiten</button><button type="button" class="ic" data-go="'+e.id+'" aria-label="'+esc(e.n)+' jetzt machen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div></div>').join('')+'</div>'}
   html+='</section>'}
- $('cards').innerHTML=html||'<p style="color:var(--mute);margin-top:20px">Keine Übung gefunden.</p>';
+ $('cards').innerHTML=html||'<p style="color:var(--mute);margin-top:20px">'+(own&&!q?'Noch keine eigenen Übungen. Über das Plus kannst du welche hinzufügen.':'Keine Übung gefunden.')+'</p>';
  for(const s of [...live])if(s!==playerFig)live.delete(s);
  if(io)io.disconnect();
  for(const box of $('cards').querySelectorAll('[data-st]')){const svg=mountFig(box,box.dataset.st);if(svg&&io)io.observe(svg)}}
