@@ -76,8 +76,10 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .stage img{display:block;width:100%;aspect-ratio:150/110;object-fit:contain;border-radius:14px}
 .fig{display:block;width:100%;height:auto}
 .fig polyline{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fig.mq{--fb:light-dark(#2A8A7E,#6CCDBE);--ff:light-dark(#B3DAD3,#2C5D55);--fj:light-dark(#145A52,#C4F2E9)}
+.fig.mq .b{fill:var(--fb)}.fig.mq .fr{fill:var(--ff)}.fig.mq .j{fill:var(--fj)}
 .fig .far{stroke:var(--acc);opacity:.45}
-.fig circle{fill:var(--ink)}
+.fig:not(.mq) circle{fill:var(--ink)}
 .fig .fl{stroke:var(--line);stroke-width:3}
 .fig .pr{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round}
 .info{max-width:540px;width:100%}
@@ -192,7 +194,7 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .tring .tr0{stroke:var(--line)}
 .tring .tr1{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .4s}
 .tring span{position:relative;font-size:13px;font-weight:800}
-.selcard{margin-top:16px;padding:8px;border-radius:28px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--shadow);display:grid;gap:6px}
+.selcard{margin-top:10px;padding:8px;border-radius:28px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--shadow);display:grid;gap:6px}
 .selcard .mode{width:100%;margin:0;background:var(--line);border-color:transparent}
 .selcard #pos{margin:0}
 .selcard .mode .thumb{background:light-dark(#fff,rgba(255,255,255,.16))}
@@ -203,6 +205,21 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .selcard .dl2{width:52px}
 .selcard .dpill{background:light-dark(#fff,rgba(255,255,255,.16))}
 .brand{font-size:15px;font-weight:800;letter-spacing:-.01em;margin:0 0 14px}
+.hero2{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:4px}
+.hero2 .tring{position:absolute;right:0;top:0}
+.lbox{width:64px;height:64px;border-radius:18px;background:light-dark(#fff,rgba(255,255,255,.1));border:1px solid var(--edge);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink)}
+.lmark{width:52px;height:52px}
+.hero2 .brand{font-size:38px;letter-spacing:-.035em;line-height:1;margin:4px 0 0}
+.dayrow{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.dayrow b{color:var(--ink)}
+.dayrow .wplink{min-height:32px;margin:0;font-size:15px;font-weight:700}
+.mode.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:16px 0 0;padding:0;border:0;background:none;border-radius:0}
+.mode.tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:0;padding:10px 14px 14px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--shadow);text-align:left;color:var(--ink);transition:background .25s,box-shadow .25s,outline-color .25s;outline:2px solid transparent;outline-offset:-2px}
+.mode.tiles button[aria-checked=true]{background:light-dark(#fff,rgba(255,255,255,.14));outline-color:var(--acc)}
+.mode.tiles b{font-size:17px;font-weight:800}
+.mode.tiles small{font-size:12.5px;color:var(--mute);font-weight:500}
+.tfig{display:block;width:100%;max-width:150px;align-self:center;margin-bottom:2px}
+@media(max-width:380px){.mode.tiles b{font-size:15px}}
 .brand span{color:var(--acc)}
 .wplink{border:0;background:none;padding:0;min-height:32px;margin-top:2px;font-size:14px;font-weight:600;color:var(--acc)}
 .wph{font-size:20px;margin:22px 4px 6px}
@@ -402,15 +419,14 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <div class="view" id="vTrain" data-view="train">
 <section id="hero" class="band">
  <div class="wrap narrow">
-  <div class="hhead">
-   <div class="brand" aria-label="Bodenlos">Bodenlos<span aria-hidden="true">.</span></div>
+  <div class="hero2">
    <button type="button" class="tring" id="tRing" aria-label="Heute trainiert"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="tr0"/><circle cx="22" cy="22" r="19" class="tr1" id="tArc"/></svg><span id="tVal">0</span></button>
+   <div class="lbox"><svg class="lmark" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 89 V46 A19 19 0 0 1 70 46 V53" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="70" cy="66" r="8" fill="currentColor"/><circle cx="70" cy="81" r="4.2" fill="#E8875A"/><line x1="14" y1="92" x2="86" y2="92" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".3"/></svg></div>
+   <div class="brand" aria-label="Bodenlos">Bodenlos<span aria-hidden="true">.</span></div>
+   <div class="dayrow"><span id="dayLine">Heute</span> · <b id="dayTitle">Heute</b> · <button type="button" class="wplink" id="wpLink">Plan ›</button></div>
   </div>
-  <div class="dayline" id="dayLine">Bodenlos</div>
-  <h1 id="dayTitle">Heute</h1>
-  <button type="button" class="wplink" id="wpLink">Wochenplan ansehen ›</button>
+  <div class="mode tiles" id="mode" role="radiogroup" aria-label="Trainingsart" data-v="mobi_stabi"><button role="radio" data-v="mobi_stabi" aria-checked="true"><span class="tfig" data-st="wgs"></span><b>Mobi &amp; Stabi</b><small>Aktiv bewegen &amp; halten</small></button><button role="radio" data-v="stretching" aria-checked="false"><span class="tfig" data-st="taube"></span><b>Stretching</b><small>Passiv dehnen</small></button></div>
   <div class="selcard">
-  <div class="mode" id="mode" role="radiogroup" aria-label="Trainingsart" data-v="mobi_stabi"><span class="thumb"></span><button role="radio" data-v="mobi_stabi" aria-checked="true">Mobi &amp; Stabi</button><button role="radio" data-v="stretching" aria-checked="false">Stretching</button></div>
   <div class="mode" id="pos" role="radiogroup" aria-label="Position"><span class="thumb"></span><button role="radio" data-v="alle" aria-checked="true">Alle</button><button role="radio" data-v="stehen" aria-checked="false">Im Stehen</button><button role="radio" data-v="boden" aria-checked="false">Sitzen &amp; Liegen</button></div>
   <div class="dialbox">
    <span class="dl2" id="dialL">Dauer</span>
@@ -708,17 +724,29 @@ function checkAnim(a){
  for(const o of P)for(const k of ['h','s','e','w','p','k','f']){const q=o[k];if(!q||!(q[0]>=0&&q[0]<=150&&q[1]>=0&&q[1]<=110))return null}
  const sp=Math.min(2.5,Math.max(.6,+a.sp||1.2));return {sp,frames:fr}}
 const PROPS={chair:'<path class="pr" d="M14 36V68H50M18 68V104M46 68V104"/>',wall:'<path class="pr" d="M42 8V104"/>',wallR:'<path class="pr" d="M110 8V104"/>',wallF:'<path class="pr" d="M121 8V104"/>'};
-const figSVG=id=>'<svg class="fig" viewBox="0 0 150 110" data-fig="'+id+'" aria-hidden="true"><line class="fl" x1="4" y1="104.5" x2="146" y2="104.5"/>'+(PROPS[FIG[id].prop]||'')+
- '<polyline class="far" data-r="sEW"/><polyline class="far" data-r="pKFT"/><polyline data-r="hsmp"/><polyline data-r="pkft"/><polyline data-r="sew"/><circle r="8" data-r="h"/></svg>';
+const MQ=['fr sE','fr EW','fr pK','fr KF','fr FT','j E','j K','fh W','b sm','b mp','j m','b pk','b kf','b ft','j k','b sn','hd','b se','b ew','j e','h w'];
+const figSVG=id=>'<svg class="fig mq" viewBox="0 0 150 110" data-fig="'+id+'" aria-hidden="true"><line class="fl" x1="4" y1="104.5" x2="146" y2="104.5"/>'+(PROPS[FIG[id].prop]||'')+
+ MQ.map(x=>{const [c,r]=x.split(' ');return c==='hd'?'<ellipse class="b" data-q="hd" rx="6.2" ry="7.2"/>':(c==='j'||c==='h'||c==='fh')?'<circle class="'+(c==='j'?'j':c==='fh'?'fr':'b')+'" data-q="'+c+r+'"/>':'<path class="'+c+'" data-q="'+r+'"/>'}).join('')+'</svg>';
+const SEGW={s:[0,0],sE:[3.3,2.7],EW:[2.6,2],pK:[4.7,3.6],KF:[3.4,2.5],FT:[2.5,1.7],sm:[7,5.2],mp:[4.8,5.6],pk:[4.7,3.6],kf:[3.4,2.5],ft:[2.5,1.7],sn:[2.6,2.4],se:[3.3,2.7],ew:[2.6,2]};
+function capD(a,b,r1,r2,g){let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy);if(L<.01)return '';dx/=L;dy/=L;
+ if(g&&L>2*g+1){a=[a[0]+dx*g,a[1]+dy*g];b=[b[0]-dx*g,b[1]-dy*g]}const nx=-dy,ny=dx,f=v=>v.toFixed(1);
+ return 'M'+f(a[0]+nx*r1)+' '+f(a[1]+ny*r1)+'L'+f(b[0]+nx*r2)+' '+f(b[1]+ny*r2)+'A'+r2+' '+r2+' 0 0 0 '+f(b[0]-nx*r2)+' '+f(b[1]-ny*r2)+'L'+f(a[0]-nx*r1)+' '+f(a[1]-ny*r1)+'A'+r1+' '+r1+' 0 0 0 '+f(a[0]+nx*r1)+' '+f(a[1]+ny*r1)+'Z'}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function drawFig(svg,time){const F=FIG[svg.dataset.fig];if(!F)return;const P=F.P,n=P.length;
  const tt=(time/F.sp)%n,i=Math.floor(tt),u=(1-Math.cos(Math.PI*(tt-i)))/2,a=P[i],b=P[(i+1)%n];
- const L=k=>a[k]&&b[k]?[a[k][0]+(b[k][0]-a[k][0])*u,a[k][1]+(b[k][1]-a[k][1])*u]:null;
- for(const el of svg.querySelectorAll('[data-r]')){const r=el.dataset.r;
-  if(r==='h'){const h=L('h');el.setAttribute('cx',h[0].toFixed(1));el.setAttribute('cy',h[1].toFixed(1))}
-  else el.setAttribute('points',[...r].map(L).filter(Boolean).map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '))}}
-const live=new Set();let playerFig=null;
-function loop(now){for(const svg of live){if(svg===playerFig&&S.paused)continue;drawFig(svg,now/1000)}requestAnimationFrame(loop)}
+ const Q={};for(const k in a)if(b[k])Q[k]=[a[k][0]+(b[k][0]-a[k][0])*u,a[k][1]+(b[k][1]-a[k][1])*u];
+ if(!Q.m&&Q.s&&Q.p)Q.m=[(Q.s[0]+Q.p[0])/2,(Q.s[1]+Q.p[1])/2];
+ if(Q.h&&Q.s)Q.n=[Q.s[0]+(Q.h[0]-Q.s[0])*.45,Q.s[1]+(Q.h[1]-Q.s[1])*.45];
+ for(const el of svg.querySelectorAll('[data-q]')){const q=el.dataset.q;
+  if(q==='hd'){const h=Q.h,sh=Q.s;if(!h)continue;const ang=sh?Math.atan2(h[1]-sh[1],h[0]-sh[0])*180/Math.PI+90:0;el.setAttribute('transform','translate('+h[0].toFixed(1)+' '+h[1].toFixed(1)+') rotate('+ang.toFixed(0)+')');continue}
+  if(q.length===2&&/^[jhf]/.test(q)&&!SEGW[q]){const k=q[1],c=Q[k];if(!c){el.setAttribute('r',0);continue}el.setAttribute('cx',c[0].toFixed(1));el.setAttribute('cy',c[1].toFixed(1));el.setAttribute('r',q[0]==='j'?(k==='m'?2.4:2.1):2.5);continue}
+  if(q.length===3&&q.startsWith('fh')){const c=Q[q[2]];if(c){el.setAttribute('cx',c[0].toFixed(1));el.setAttribute('cy',c[1].toFixed(1));el.setAttribute('r',2.5)}continue}
+  const A=Q[q[0]],B=Q[q[1]],w=SEGW[q];
+  const hasT=(q==='ft'&&a.t)||(q==='FT'&&a.T);
+  if(!A||!B||!w||((q==='ft'||q==='FT')&&!hasT)){el.setAttribute('d','');continue}
+  el.setAttribute('d',capD(A,B,w[0],w[1],q==='sn'||q==='ft'||q==='FT'?0:1.6))}}
+const live=new Set(),heroFigs=new Set();let playerFig=null;
+function loop(now){if(!reduce)for(const svg of heroFigs)drawFig(svg,now/1000);for(const svg of live){if(svg===playerFig&&S.paused)continue;drawFig(svg,now/1000)}requestAnimationFrame(loop)}
 function mountFig(box,id){box.innerHTML=FIG[id]?figSVG(id):id.startsWith('photo:')?'<img alt="Foto der Übung" src="/_blob/'+esc(id.slice(6))+'">':'<div class="nofig">Keine Figur hinterlegt</div>';const svg=box.querySelector('svg');if(svg)drawFig(svg,reduce?FIG[id].sp:0);return svg}
 const META={
  liege:['boden','Brust & Arme|Rumpf|Schultern','Die Grundübung für Drückkraft. Trainiert Brust, Arme und Schultern und hält gleichzeitig den Rumpf als Brett.'],
@@ -990,7 +1018,7 @@ function renderQueue(){
  renderBrief();
  const n=S.list.length,d=S.done.length;
  const sec=Math.round(S.list.reduce((a,id)=>a+secs(byId[id]),0)+REST()*Math.max(0,n-1));
- if(!S.prog&&S.list.length>1)$('dayLine').textContent=DAYN[dow()]+(n?' · ca. '+Math.max(1,Math.round(sec/60))+' Minuten':'');$('dayTitle').textContent=(prefs.mode==='stretching'?'Stretching: ':'')+focus().n;
+ if(!S.prog&&S.list.length>1)$('dayLine').textContent=DAYN[dow()];$('dayTitle').textContent=focus().n;
  const uq=new Set(S.list).size;if(!S.prog&&S.list.length>1)$('startSub').textContent=n?(prefs.mode==='stretching'?'Stretching':'Mobi & Stabi')+' · '+uq+' Übungen · ca. '+Math.max(1,Math.round(sec/60))+' Min.':'Keine passenden Übungen';$('start').disabled=!n;
  $('prepLine').textContent=S.prog?'Sonderprogramm':DAYN[dow()]+' · '+(prefs.mode==='stretching'?'Stretching: ':'')+focus().n;$('prepT').textContent=S.prog?progById[S.prog].n:'Deine Einheit';
  $('qinfo').textContent=d+' / '+n+' · ca. '+Math.floor(sec/60)+':'+pad(sec%60)+' Min.';
@@ -1318,6 +1346,7 @@ function renderTRing(){const k=todayKey();const m=days[k]?days[k].items.reduce((
  const C=2*Math.PI*19,f=Math.min(1,m/prefs.gm);const a=$('tArc');a.style.strokeDasharray=C;a.style.strokeDashoffset=C*(1-f);
  $('tVal').textContent=f>=1?'✓':Math.floor(m);$('tRing').setAttribute('aria-label','Heute '+Math.floor(m)+' von '+prefs.gm+' Minuten, zum Kalender');}
 $('tRing').onclick=()=>showTab('cal');
+for(const box of document.querySelectorAll('.tfig')){const svg=mountFig(box,box.dataset.st);if(svg)heroFigs.add(svg)}
 function renderPlanWeek(){renderTRing();
  const now=new Date();const td=(now.getDay()+6)%7;const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-td);const tk=todayKey();
  const open=[...$('wplan').querySelectorAll('details[open]')].map(d=>d.dataset.i);
