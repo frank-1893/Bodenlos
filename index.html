@@ -340,6 +340,20 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .drop .dropic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--accink)}
 .drop.over{background:var(--glass2);border-color:var(--acc)}
 .drop:disabled{opacity:1;cursor:default}
+.drop.locked{opacity:.5;border-style:solid;filter:grayscale(1)}
+.drop.locked .dropic{background:var(--mute)}
+.nocl{margin:22px 0 0;padding:18px 20px;border-radius:24px;border:1.5px solid light-dark(#E8A06A,#C98A58);background:light-dark(rgba(255,236,220,.85),rgba(80,50,30,.55))}
+.nocl a.clbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none}
+.nocl-h{display:flex;align-items:center;gap:10px;font-size:17px}
+.nocl-ic{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:light-dark(#D9773A,#E89A5E);color:#fff;font-weight:800}
+.nocl p{margin:8px 0 10px;color:var(--mute);font-size:15px}
+.nocl-l{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;font-size:15px}
+.nocl-l li{display:flex;gap:10px;align-items:flex-start}
+.nocl-l span{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;font-size:13px;font-weight:800}
+.nocl-l .ok span{background:var(--acc);color:var(--accink)}
+.nocl-l .no span{border:1.5px solid light-dark(#D9773A,#E89A5E);color:light-dark(#C2612A,#F0A870)}
+.tabbar .plus.warn{position:relative}
+.tabbar .plus.warn::after{content:'!';position:absolute;top:-3px;right:-3px;width:17px;height:17px;border-radius:50%;background:#D9773A;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg,#fff)}
 .manual{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;border-radius:24px;padding:18px 20px}
 .manual p{color:var(--mute);font-size:15px;margin-top:4px}
 .archbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
@@ -491,6 +505,16 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
  <div class="wrap narrow">
   <div class="dayline">Neue Übungen</div>
   <h1>Hinzufügen</h1>
+  <div class="nocl glass" id="noCl" hidden role="note">
+   <div class="nocl-h"><span class="nocl-ic" aria-hidden="true">!</span><strong>Bild-Upload geht in dieser Version nicht</strong></div>
+   <p>Du nutzt Bodenlos gerade außerhalb von claude.ai, z. B. über GitHub. Screenshots kann nur die claude.ai-Version auswerten.</p>
+   <ul class="nocl-l">
+    <li class="ok"><span aria-hidden="true">✓</span>Übungen manuell anlegen</li>
+    <li class="no"><span aria-hidden="true">✕</span>Screenshots hochladen: nur auf claude.ai</li>
+    <li class="no"><span aria-hidden="true">✕</span>Speichern im Konto: Übungen und Fortschritt bleiben nur in diesem Browser</li>
+   </ul>
+   <a class="clbtn" id="clLink" href="https://claude.ai/artifact/P2mn7AN1y57pATk3b6UN3e" target="_blank" rel="noopener">Auf claude.ai hochladen ›</a>
+  </div>
   <button type="button" class="drop" id="fromImg">
    <span class="dropic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></span>
    <strong>Screenshots hochladen</strong>
@@ -887,7 +911,11 @@ function makePlan(){
 /* ---------- player state ---------- */
 let S={list:build(),idx:0,phase:'ready',left:0,total:0,done:[],paused:false,half:false};
 let tick=null,actx=null;
-function beep(f=880,d=.15){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function beep(f=880,d=.15,at=0,vol=.18){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime+at,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+/* Seitenwechsel: zwei gleiche helle Töne. Übungsende: absteigender Doppelton. */
+function sideTone(){beep(784,.16,0,.22);beep(784,.22,.2,.22);buzz([120,80,120])}
+function endTone(){beep(988,.16,0,.22);beep(659,.32,.17,.22);buzz(220)}
 
 const C=2*Math.PI*55;$('arc').style.strokeDasharray=C;
 function renderFb(){const box=$('fb'),e=S.fb&&byId[S.fb];
@@ -977,12 +1005,12 @@ function renderQueue(){
 function startTimer(sec){S.total=sec;S.left=sec;S.paused=false;clearInterval(tick);let last=performance.now();
  tick=setInterval(()=>{const now=performance.now();if(S.paused){last=now;return}S.left-=(now-last)/1000;last=now;
   const e=byId[S.list[S.idx]];
-  if(S.phase==='work'&&e&&e.s&&!S.half&&S.left<=S.total/2){S.half=true;beep(660,.25)}
+  if(S.phase==='work'&&e&&e.s&&!S.half&&S.left<=S.total/2){S.half=true;sideTone()}
   if(S.left>0&&S.left<=3.05&&Math.abs(S.left-Math.round(S.left))<.13)beep(520,.08);
   if(S.left<=0){clearInterval(tick);S.phase==='work'?finishEx():beginWork()}else render()},200)}
 function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase='work';S.fb=null;S.half=false;beep(990,.2);
  if(e.k==='time')startTimer(amount(e)*(e.s?2:1));else{clearInterval(tick)}render()}
-function finishEx(){const id=S.list[S.idx];S.done.push(id);logDone(id);S.idx++;S.fb=S.list.indexOf(id,S.idx)<0?id:null;S.fbDone='';
+function finishEx(){if(S.idx<S.list.length-1)endTone();const id=S.list[S.idx];S.done.push(id);logDone(id);S.idx++;S.fb=S.list.indexOf(id,S.idx)<0?id:null;S.fbDone='';
  if(S.idx>=S.list.length){finish();return}
  S.phase='rest';startTimer(REST());render()}
 function finish(){clearInterval(tick);S.phase='finished';beep(880,.15);setTimeout(()=>beep(1175,.3),180);render()}
@@ -1131,7 +1159,9 @@ $('addEx').onclick=()=>openForm(null);
 /* ---------- create from image (Claude) ---------- */
 let SAMPLE=null,busy=false;
 (async()=>{try{const sm=await window.claude?.use?.('sample');if(!sm)return;const lim=await sm.limits();if(lim&&lim.images){SAMPLE=sm;dropReady(true)}}catch(e){}})();
-function dropReady(ok){$('fromImg').disabled=!ok;if(!ok)$('dropSub').textContent='Die Bilderkennung läuft nur in der App auf claude.ai. Hier kannst du Übungen manuell anlegen.';}
+const OFFCL=!window.claude;
+function dropReady(ok){$('fromImg').disabled=!ok;$('fromImg').classList.toggle('locked',!ok);if(!ok)$('dropSub').textContent=OFFCL?'Nicht verfügbar in dieser Version. Lade Screenshots in Bodenlos auf claude.ai hoch.':'Die Bilderkennung ist gerade nicht verfügbar. Manuell anlegen geht weiterhin.';}
+if(OFFCL){$('noCl').hidden=false;document.querySelector('.tabbar .plus')?.classList.add('warn')}
 dropReady(false);
 const dz=$('fromImg');dz.addEventListener('dragover',ev=>{if(!SAMPLE)return;ev.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));dz.addEventListener('drop',ev=>{dz.classList.remove('over');if(!SAMPLE)return;ev.preventDefault();const fs=[...(ev.dataTransfer?.files||[])].filter(f=>f.type.startsWith('image/'));if(fs.length)fromImages(fs)});
 const status=(t,keep)=>{const el=$('imgStatus');el.textContent=t;el.hidden=!t};
