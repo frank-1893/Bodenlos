@@ -546,17 +546,11 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <div class="view" id="vCal" data-view="cal" hidden>
 <section class="band" id="weekBand">
  <div class="wrap narrow">
-  <div class="dayline">Woche und Monat</div>
+  <div class="dayline">Deine Woche</div>
   <h1>Plan</h1>
   <h2 class="wph" style="margin-top:14px">Dein Wochenplan</h2>
   <p class="wpi">Jeder Tag hat einen Schwerpunkt. So bekommt jede Muskelgruppe ihren Reiz und danach Zeit zur Erholung. Tippe auf einen Tag für die Erklärung.</p>
   <div class="wplan" id="wplan"></div>
-  <h2 class="wph">Monat</h2>
-  <div class="month glass">
-   <div class="mhead"><h2 id="weekTitle">Monat</h2><div class="mnav"><button type="button" id="mPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="mNext" aria-label="Nächster Monat">›</button></div></div>
-   <div class="cal" id="days" role="grid" aria-label="Trainingskalender"></div>
-   <div class="legend"><span><i class="lg goal"></i>Tagesziel erreicht</span><span><i class="lg part"></i>trainiert</span><span><i class="lg today"></i>heute</span></div>
-  </div>
  </div>
 </section>
 </div>
@@ -597,6 +591,12 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
     <span>Minuten</span>
    </div>
    <p class="note" id="saveNote">Fortschritt wird geladen …</p>
+  </div>
+  <h2 class="wph">Monat</h2>
+  <div class="month glass">
+   <div class="mhead"><h2 id="weekTitle">Monat</h2><div class="mnav"><button type="button" id="mPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="mNext" aria-label="Nächster Monat">›</button></div></div>
+   <div class="cal" id="days" role="grid" aria-label="Trainingskalender"></div>
+   <div class="legend"><span><i class="lg goal"></i>Tagesziel erreicht</span><span><i class="lg part"></i>trainiert</span><span><i class="lg today"></i>heute</span></div>
   </div>
  </div>
 </section>
