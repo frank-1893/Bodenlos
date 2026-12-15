@@ -356,6 +356,7 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .prep{display:flex;flex-direction:column;animation:fadeup .25s ease}
 .prepin{flex:1;overflow:auto;overscroll-behavior:contain;width:100%;max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 20px}
 .prephead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sndtest{flex:none;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
 .prephead h2{font-size:28px}
 .prep .qhead{margin:0 6px 8px}
 .prep .queue{margin-bottom:16px}
@@ -540,7 +541,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <div class="prep" id="prep" hidden role="dialog" aria-modal="true" aria-labelledby="prepT">
  <div class="prepin">
   <div class="prephead"><button type="button" class="icb" id="prepBack" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-   <div><div class="dayline" id="prepLine"></div><h2 id="prepT">Deine Einheit</h2></div></div>
+   <div style="flex:1;min-width:0"><div class="dayline" id="prepLine"></div><h2 id="prepT">Deine Einheit</h2></div><button type="button" class="sndtest" id="sndTest">Ton testen</button></div>
   <div class="qhead"><span id="qinfo"></span></div>
   <div class="queue" id="queue"></div>
   <div class="brief" id="brief" hidden></div>
@@ -977,7 +978,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ls={get(k,d){try{const v=localStorage.getItem('kp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kp_'+k,JSON.stringify(v))}catch(e){}}};
 
 over=ls.get('custom',{});rebuild();
-let prefs=Object.assign({min:10,goal:7,gm:7,rest:20,off:[],mode:'mobi_stabi',voice:true,wkS:2,wkD:4},ls.get('prefs',{}));
+let prefs=Object.assign({min:10,goal:7,gm:7,rest:20,off:[],mode:'mobi_stabi',voice:true},ls.get('prefs',{}));
 if(Array.isArray(prefs.on)){const known=['liege','knie','ausfall','becken','dips','wade','superman','wand','plank','seit','birddog','deadbug','einbein','bergst',...Object.keys(over)];
  prefs.off=known.filter(id=>!prefs.on.includes(id));delete prefs.on;delete prefs.cat;delete prefs.lvl}
 if(!KATS.includes(prefs.mode))prefs.mode='mobi_stabi';
@@ -1064,11 +1065,14 @@ function makePlan(){
 /* ---------- player state ---------- */
 let S={list:build(),idx:0,phase:'ready',left:0,total:0,done:[],paused:false,half:false};
 let tick=null,actx=null;
-function beep(f=880,d=.15,at=0,vol=.18){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime+at,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();const b=actx.createBuffer(1,1,22050),src=actx.createBufferSource();src.buffer=b;src.connect(actx.destination);src.start(0)}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio,{once:true,capture:true});
+function beep(f=880,d=.15,at=0,vol=.32){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();const t=actx.currentTime+at,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 /* Seitenwechsel: zwei gleiche helle Töne. Übungsende: absteigender Doppelton. */
-function sideTone(){beep(784,.16,0,.22);beep(784,.22,.2,.22);buzz([120,80,120])}
-function endTone(){beep(988,.16,0,.22);beep(659,.32,.17,.22);buzz(220)}
+function sideTone(){beep(784,.16,0,.4);beep(784,.22,.2,.4);buzz([120,80,120])}
+function endTone(){beep(988,.16,0,.4);beep(659,.32,.17,.4);buzz(220)}
 /* Sprachansage */
 const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;let ttsVoice=null,sayT=0;
 function pickVoice(){if(!TTS)return;const vs=speechSynthesis.getVoices().filter(v=>/^de(-|_|$)/i.test(v.lang));if(!vs.length)return;
@@ -1108,7 +1112,7 @@ function render(){
   $('main').textContent='Fertig';$('pause').disabled=true;$('skip').disabled=true;$('exNext').textContent='';
  }else{
   const rest=S.phase==='rest';
-  $('phase').textContent=S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?'Pause · gleich: '+e.n:S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length);
+  $('phase').textContent=S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?(S.pre?'Mach dich bereit':'Pause · gleich: '+e.n):S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length);
   $('exName').textContent=e.n.replace(/\s*\([^)]*\)/g,'').trim();$('exCue').textContent=e.t;
   if(S.howFor!==S.idx){S.howFor=S.idx;$('play').classList.remove('how');$('howBtn').setAttribute('aria-expanded','false')}
   renderFb();
@@ -1116,7 +1120,7 @@ function render(){
   $('exTags').innerHTML=[e.c,e.f,amtText(e)].map(x=>'<span class="tag">'+esc(x)+'</span>').join('');
   if(rest||(S.phase==='work'&&e.k==='time')){$('big').textContent=Math.ceil(S.left);$('unit').textContent='Sekunden';setRing(S.left/S.total)}
   else{$('big').textContent=amount(e);$('unit').textContent=e.k==='time'?(e.s?'Sek. je Seite':'Sekunden'):(e.s?'Wdh. je Seite':'Wdh.');setRing(S.phase==='work'?1:0)}
-  $('main').textContent=S.phase==='ready'?'Start':rest?'Weiter':'Fertig';
+  $('main').textContent=S.phase==='ready'||S.pre?'Los':rest?'Weiter':'Fertig';
   $('pause').disabled=S.phase==='ready'||(S.phase==='work'&&e.k==='reps');
   $('pause').innerHTML=S.paused?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';$('pause').setAttribute('aria-label',S.paused?'Weiter':'Pause');
   const nx=rest?null:byId[S.list[S.idx+1]];$('exNext').textContent=nx?'Danach: '+nx.n:rest?'':'Letzte Übung';
@@ -1176,7 +1180,7 @@ function startTimer(sec){S.total=sec;S.left=sec;S.paused=false;clearInterval(tic
   if(S.phase==='work'&&e&&e.k==='time'&&!S.ten&&S.total>=25&&S.left<=10.1&&!(e.s&&Math.abs(S.left-S.total/2)<4)){S.ten=true;say('Noch zehn Sekunden',0)}
   if(S.left>0&&S.left<=3.05&&Math.abs(S.left-Math.round(S.left))<.13)beep(520,.08);
   if(S.left<=0){clearInterval(tick);S.phase==='work'?finishEx():beginWork()}else render()},200)}
-function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase='work';S.fb=null;S.half=false;S.ten=false;beep(990,.2);say(e.n+'. '+sayAmt(e)+(e.s&&e.k==='time'?'. Erste Seite':''));
+function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase='work';S.pre=false;S.fb=null;S.half=false;S.ten=false;beep(990,.2);say(e.n+'. '+sayAmt(e)+(e.s&&e.k==='time'?'. Erste Seite':''));
  if(e.k==='time')startTimer(amount(e)*(e.s?2:1));else{clearInterval(tick)}render()}
 function finishEx(){if(S.idx<S.list.length-1)endTone();const id=S.list[S.idx];S.done.push(id);logDone(id);S.idx++;S.fb=S.list.indexOf(id,S.idx)<0?id:null;S.fbDone='';
  if(S.idx>=S.list.length){finish();return}
@@ -1214,16 +1218,20 @@ function lock(on){document.documentElement.style.overflow=on?'hidden':''}
 function openPrep(){qKey='';renderQueue();$('mix').hidden=!!S.prog;$('prep').hidden=false;lock(true);$('prep').querySelector('.prepin').scrollTop=0;$('go').focus({preventScroll:true})}
 function closePrep(){$('prep').hidden=true;if($('play').hidden)lock(false);if(S.prog||S.list.length===1)reset()}
 function openPlay(){$('prep').hidden=true;$('play').hidden=false;lock(true);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});r&&r.catch(()=>{})}catch(e){}try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{wake=w}).catch(()=>{})}catch(e){}
- if(S.phase==='ready')beginWork();else render()}
+ if(S.phase==='ready'){const e=byId[S.list[S.idx]];S.phase='rest';S.pre=true;S.ten=false;startTimer(5);say('Mach dich bereit. Erste Übung: '+(e?e.n:''),250);render()}else render()}
 let wake=null,closeArmed=0;
 function closePlay(){clearInterval(tick);hush();$('play').hidden=true;lock(false);try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}if(wake){wake.release().catch(()=>{});wake=null}if(playerFig)live.delete(playerFig);reset()}
 $('start').onclick=()=>{if(S.phase!=='ready')reset();openPrep()};
 $('prepBack').onclick=closePrep;
-$('go').onclick=()=>{if(!S.list.length)return;primeVoice();openPlay()};
+$('go').onclick=()=>{if(!S.list.length)return;unlockAudio();primeVoice();openPlay()};
+$('sndTest').onclick=()=>{unlockAudio();beep(784,.16,0,.4);beep(988,.22,.2,.4);const st=actx?actx.state:'fehlt';
+ if(prefs.voice)say('Ton funktioniert',600);
+ $('sndTest').textContent=st==='running'?'Ton läuft ✓':'Kein Ton?';setTimeout(()=>$('sndTest').textContent='Ton testen',2500);
+ if(st!=='running')setTimeout(()=>alert('Der Browser blockiert gerade den Ton. Prüfe den Stummschalter am iPhone und die Lautstärke, und tippe danach noch einmal auf „Ton testen“.'),300)};
 $('close').onclick=()=>{if(S.phase==='finished'||S.phase==='ready'){closePlay();return}
  if(Date.now()-closeArmed<3000){closePlay();return}closeArmed=Date.now();S.paused=true;render();$('phase').textContent='Nochmal tippen zum Beenden';setTimeout(()=>{if(!$('play').hidden)render()},3000)};
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('prep').hidden)closePrep();if(ev.key===' '&&!$('play').hidden&&ev.target===document.body){ev.preventDefault();$('main').click()}});
-$('skip').onclick=()=>{clearInterval(tick);hush();S.idx++;if(S.idx>=S.list.length){finish();return}S.phase=S.phase==='ready'?'ready':'rest';if(S.phase==='rest'){S.ten=false;startTimer(REST());const n=byId[S.list[S.idx]];say('Als Nächstes: '+(n?n.n:''),150)}render()};
+$('skip').onclick=()=>{clearInterval(tick);hush();S.pre=false;S.idx++;if(S.idx>=S.list.length){finish();return}S.phase=S.phase==='ready'?'ready':'rest';if(S.phase==='rest'){S.ten=false;startTimer(REST());const n=byId[S.list[S.idx]];say('Als Nächstes: '+(n?n.n:''),150)}render()};
 $('mix').onclick=()=>{prefs.mix={d:todayKey(),n:mixN()+1};savePrefs();reset()};
 
 /* options */
@@ -1486,7 +1494,7 @@ let mOff=0;
 const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function kinds(k){const r={s:false,d:false};if(days[k])for(const it of days[k].items){const e=byId[it.id];if(!e)continue;if(e.kategorie==='stretching')r.d=true;else r.s=true}return r}
 function weekKinds(){const now=new Date();const td=(now.getDay()+6)%7;let s=0,d=0;for(let i=0;i<=td;i++){const r=kinds(key(new Date(now.getFullYear(),now.getMonth(),now.getDate()-td+i)));if(r.s)s++;if(r.d)d++}return {s,d}}
-function renderWk(){const w=weekKinds();for(const [id,n,of] of [['wkS',w.s,prefs.wkS],['wkD',w.d,prefs.wkD]]){
+function renderWk(){const w=weekKinds();for(const [id,n,of] of [['wkS',w.s,3],['wkD',w.d,4]]){
  $(id).innerHTML=Array.from({length:of},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
  $(id+'L').innerHTML=n>=of?'<b>✓ '+Math.min(n,of)+' von '+of+'</b> diese Woche':n+' von '+of+' diese Woche';
  $(id).setAttribute('aria-label',n+' von '+of+' Tagen diese Woche')}}
