@@ -481,7 +481,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 #splash .fl{animation:spt .4s .2s ease-out both}
 #splash b{font-size:34px;font-weight:800;letter-spacing:-.02em;animation:spt .5s .45s ease-out both}
 #splash b i{font-style:normal;color:#F6A57E}
-#splash small{font-size:15px;opacity:.88;animation:spt .5s .6s ease-out both}
+#splash small{font-size:20px;font-weight:600;opacity:.9;animation:spt .5s .75s ease-out both}
 @keyframes spi{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes spd{to{stroke-dashoffset:0}}
 @keyframes spq{from{transform:scale(0)}to{transform:none}}
@@ -492,7 +492,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9E3"/><stop offset="1" stop-color="#F9DCCB"/></linearGradient></defs><rect width="100" height="100" fill="url(#spg)"/><g transform="translate(50 52) scale(.78) translate(-50 -56)"><line class="fl" x1="14" y1="92" x2="86" y2="92" stroke="#12302B" stroke-width="4" stroke-linecap="round" opacity=".3"/><path class="arc" pathLength="1" d="M32 89 V46 A19 19 0 0 1 70 46 V53" fill="none" stroke="#12302B" stroke-width="12" stroke-linecap="round"/><circle class="hd" cx="70" cy="66" r="8" fill="#12302B"/><circle class="dt" cx="70" cy="81" r="4.2" fill="#E8875A"/></g></svg><b>Bodenlos<i>.</i></b><small>Jeden Tag ein Stück näher am Boden.</small></div>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9E3"/><stop offset="1" stop-color="#F9DCCB"/></linearGradient></defs><rect width="100" height="100" fill="url(#spg)"/><g transform="translate(50 52) scale(.78) translate(-50 -56)"><line class="fl" x1="14" y1="92" x2="86" y2="92" stroke="#12302B" stroke-width="4" stroke-linecap="round" opacity=".3"/><path class="arc" pathLength="1" d="M32 89 V46 A19 19 0 0 1 70 46 V53" fill="none" stroke="#12302B" stroke-width="12" stroke-linecap="round"/><circle class="hd" cx="70" cy="66" r="8" fill="#12302B"/><circle class="dt" cx="70" cy="81" r="4.2" fill="#E8875A"/></g></svg><b>Bodenlos<i>.</i></b><small id="spSub">Noch.</small></div>
 
 <div class="view" id="vTrain" data-view="train">
 <section id="hero" class="band">
@@ -711,7 +711,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
  <button type="button" data-tab="arch"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 8.5v9.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5M10 12.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Archiv</span></button>
 </nav>
 
-<script>setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove()},2600);</script>
+<script>try{const f=JSON.parse(localStorage.getItem('kp_floor')||'{}'),k=Object.keys(f).sort().pop();if(k&&+f[k].cm<=0)document.getElementById('spSub').textContent='Nicht mehr.'}catch(e){}setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove()},2600);</script>
 <script>
 {
 const BASE=[
