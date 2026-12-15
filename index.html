@@ -482,6 +482,45 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media(min-width:800px){.sheet{align-items:center;padding:40px}.sheetin{border-radius:28px;max-height:calc(100vh - 80px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.sheetin{animation:none}}
+
+/* Bodenlose Baustellen */
+.pz{margin-top:30px}
+.pzhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start}
+.pzh{font-size:clamp(30px,8.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
+.pzh span{color:#E8875A}
+.pzs{margin:12px 2px 0;font-size:16.5px;font-weight:700;line-height:1.35}
+.pzlink{margin-top:12px;padding:0;border:0;background:none;color:var(--acc);font:700 14.5px/1.2 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pzlink[hidden]{display:none}
+.pzlink i{width:8px;height:8px;border-radius:50%;background:#E8875A}
+.pzfig{--pzP:light-dark(#2B8C80,#5FB8AC);--pzP2:light-dark(#24786E,#4AA195);--pzJ:light-dark(#174F48,#0E2A26)}
+.pzfig svg{display:block;width:clamp(120px,36vw,170px);height:auto;margin:-6px -6px 0 0}
+.pzchart{margin-top:8px;padding:12px 10px 8px;border-radius:24px}
+.pzchart svg{display:block;width:100%;height:auto}
+.pzchart .pzempty{padding:22px 12px;text-align:center;color:var(--mute);font-size:14px}
+.pzchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pzchips button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.08));color:var(--ink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.pzchips button i{width:10px;height:10px;border-radius:50%}
+.pzchips button.done{color:var(--mute)}
+.pzchips .add{border-style:dashed;color:var(--acc);background:none}
+.pzs2{padding:6px 14px 4px}
+.pzs2 h3{font-size:24px;margin:4px 0 4px;font-weight:800}
+.pzs2 .q{display:block;padding:0;border:0;color:var(--mute);font-size:15px;margin:0 0 16px;line-height:1.4}
+.pzscale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.pzscale button{aspect-ratio:1;min-width:0;min-height:0;height:auto;width:100%;border-radius:50%;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.06));color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer;padding:0}
+.pzscale button[aria-pressed=true]{background:var(--c,#E8875A);border-color:transparent;color:#fff;transform:scale(1.12)}
+.pzends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:8px 2px 0}
+.pznote{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:light-dark(rgba(15,118,110,.08),rgba(255,255,255,.06));font-size:14.5px;line-height:1.4}
+.pzact{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.pzact .pri{min-height:52px;border-radius:26px;border:0;background:var(--acc);color:var(--accink);font:700 17px/1 inherit;font-family:inherit;cursor:pointer}
+.pzact .pri:disabled{opacity:.4}
+.pzact .sec{min-height:40px;border:0;background:none;color:var(--mute);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.pzlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pzlist button{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.06));color:var(--ink);font:600 14.5px/1.2 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.pzlist button i{flex:none;width:14px;height:14px;border-radius:50%;border:2px dashed var(--mute)}
+.pzlist button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.pzlist button[aria-pressed=true] i{border:0;background:var(--c)}
+.pztag{display:inline-flex;align-items:center;gap:6px;margin:0 auto 6px;padding:5px 12px;border-radius:99px;background:var(--c,#E8875A);color:#fff;font-size:13px;font-weight:700}
+.pztag[hidden]{display:none}
 /* splash */
 #splash{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#138A80,#0B544E);display:grid;place-content:center;justify-items:center;gap:18px;color:#fff;animation:spo .45s ease-in 1.55s forwards;pointer-events:none}
 #splash svg{width:116px;height:116px;border-radius:26px;box-shadow:0 18px 50px #0005;animation:spi .7s cubic-bezier(.2,.9,.3,1.2) both}
@@ -564,6 +603,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
  </div>
  <div class="info">
   <div class="readout"><span class="big" id="big">8</span><span class="unit" id="unit">Wdh.</span></div>
+  <span class="pztag" id="pzTag" hidden></span>
   <h2 id="exName">Liegestütz</h2>
   <button type="button" class="howbtn" id="howBtn" aria-expanded="false">Anleitung <span aria-hidden="true">⌄</span></button>
   <p class="cue" id="exCue"></p>
@@ -615,6 +655,11 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
    </div>
    <details class="ftable fhow"><summary>So misst du richtig</summary><p class="fhint">Kurz warm machen, Füße zusammen, Knie gestreckt, langsam vorbeugen. Dann mit dem Zollstock den Abstand zwischen Fingerspitzen und Boden messen. Kommst du weiter als bis zum Boden, wähle einen Wert unter 0. Am besten einmal pro Woche, immer zur gleichen Tageszeit.</p></details>
    <details class="ftable"><summary>Alle Messungen</summary><ul id="fList"></ul></details>
+  </section>
+  <section class="pz" id="pz" aria-labelledby="pzH">
+   <div class="pzhead"><div><h2 class="pzh" id="pzH">Bodenlose Baustellen<span aria-hidden="true">.</span></h2><p class="pzs" id="pzSent"></p><button type="button" class="pzlink" id="pzCheck">Wochencheck ›</button></div><div class="pzfig" id="pzFig" aria-hidden="true"></div></div>
+   <div class="glass pzchart" id="pzChart"></div>
+   <div class="pzchips" id="pzChips"></div>
   </section>
   <h2 class="wph">Dranbleiben</h2>
   <div class="glass zstats">
@@ -688,6 +733,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 </section>
 </div>
 
+<div class="sheet" id="pzSheet" hidden><div class="sheetin" role="dialog" aria-modal="true" aria-label="Baustellen"><div class="pzs2" id="pzBody"></div></div></div>
 <div class="sheet" id="sheet" hidden>
  <div class="sheetin" role="dialog" aria-modal="true" aria-labelledby="fTitle">
   <form class="panel" id="exForm" hidden novalidate>
@@ -1026,7 +1072,7 @@ function seeded(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charC
 function lastDoneMap(){const m={},tk=todayKey();for(const k in days){if(k>=tk)continue;for(const it of days[k].items||[])if(!m[it.id]||m[it.id]<k)m[it.id]=k}return m}
 const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const mixN=()=>prefs.mix&&prefs.mix.d===todayKey()?prefs.mix.n:0;
-const planKey=()=>[todayKey(),focus().n,prefs.sp.join('+'),prefs.mode,prefs.pos,prefs.min,REST(),mixN(),EX.filter(e=>inView(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
+const planKey=()=>[(window.__pzOpen?window.__pzOpen().join('+'):''),todayKey(),focus().n,prefs.sp.join('+'),prefs.mode,prefs.pos,prefs.min,REST(),mixN(),EX.filter(e=>inView(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
 let planFresh=false;
 function build(){
  const key=planKey();const cache=ls.get('plan',{});
@@ -1036,10 +1082,12 @@ function makePlan(){
  const pool=EX.filter(e=>inView(e)&&isOn(e));
  if(!pool.length) return [];
  const F=focus(),rnd=seeded(planKey()),last=lastDoneMap(),tk=todayKey();
+ const pzT=prefs.mode!=='stretching'&&window.__pzTargets?window.__pzTargets(pool,last,tk):new Set();
  const score=e=>{const zs=zonesOf(e);const hit=F.z.length?zs.filter(z=>F.z.includes(z)).length:1;
   let sc=(hit?1.5+hit:0)*1.5;const fu=e.fuer||[];sc+=fu.filter(x=>prefs.sp.includes(x)).length*.9;if(F.sport)sc+=fu.includes(F.sport)?4:-2.5;
   const d=last[e.id]?daysBetween(last[e.id],tk):99;sc+=d===99?2.5:d<=1?-3:Math.min(d,6)*.4;
   if(prefs.mode==='mobi_stabi'&&F.easy)sc+=e.c==='Mobilität'?2.5:e.c==='Kraft'?-2.5:1;
+  if(pzT.has(e.id))sc+=9;
   return sc+rnd()*1.2};
  const ranked=pool.map(e=>({e,sc:score(e)})).sort((a,b)=>b.sc-a.sc).map(x=>x.e);
  const target=prefs.min*60,per=e=>secs(e)+REST();
@@ -1113,6 +1161,7 @@ function render(){
  }else{
   const rest=S.phase==='rest';
   $('phase').textContent=S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?(S.pre?'Mach dich bereit':'Pause · gleich: '+e.n):S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length);
+  {const t=window.__pzTag?window.__pzTag(e.id):null;const tg=$('pzTag');tg.hidden=!t||S.phase==='finished';if(t){tg.textContent='● '+t.f;tg.style.setProperty('--c',t.c)}}
   $('exName').textContent=e.n.replace(/\s*\([^)]*\)/g,'').trim();$('exCue').textContent=e.t;
   if(S.howFor!==S.idx){S.howFor=S.idx;$('play').classList.remove('how');$('howBtn').setAttribute('aria-expanded','false')}
   renderFb();
@@ -1614,13 +1663,121 @@ function syncFloor(db,uid){const path='data/users/'+uid+'/lists/floor';let first
   floorD=remote;ls.set('floor',floorD);renderFloor()},()=>{})}
 renderFloor();
 
+/* ---------- Bodenlose Baustellen ---------- */
+const PZ=[
+ {id:'nacken',n:'Nacken',k:'Nacken',f:'für deinen Nacken',x:100,y:66,ex:['kinntuck','ytw','scap','wallslide']},
+ {id:'schulter',n:'Schultern',k:'Schultern',f:'für deine Schultern',x:134,y:90,ex:['wallslide','ytw','scap','liege']},
+ {id:'bws',n:'Oberer Rücken',k:'Ob. Rücken',f:'für deinen oberen Rücken',x:100,y:106,ex:['ytw','scap','superman','wallslide']},
+ {id:'lws',n:'Unterer Rücken',k:'Rücken',f:'für deinen unteren Rücken',x:100,y:146,ex:['curlup','seit','birddog','deadbug','becken']},
+ {id:'huefte',n:'Hüfte',k:'Hüfte',f:'für deine Hüfte',x:116,y:190,ex:['abdukt','becken','brueckeEin','hiphike','copenhagen']},
+ {id:'knie',n:'Knie',k:'Knie',f:'für deine Knie',x:116,y:271,ex:['wand','hiphike','abdukt','brueckeEin']},
+ {id:'achilles',n:'Achillessehne & Wade',k:'Achilles',f:'für deine Achillessehne',x:118,y:326,ex:['soleus','wade','tibialis']},
+ {id:'fuss',n:'Fuß',k:'Fuß',f:'für deine Füße',x:82,y:344,ex:['fuss','tibialis','wade']}];
+const PZC=['#E8875A','#E0A93B','#7C6FD8','#3C8DD6','#D65C8E','#5BA55B','#C77B30','#2FA3A3'];
+const pzById=Object.fromEntries(PZ.map(z=>[z.id,z]));
+let pz=ls.get('pz',{z:{},w:{}}),pzDb=null;if(!pz.z)pz.z={};if(!pz.w)pz.w={};
+const wkKey=d=>{d=d?new Date(d):new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return key(d)};
+const pzOpen=()=>Object.keys(pz.z).filter(id=>pzById[id]&&!pz.z[id].done);
+const pzCol=id=>PZC[(pz.z[id]&&pz.z[id].c)||0];
+function pzVals(id){return Object.keys(pz.w).sort().filter(k=>pz.w[k]&&isFinite(pz.w[k][id])).map(k=>({k,v:+pz.w[k][id]}))}
+function pzSave(){ls.set('pz',pz);try{if(S&&S.phase==='ready'&&!S.prog&&$('play').hidden&&$('prep').hidden)reset()}catch(e){}if(pzDb)writing=writing.then(()=>pzDb.db.doc(pzDb.path+'/state').set(pz)).catch(()=>{});renderPz()}
+function limb(x1,y1,x2,y2,w1,w2,c){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,f=v=>v.toFixed(1);
+ return '<path d="M'+f(x1+nx*w1/2)+' '+f(y1+ny*w1/2)+'L'+f(x2+nx*w2/2)+' '+f(y2+ny*w2/2)+'A'+w2/2+' '+w2/2+' 0 0 1 '+f(x2-nx*w2/2)+' '+f(y2-ny*w2/2)+'L'+f(x1-nx*w1/2)+' '+f(y1-ny*w1/2)+'A'+w1/2+' '+w1/2+' 0 0 1 '+f(x1+nx*w1/2)+' '+f(y1+ny*w1/2)+'Z" fill="'+c+'"/>'}
+function pzMan(){const P='var(--pzP)',P2='var(--pzP2)',J='var(--pzJ)';let g='',s='',m='';
+ for(const id of Object.keys(pz.z)){const z=pzById[id];if(!z)continue;const c=pzCol(id),dn=pz.z[id].done;
+  g+='<radialGradient id="pzg_'+id+'"><stop offset="0" stop-color="'+c+'" stop-opacity="'+(dn?.3:.75)+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';
+  s+='<circle cx="'+z.x+'" cy="'+z.y+'" r="'+(id==='lws'?34:26)+'" fill="url(#pzg_'+id+')"/>';
+  m+='<circle cx="'+z.x+'" cy="'+z.y+'" r="8" fill="'+(dn?'#fff':c)+'" stroke="'+(dn?c:'#fff')+'" stroke-width="3"/>'}
+ s+=limb(88,196,84,270,26,18,P)+limb(84,272,82,340,18,12,P)+limb(112,196,116,270,26,18,P)+limb(116,272,118,340,18,12,P);
+ s+='<ellipse cx="78" cy="346" rx="11" ry="5" fill="'+P2+'"/><ellipse cx="122" cy="346" rx="11" ry="5" fill="'+P2+'"/>';
+ s+='<path d="M76 176Q100 168 124 176L126 204Q100 214 74 204Z" fill="'+P2+'"/><path d="M64 84Q100 72 136 84Q140 120 128 158Q100 170 72 158Q60 120 64 84Z" fill="'+P+'"/><path d="M74 160Q100 170 126 160L124 180Q100 188 76 180Z" fill="'+P2+'"/>';
+ s+='<path d="M100 84V176" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 4"/>';
+ s+=limb(66,90,54,146,17,13,P)+limb(54,148,48,200,13,10,P)+limb(134,90,146,146,17,13,P)+limb(146,148,152,200,13,10,P);
+ s+='<circle cx="47" cy="208" r="7" fill="'+P2+'"/><circle cx="153" cy="208" r="7" fill="'+P2+'"/><rect x="92" y="58" width="16" height="22" rx="7" fill="'+P2+'"/><ellipse cx="100" cy="40" rx="17" ry="21" fill="'+P+'"/>';
+ for(const [x,y] of [[54,147],[146,147],[84,271],[116,271],[66,90],[134,90]])s+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+J+'"/>';
+ return '<svg viewBox="0 0 200 360"><defs>'+g+'</defs>'+s.replace(/^/,'')+m+'</svg>'}
+function pzChart(){const ids=Object.keys(pz.z).filter(id=>pzById[id]);
+ if(!ids.length)return '<div class="pzempty">Noch keine Baustelle. Tippe unten auf „+ Stelle“.</div>';
+ const weeks=[];for(let i=7;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i*7);weeks.push(wkKey(d))}
+ if(!ids.some(id=>weeks.some(w=>pz.w[w]&&isFinite(pz.w[w][id]))))return '<div class="pzempty">Hier entsteht dein Verlauf. Trag im Wochencheck ein, wie stark du die Stellen spürst.</div>';
+ const W=340,H=150,l=24,r=14,t=10,b=22,X=i=>l+i*(W-l-r)/7,Y=v=>t+(10-v)/10*(H-t-b);
+ let o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf deiner Baustellen über 8 Wochen">';
+ for(const v of [0,5,10])o+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="4" y="'+(Y(v)+4)+'" font-size="10" fill="var(--mute)">'+v+'</text>';
+ o+='<text x="'+l+'" y="'+(H-4)+'" font-size="10" fill="var(--mute)">vor 7 Wochen</text><text x="'+(W-r)+'" y="'+(H-4)+'" font-size="10" fill="var(--mute)" text-anchor="end">diese Woche</text>';
+ for(const id of ids){const pts=weeks.map((w,i)=>pz.w[w]&&isFinite(pz.w[w][id])?[X(i),Y(+pz.w[w][id])]:null).filter(Boolean);if(!pts.length)continue;const c=pzCol(id);
+  if(pts.length>1)o+='<polyline points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'+(pz.z[id].done?' opacity=".5"':'')+'/>';
+  const lp=pts[pts.length-1];o+='<circle cx="'+lp[0].toFixed(1)+'" cy="'+lp[1].toFixed(1)+'" r="4.5" fill="'+c+'" stroke="#fff" stroke-width="2"/>'}
+ return o+'</svg>'}
+function pzSentence(){const open=pzOpen(),done=Object.keys(pz.z).filter(id=>pzById[id]&&pz.z[id].done);
+ if(!open.length&&!done.length)return 'Zwickt irgendwo etwas? Gezielte Kräftigung hilft oft am meisten.';
+ let better=0,worse=0,same=0,nov=0;for(const id of open){const v=pzVals(id);if(v.length<2){nov++;continue}const d=v[v.length-1].v-v[0].v;d<0?better++:d>0?worse++:same++}
+ const W=['keine','eine','zwei','drei','vier','fünf','sechs','sieben','acht'],parts=[];
+ const add=(x,one,many)=>{if(!x)return;const w=parts.length?W[x]:W[x][0].toUpperCase()+W[x].slice(1)+(x===1?' Stelle':' Stellen');parts.push(w+' '+(x===1?one:many))};
+ add(better,'wird besser','werden besser');add(same,'bleibt gleich','bleiben gleich');add(worse,'braucht mehr Ruhe','brauchen mehr Ruhe');add(done.length,'ist im Griff','sind im Griff');
+ if(!parts.length)return 'Trag jede Woche ein, wie stark du die Stellen spürst. Der Plan kräftigt sie gezielt.';
+ return parts.slice(0,-1).join(', ')+(parts.length>1?', ':'')+parts[parts.length-1]+'.'}
+function renderPz(){
+ $('pzFig').innerHTML=pzMan();$('pzChart').innerHTML=pzChart();$('pzSent').textContent=pzSentence();
+ const wk=wkKey(),miss=pzOpen().some(id=>!(pz.w[wk]&&isFinite(pz.w[wk][id])));
+ $('pzCheck').hidden=!pzOpen().length;$('pzCheck').innerHTML=(miss?'<i aria-hidden="true"></i>':'')+'Wochencheck ›';
+ const ids=Object.keys(pz.z).filter(id=>pzById[id]).sort((a,b)=>(pz.z[a].done?1:0)-(pz.z[b].done?1:0));
+ $('pzChips').innerHTML=ids.map(id=>{const v=pzVals(id),last=v.length?v[v.length-1].v:null,dn=pz.z[id].done;
+  return '<button type="button" data-pz="'+id+'"'+(dn?' class="done"':'')+'><i style="background:'+pzCol(id)+'"></i>'+esc(pzById[id].k)+' '+(dn?'✓':last===null?'–':last)+'</button>'}).join('')+'<button type="button" class="add" data-pzadd="1">+ Stelle</button>';
+ if(!$('play').hidden||!$('prep').hidden)return}
+let pzQ=[],pzSel=null;
+function pzOpenSheet(){$('pzSheet').hidden=false;lock(true)}
+function pzClose(){$('pzSheet').hidden=true;if($('play').hidden&&$('prep').hidden)lock(false);renderPz()}
+function pzPick(){
+ $('pzBody').innerHTML='<h3>Wo zwickt es?</h3><p class="q">Tippe die Stellen an, die dich plagen. Der Plan kräftigt sie dann gezielt.</p><div class="pzlist">'+PZ.map(z=>{const on=!!pz.z[z.id]&&!pz.z[z.id].done;
+  return '<button type="button" data-pzt="'+z.id+'" aria-pressed="'+on+'" style="--c:'+(pz.z[z.id]?pzCol(z.id):'#E8875A')+'"><i></i>'+esc(z.n)+'</button>'}).join('')+'</div><div class="pzact"><button type="button" class="pri" data-pzx="close">Fertig</button></div>'
+  +'<p class="q" style="margin:14px 2px 0;font-size:13px">Bei stechenden oder ausstrahlenden Schmerzen, Taubheit oder nach einem Unfall bitte erst ärztlich abklären lassen.</p>';
+ pzOpenSheet()}
+function pzCheckZone(id){pzSel=null;const z=pzById[id];const wk=wkKey();const cur=pz.w[wk]&&isFinite(pz.w[wk][id])?+pz.w[wk][id]:null;pzSel=cur;
+ const v=pzVals(id).filter(x=>x.k!==wk);const prev=v.length?v[v.length-1].v:null;const c=pzCol(id);
+ const zero=pzVals(id).slice(-3);const quiet=zero.length===3&&zero.every(x=>x.v===0);
+ $('pzBody').innerHTML='<div class="dayline">Wochencheck · Woche ab '+fFmt(wk)+'</div><h3>'+esc(z.n)+'</h3><p class="q">Wie stark hast du die Stelle diese Woche gespürt?</p>'
+  +'<div class="pzscale" role="radiogroup" aria-label="0 gar nicht bis 10 sehr stark" style="--c:'+c+'">'+Array.from({length:11},(_,i)=>'<button type="button" data-pzv="'+i+'" aria-pressed="'+(cur===i)+'">'+i+'</button>').join('')+'</div>'
+  +'<div class="pzends"><span>0 · gar nicht</span><span>10 · sehr stark</span></div>'
+  +(prev!==null?'<p class="pznote" id="pzNote">Letzte Messung: <b>'+prev+'</b>.</p>':'<p class="pznote" id="pzNote">Erster Eintrag für diese Stelle. Ab jetzt siehst du den Verlauf.</p>')
+  +(quiet?'<p class="pznote"><b>Seit drei Wochen bei 0.</b> Ist die Stelle im Griff?</p>':'')
+  +'<div class="pzact"><button type="button" class="pri" data-pzx="save" data-id="'+id+'"'+(cur===null?' disabled':'')+'>Speichern</button>'
+  +'<button type="button" class="sec" data-pzx="done" data-id="'+id+'">'+(quiet?'Ja, im Griff ✓':'Als „im Griff“ abschließen')+'</button><button type="button" class="sec" data-pzx="del" data-id="'+id+'">Stelle entfernen</button></div>';
+ $('pzBody').dataset.prev=prev===null?'':prev;pzOpenSheet()}
+function pzNext(){const wk=wkKey();pzQ=pzQ.filter(id=>pz.z[id]&&!pz.z[id].done&&!(pz.w[wk]&&isFinite(pz.w[wk][id])));if(pzQ.length)pzCheckZone(pzQ[0]);else pzClose()}
+$('pzCheck').onclick=()=>{const wk=wkKey();const open=pzOpen();pzQ=open.filter(id=>!(pz.w[wk]&&isFinite(pz.w[wk][id])));if(!pzQ.length)pzQ=open.slice();if(pzQ.length)pzCheckZone(pzQ[0])};
+$('pzChips').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.pzadd){pzPick();return}pzQ=[];const id=b.dataset.pz;if(pz.z[id]&&pz.z[id].done){pz.z[id].done=false;pzSave()}pzCheckZone(id)};
+$('pzSheet').onclick=ev=>{if(ev.target.id==='pzSheet'){pzClose();return}const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.pzt){const id=b.dataset.pzt;if(pz.z[id]&&!pz.z[id].done)delete pz.z[id];else{const used=new Set(Object.values(pz.z).map(x=>x.c));let c=0;while(used.has(c)&&c<PZC.length-1)c++;pz.z[id]={c:pz.z[id]?pz.z[id].c:c,since:todayKey(),done:false}}pzSave();pzPick();return}
+ if(b.dataset.pzv!==undefined){pzSel=+b.dataset.pzv;for(const x of $('pzBody').querySelectorAll('[data-pzv]'))x.setAttribute('aria-pressed',String(+x.dataset.pzv===pzSel));
+  const s=$('pzBody').querySelector('[data-pzx=save]');s.disabled=false;const pv=$('pzBody').dataset.prev;
+  if(pv!==''){const d=pzSel-+pv;$('pzNote').innerHTML='Letzte Messung: <b>'+pv+'</b>. '+(d<0?(-d===1?'Ein Punkt':(-d)+' Punkte')+' besser. Die Kräftigung wirkt.':d>0?'Etwas stärker als zuletzt. Wenn es so bleibt, schont der Plan die Stelle etwas mehr.':'Gleich wie zuletzt.')}return}
+ const x=b.dataset.pzx,id=b.dataset.id;if(!x)return;
+ if(x==='close'){pzClose();return}
+ if(x==='save'&&pzSel!==null){const wk=wkKey();pz.w[wk]=Object.assign({},pz.w[wk],{[id]:pzSel});pzSave();pzQ=pzQ.filter(q=>q!==id);pzNext();return}
+ if(x==='done'){pz.z[id].done=true;pzSave();pzQ=pzQ.filter(q=>q!==id);pzNext();return}
+ if(x==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich entfernen? Der Verlauf geht verloren.';return}delete pz.z[id];for(const k in pz.w)if(pz.w[k])delete pz.w[k][id];pzSave();pzQ=pzQ.filter(q=>q!==id);pzNext()}};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('pzSheet').hidden)pzClose()});
+function syncPz(db,uid){const path='data/users/'+uid+'/lists/pz';let first=true;
+ db.collection(path).onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+  const d=snap.docs.find(x=>x.id==='state');const v=d&&d.data();
+  if(first){first=false;pzDb={db,path};if(!v||!v.z){if(Object.keys(pz.z).length)writing=writing.then(()=>db.doc(path+'/state').set(pz)).catch(()=>{});return}}
+  if(v&&v.z){pz={z:v.z||{},w:v.w||{}};ls.set('pz',pz);renderPz()}},()=>{})}
+/* which open zone does an exercise serve */
+function pzFor(id){for(const zid of pzOpen()){if(pzById[zid].ex.includes(id))return zid}return null}
+window.__pzOpen=pzOpen;
+window.__pzTag=id=>{const z=pzFor(id);return z?{f:pzById[z].f,c:pzCol(z)}:null};
+window.__pzTargets=(pool,last,tk)=>{const T=new Set();const zs=pzOpen().map(id=>({id,v:(pzVals(id).slice(-1)[0]||{v:5}).v})).sort((a,b)=>b.v-a.v).slice(0,2);
+ for(const z of zs){const c=pzById[z.id].ex.map(id=>pool.find(e=>e.id===id)).filter(e=>e&&!T.has(e.id));if(!c.length)continue;
+  const age=e=>last[e.id]?daysBetween(last[e.id],tk):99;c.sort((a,b)=>age(b)-age(a));T.add(c[0].id)}return T};
+renderPz();
+
 /* db: one private document per day */
 (async()=>{
  const timer=setTimeout(()=>{if(!loaded)$('saveNote').textContent='Fortschritt wird in diesem Browser gespeichert.'},10000);
  try{
   const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
   if(!db||!user){clearTimeout(timer);$('saveNote').textContent='Fortschritt wird in diesem Browser gespeichert.';return}
-  uid=await user.id();dbRef=db;syncEx(db,uid);syncFloor(db,uid);
+  uid=await user.id();dbRef=db;syncEx(db,uid);syncFloor(db,uid);syncPz(db,uid);
   db.collection('data/users/'+uid).onSnapshot(snap=>{
    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
    clearTimeout(timer);
