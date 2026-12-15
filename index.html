@@ -136,7 +136,7 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .q.done .nm{text-decoration:line-through}
 .q b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--glass2);color:var(--acc);font-size:13px}
 .q.done b{background:var(--acc);color:var(--accink)}
-.q .nm{font-weight:600}
+.q .nm{font-weight:600;min-width:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .q .am{font-size:14px;white-space:nowrap;color:var(--mute)}
 
 /* week */
@@ -235,6 +235,9 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .mode.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:16px 0 0;padding:0;border:0;background:none;border-radius:0}
 .mode.tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:0;padding:10px 14px 14px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--shadow);text-align:left;color:var(--ink);transition:background .25s,box-shadow .25s,outline-color .25s;outline:2px solid transparent;outline-offset:-2px}
 .mode.tiles button[aria-checked=true]{background:light-dark(#fff,rgba(255,255,255,.14));outline-color:var(--acc)}
+.mode.tiles>div{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 14px 14px;border-radius:24px;background:light-dark(#fff,rgba(255,255,255,.12));border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.mixl{margin-top:8px}.mixl b{font-weight:700}
+.qh{font-size:13px;font-weight:800;color:var(--acc);padding:16px 6px 4px;letter-spacing:.01em}
 .mode.tiles b{font-size:17px;font-weight:800}
 .mode.tiles small{font-size:12.5px;color:var(--mute);font-weight:500}
 .tfig{display:block;width:100%;max-width:150px;align-self:center;margin-bottom:2px}
@@ -507,7 +510,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
    <div class="dayrow"><span id="dayLine">Heute</span> · <b id="dayTitle">Heute</b> · <button type="button" class="wplink" id="wpLink">Plan ›</button></div>
    <button type="button" class="hfloor" id="hFloor" hidden></button>
   </div>
-  <div class="mode tiles" id="mode" role="radiogroup" aria-label="Trainingsart" data-v="mobi_stabi"><button role="radio" data-v="mobi_stabi" aria-checked="true"><span class="tfig" data-st="wgs"></span><b>Mobi &amp; Stabi</b><small>Aktiv bewegen &amp; halten</small></button><button role="radio" data-v="stretching" aria-checked="false"><span class="tfig" data-st="taube"></span><b>Stretching</b><small>Passiv dehnen</small></button></div>
+  <div class="mode tiles parts" id="mode" aria-label="Aufbau deiner Einheit heute"><div><span class="tfig" data-st="wgs"></span><b>Mobi &amp; Stabi</b><small id="p1m">Teil 1</small></div><div><span class="tfig" data-st="taube"></span><b>Stretching</b><small id="p2m">Teil 2</small></div></div>
   <div class="selcard">
   <div class="mode" id="pos" role="radiogroup" aria-label="Position"><span class="thumb"></span><button role="radio" data-v="alle" aria-checked="true">Alle</button><button role="radio" data-v="stehen" aria-checked="false">Im Stehen</button><button role="radio" data-v="boden" aria-checked="false">Sitzen &amp; Liegen</button></div>
   <div class="dialbox">
@@ -1007,7 +1010,14 @@ const FOCUS=[
  {n:'Hüfte & Körperrückseite',z:['Hüfte','Gesäß','Rücken'],w:'Langes Sitzen macht die Hüfte steif und schaltet das Gesäß ab. Heute bekommt die Körperrückseite Kraft und die Hüfte Bewegung.'},
  {n:'Erholung',z:['Rücken','Hüfte','Nacken'],easy:1,w:'Erholungstag: ruhiger, mit Fokus auf Beweglichkeit. Muskeln wachsen in der Pause, nicht im Training.'}];
 let progRest=0;
-const REST=()=>progRest||(prefs.mode==='stretching'?10:20);   // fixed pauses: 20 s between strength sets, 10 s to change stretch position
+const REST=e=>progRest||((e?e.kategorie==='stretching':prefs.mode==='stretching')?10:20);
+/* Trainer-Mix: Anteil Stretching je Wochentag (Mo bis So). Teil 1 Mobi & Stabi, Teil 2 Stretching mit Boden-Block */
+const MIX=[.3,.3,.6,.3,.3,.4,.7];
+const CORE=[['knie','becken','ausfall'],['liege','ytw','wallslide'],['katzekuh','wgs','hip9090'],['deadbug','birddog','einbein'],['knie','liege','plank'],['rdl1','brueckeEin','hip9090'],['katzekuh','openbook','hueftcars']];
+const BODEN_A=['hamstand','hamstring'],BODEN_B=['kind','taube','gesaess','piriSitz'];
+const shareS=()=>focus().own?.35:MIX[dow()];
+const partOf=e=>e&&e.kategorie==='stretching'?2:1;
+const listSecs=l=>l.reduce((a,id,i)=>{const e=byId[id];return e?a+secs(e)+(i?REST(e):0):a},0);   // fixed pauses: 20 s between strength sets, 10 s to change stretch position
 prefs.sp=['lauf','rad','buero'];
 const fzToday=()=>prefs.fz&&prefs.fz.d===todayKey()&&ZONES[prefs.fz.z]?prefs.fz.z:'';
 const focus=()=>{const z=fzToday();if(z.startsWith('sp:')){const k=z.slice(3);return {n:'Ausgleich '+SP[k].n,z:[],sport:k,own:1,w:SP[k].w}}return z?{n:z,z:[z],own:1,w:ZONES[z]}:FOCUS[dow()]};
@@ -1016,40 +1026,54 @@ function seeded(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charC
 function lastDoneMap(){const m={},tk=todayKey();for(const k in days){if(k>=tk)continue;for(const it of days[k].items||[])if(!m[it.id]||m[it.id]<k)m[it.id]=k}return m}
 const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const mixN=()=>prefs.mix&&prefs.mix.d===todayKey()?prefs.mix.n:0;
-const planKey=()=>[todayKey(),focus().n,prefs.sp.join('+'),prefs.mode,prefs.pos,prefs.min,REST(),mixN(),EX.filter(e=>inView(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
+const planKey=()=>['v2',todayKey(),focus().n,prefs.sp.join('+'),prefs.pos,prefs.min,mixN(),EX.filter(e=>posOk(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
 let planFresh=false;
 function build(){
  const key=planKey();const cache=ls.get('plan',{});
  if(cache.k===key&&Array.isArray(cache.list)&&cache.list.every(id=>byId[id])){planFresh=false;return cache.list}
  const list=makePlan();ls.set('plan',{k:key,list});planFresh=true;return list}
 function makePlan(){
- const pool=EX.filter(e=>inView(e)&&isOn(e));
- if(!pool.length) return [];
- const F=focus(),rnd=seeded(planKey()),last=lastDoneMap(),tk=todayKey();
+ const F=focus(),rnd=seeded(planKey()),last=lastDoneMap(),tk=todayKey(),core=F.own?[]:CORE[dow()];
+ const ok=e=>posOk(e)&&isOn(e),old=id=>last[id]?daysBetween(last[id],tk):99;
  const score=e=>{const zs=zonesOf(e);const hit=F.z.length?zs.filter(z=>F.z.includes(z)).length:1;
   let sc=(hit?1.5+hit:0)*1.5;const fu=e.fuer||[];sc+=fu.filter(x=>prefs.sp.includes(x)).length*.9;if(F.sport)sc+=fu.includes(F.sport)?4:-2.5;
-  const d=last[e.id]?daysBetween(last[e.id],tk):99;sc+=d===99?2.5:d<=1?-3:Math.min(d,6)*.4;
-  if(prefs.mode==='mobi_stabi'&&F.easy)sc+=e.c==='Mobilität'?2.5:e.c==='Kraft'?-2.5:1;
+  const d=old(e.id);sc+=d===99?2.5:d<=1?-3:Math.min(d,6)*.4;
+  if(F.easy&&e.kategorie==='mobi_stabi')sc+=e.c==='Mobilität'?2.5:e.c==='Kraft'?-2.5:1;
+  if(core.includes(e.id))sc+=6;
   return sc+rnd()*1.2};
- const ranked=pool.map(e=>({e,sc:score(e)})).sort((a,b)=>b.sc-a.sc).map(x=>x.e);
- const target=prefs.min*60,per=e=>secs(e)+REST();
- let warm=[],main;
- if(prefs.mode==='stretching'){main=ranked}
- else{const mob=ranked.filter(e=>e.c==='Mobilität');
-  warm=F.easy?[]:mob.slice(0,prefs.min>=6?2:1);
-  main=ranked.filter(e=>!warm.includes(e));if(!main.length){main=warm;warm=[]}}
- const warmT=warm.reduce((a,e)=>a+per(e),0),rest=Math.max(60,target-warmT);
- const avg=main.slice(0,6).reduce((a,e)=>a+per(e),0)/Math.min(6,main.length);
- // circuit: pick enough exercises for about two rounds, at least three
- let K=Math.max(3,Math.round(rest/avg/2));K=Math.min(K,8,main.length);
- if(rest<avg*K*1.4)K=Math.min(main.length,Math.max(K,Math.round(rest/avg)));
- let pick=main.slice(0,K);
- if(prefs.mode==='stretching')pick.sort((a,b)=>(a.pos==='stehen'?0:1)-(b.pos==='stehen'?0:1));
- else{const kr=pick.filter(e=>e.c==='Kraft'),ot=pick.filter(e=>e.c!=='Kraft');pick=[];for(let i=0;i<Math.max(kr.length,ot.length);i++){if(kr[i])pick.push(kr[i]);if(ot[i])pick.push(ot[i])}}
- const out=[];let t=0,i=0;
- while(out.length<60){const e=i<warm.length?warm[i]:pick[(i-warm.length)%pick.length];const next=t+(out.length?REST():0)+secs(e);
-  if(out.length&&next>target&&next-target>target-t)break;out.push(e.id);t=next;i++;if(t>=target)break}
- return out.map(e=>e.id||e);
+ const rank=l=>l.map(e=>({e,sc:score(e)})).sort((a,b)=>b.sc-a.sc).map(x=>x.e);
+ const rM=rank(EX.filter(e=>e.kategorie==='mobi_stabi'&&ok(e))),rS=rank(EX.filter(e=>e.kategorie==='stretching'&&ok(e)));
+ const T=prefs.min*60;
+ // Teil 2: Stretching, endet mit dem Boden-Block (Beinrückseite + Hüfte/Rücken)
+ let tS=rM.length?Math.round(T*shareS()):T;if(!rS.length)tS=0;
+ const pickB=ids=>ids.map(id=>byId[id]).filter(e=>e&&ok(e)).sort((a,b)=>old(b.id)-old(a.id)||rnd()-.5)[0];
+ let boden=[pickB(BODEN_A),pickB(BODEN_B)].filter(Boolean);
+ const t=l=>listSecs(l.map(e=>e.id));
+ while(boden.length>1&&t(boden)>tS)boden.pop();
+ const extra=[];
+ const hasA=boden.some(e=>BODEN_A.includes(e.id));
+ for(const e of rS){if(boden.includes(e)||(hasA&&BODEN_A.includes(e.id)))continue;if(t([...extra,e,...boden])>tS+15)continue;extra.push(e)}
+ extra.sort((a,b)=>(a.pos==='stehen'?0:1)-(b.pos==='stehen'?0:1));
+ const partS=tS>0?[...extra,...boden]:[];
+ // Teil 1: Mobi & Stabi als Zirkel
+ const target=Math.max(0,T-t(partS)-(partS.length?10:0));
+ const partM=[];
+ if(rM.length&&(target>=45||!partS.length)){
+  const per=e=>secs(e)+REST(e);
+  const mob=rM.filter(e=>e.c==='Mobilität');
+  let warm=F.easy?[]:mob.slice(0,target>=300?2:target>=150?1:0);
+  let main=rM.filter(e=>!warm.includes(e));if(!main.length){main=warm;warm=[]}
+  const warmT=warm.reduce((a,e)=>a+per(e),0),rest=Math.max(45,target-warmT);
+  const avg=main.slice(0,6).reduce((a,e)=>a+per(e),0)/Math.min(6,main.length);
+  let K=Math.max(3,Math.round(rest/avg/2));K=Math.min(K,8,main.length);
+  if(rest<avg*K*1.4)K=Math.min(main.length,Math.max(K,Math.round(rest/avg)));
+  let pick=main.slice(0,K);
+  const kr=pick.filter(e=>e.c==='Kraft'),ot=pick.filter(e=>e.c!=='Kraft');pick=[];for(let i=0;i<Math.max(kr.length,ot.length);i++){if(kr[i])pick.push(kr[i]);if(ot[i])pick.push(ot[i])}
+  let tt=0,i=0;
+  while(partM.length<40){const e=i<warm.length?warm[i]:pick[(i-warm.length)%pick.length];const next=tt+(partM.length?REST(e):0)+secs(e);
+   if(partM.length&&next>target&&next-target>target-tt)break;partM.push(e);tt=next;i++;if(tt>=target)break}
+ }
+ return [...partM,...partS].map(e=>e.id);
 }
 
 /* ---------- player state ---------- */
@@ -1099,7 +1123,8 @@ function render(){
   $('main').textContent='Fertig';$('pause').disabled=true;$('skip').disabled=true;$('exNext').textContent='';
  }else{
   const rest=S.phase==='rest';
-  $('phase').textContent=S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?'Pause · gleich: '+e.n:S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length);
+  const PT=S.prog?'':'Teil '+partOf(e)+' · ',nx0=byId[S.list[S.idx-1]];
+  $('phase').textContent=rest&&!S.paused&&PT&&nx0&&partOf(nx0)!==partOf(e)?'Gleich Teil 2: Stretching':PT+(S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?'Pause · gleich: '+e.n:S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length));
   $('exName').textContent=e.n.replace(/\s*\([^)]*\)/g,'').trim();$('exCue').textContent=e.t;
   if(S.howFor!==S.idx){S.howFor=S.idx;$('play').classList.remove('how');$('howBtn').setAttribute('aria-expanded','false')}
   renderFb();
@@ -1124,38 +1149,40 @@ function renderBrief(){
  if(S.prog){const pr=progById[S.prog];const k='p|'+S.prog;if(k===briefKey)return;briefKey=k;const box=$('brief');
   const zs={};for(const id of S.list)for(const z of zonesOf(byId[id]))zs[z]=(zs[z]||0)+1;const top=Object.entries(zs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([z])=>z);
   box.innerHTML='<div class="dl">Sonderprogramm</div><h3>'+esc(pr.n)+'</h3><p>'+esc(pr.w)+'</p>'+(top.length?'<ul>'+top.map(z=>'<li><b>'+esc(z)+'</b>'+esc(ZONES[z]||'')+'</li>').join('')+'</ul>':'');box.hidden=false;return}
- const k=prefs.mode+'|'+prefs.pos+'|'+prefs.sp.join('+')+'|'+S.list.join(',');if(k===briefKey)return;briefKey=k;
+ const k='v2|'+prefs.pos+'|'+prefs.sp.join('+')+'|'+S.list.join(',');if(k===briefKey)return;briefKey=k;
  const box=$('brief');if(!S.list.length){box.hidden=true;return}
  const w={};let tot=0;
  for(const id of S.list){const e=byId[id];const zs=zonesOf(e);const t=secs(e);if(!zs.length)continue;for(const z of zs){w[z]=(w[z]||0)+t/zs.length;tot+=t/zs.length}}
  const top=Object.entries(w).sort((a,b)=>b[1]-a[1]);
  const main=top.filter(([,v],i)=>i<3&&(i===0||v/tot>=.14)).map(([z])=>z);
- const isStr=prefs.mode==='stretching';
- const warm=!isStr&&S.list.length>1&&byId[S.list[0]].c==='Mobilität';
+ const isStr=false,sh=Math.round(shareS()*100),hasS=S.list.some(id=>partOf(byId[id])===2),hasM=S.list.some(id=>partOf(byId[id])===1);
+ const warm=hasM&&S.list.length>1&&byId[S.list[0]].c==='Mobilität';
  let why=isStr?'Lange, ruhige Haltezeiten: Erst nach 20 bis 30 Sekunden lässt die Grundspannung im Muskel nach. Deshalb dranbleiben und ruhig ausatmen.'
-  :(warm?'Erst mobilisieren, damit die Gelenke bereit sind. Danach wechseln sich Kraft und Stabilität ab: Eine Muskelgruppe erholt sich, während die andere arbeitet.':'Kraft und Stabilität wechseln sich ab: Eine Muskelgruppe erholt sich, während die andere arbeitet.');
+  :((hasM?'Teil 1 macht dich warm und kräftigt: '+(warm?'erst mobilisieren, dann wechseln sich Kraft und Stabilität ab.':'Kraft und Stabilität wechseln sich ab, so erholt sich eine Muskelgruppe, während die andere arbeitet.'):'')+(hasS?(hasM?' ':'')+'Teil 2 dehnt, solange die Muskeln warm sind, und endet mit dem Boden-Block für Beinrückseite und Hüfte. Diese Dosis gibt es jeden Tag, weil Beweglichkeit nur mit Regelmäßigkeit wächst.':''));
  if(prefs.pos==='stehen')why+=' Alles im Stehen, also auch im Büro machbar.';else if(prefs.pos==='boden')why+=' Alles im Sitzen oder Liegen, eine Matte hilft.';
  const F=focus();const rounds=(()=>{const c={};S.list.forEach(id=>c[id]=(c[id]||0)+1);return Math.max(...Object.values(c))})();
  if(!isStr&&rounds>1)why+=' Die Hauptübungen laufen als Zirkel in '+rounds+' Runden.';
- if(F.own&&!EX.some(e=>inView(e)&&isOn(e)&&(F.sport?(e.fuer||[]).includes(F.sport):zonesOf(e).includes(F.n))))why+=' Für '+F.n+' gibt es hier noch keine passende Übung. Schau bei '+(isStr?'Mobi & Stabi':'Stretching')+' oder füge eine über ein Bild hinzu.';
+ if(F.own&&!EX.some(e=>posOk(e)&&isOn(e)&&(F.sport?(e.fuer||[]).includes(F.sport):zonesOf(e).includes(F.n))))why+=' Für '+F.n+' gibt es hier noch keine passende Übung. Füge eine über ein Bild hinzu.';
  if(deload())why+=' Diese Woche ist Entlastungswoche: alle Mengen 20 % leichter, damit sich Sehnen und Gelenke an das Training anpassen.';
- box.innerHTML='<div class="dl">'+(F.own?'Eigener Fokus heute: '+esc(F.n)+' (statt '+DAYN[dow()]+': '+esc(FOCUS[dow()].n)+')':DAYN[dow()]+': '+esc(F.n))+'</div><p>'+esc(F.w)+'</p><h3 style="margin-top:12px">'+(main.length?(isStr?'Heute dehnst du vor allem ':'Heute stärkst du vor allem ')+esc(joinAnd(main)):'Deine Einheit heute')+'</h3><p>'+esc(why)+'</p>'+
+ box.innerHTML='<div class="dl">'+(F.own?'Eigener Fokus heute: '+esc(F.n)+' (statt '+DAYN[dow()]+': '+esc(FOCUS[dow()].n)+')':DAYN[dow()]+': '+esc(F.n))+'</div><p>'+esc(F.w)+'</p><p class="mixl"><b>Heute: '+(100-sh)+' % Mobi &amp; Stabi, '+sh+' % Stretching.</b> '+(F.own?'Bei eigenem Fokus bleibt ein Drittel fürs Dehnen.':FOCUS[dow()].easy?'Leichter Tag, deshalb mehr Dehnen.':'Trainingstag, deshalb mehr Kraft und Stabilität.')+'</p><h3 style="margin-top:12px">'+(main.length?'Heute trainierst du vor allem '+esc(joinAnd(main)):'Deine Einheit heute')+'</h3><p>'+esc(why)+'</p>'+
   '<ul>'+main.map(z=>'<li><b>'+esc(z)+'</b>'+esc(ZONES[z]||'')+'</li>').join('')+'</ul>'+sportBrief(F)+
   (top.length?'<div class="zb" aria-label="Anteil nach Körperbereich">'+top.slice(0,5).map(([z,v])=>'<span>'+esc(z)+'</span><i style="width:'+(v/top[0][1]*100).toFixed(0)+'%"></i><span class="pc">'+Math.round(v/tot*100)+' %</span>').join('')+'</div>':'');
  box.hidden=false}
 function renderQueue(){
  renderBrief();
  const n=S.list.length,d=S.done.length;
- const sec=Math.round(S.list.reduce((a,id)=>a+secs(byId[id]),0)+REST()*Math.max(0,n-1));
+ const sec=Math.round(listSecs(S.list));
  if(!S.prog&&S.list.length>1)$('dayLine').textContent=DAYN[dow()];$('dayTitle').textContent=focus().n;
- const uq=new Set(S.list).size;if(!S.prog&&S.list.length>1)$('startSub').textContent=n?(prefs.mode==='stretching'?'Stretching':'Mobi & Stabi')+' · '+uq+' Übungen · ca. '+Math.max(1,Math.round(sec/60))+' Min.':'Keine passenden Übungen';$('start').disabled=!n;
- $('prepLine').textContent=S.prog?'Sonderprogramm':DAYN[dow()]+' · '+(prefs.mode==='stretching'?'Stretching: ':'')+focus().n;$('prepT').textContent=S.prog?progById[S.prog].n:'Deine Einheit';
+ const uq=new Set(S.list).size;if(!S.prog&&S.list.length>1)$('startSub').textContent=n?'Stabi + Stretching · '+uq+' Übungen · ca. '+Math.max(1,Math.round(sec/60))+' Min.':'Keine passenden Übungen';$('start').disabled=!n;
+ $('prepLine').textContent=S.prog?'Sonderprogramm':DAYN[dow()]+' · '+focus().n;
+ if(!S.prog){const a=S.list.filter(id=>partOf(byId[id])===1),b=S.list.filter(id=>partOf(byId[id])===2),mm=l=>Math.max(l.length?1:0,Math.round(listSecs(l)/60));$('p1m').textContent=a.length?'Teil 1 · ca. '+mm(a)+' Min.':'Teil 1 · heute nicht';$('p2m').textContent=b.length?'Teil 2 · ca. '+mm(b)+' Min.':'Teil 2 · heute nicht'}$('prepT').textContent=S.prog?progById[S.prog].n:'Deine Einheit';
  $('qinfo').textContent=d+' / '+n+' · ca. '+Math.floor(sec/60)+':'+pad(sec%60)+' Min.';
  $('qbar').style.width=(n?d/n*100:0)+'%';
  if($('prep').hidden&&qKey)return;const qk=S.list.join(',')+'|'+S.idx+'|'+S.phase;if(qk===qKey)return;qKey=qk;
  $('queue').innerHTML=S.list.map((id,i)=>{const e=byId[id];const done=i<S.idx||S.phase==='finished';
   const cls=done?'done':(i===S.idx&&S.phase!=='ready'?'cur':'');
-  return '<div class="q '+cls+'"><b>'+(done?'✓':i+1)+'</b><div class="qf" data-qf="'+esc(figKey(e))+'"></div><span class="nm">'+esc(e.n)+'</span><span class="am">'+esc(amtText(e))+'</span></div>'}).join('');
+  const ph=!S.prog&&(i===0||partOf(byId[S.list[i-1]])!==partOf(e))?'<div class="qh">'+(partOf(e)===1?'Teil 1 · Mobi &amp; Stabi':'Teil 2 · Stretching · endet mit dem Boden-Block')+'</div>':'';
+  return ph+'<div class="q '+cls+'"><b>'+(done?'✓':i+1)+'</b><div class="qf" data-qf="'+esc(figKey(e))+'"></div><span class="nm">'+esc(e.n)+'</span><span class="am">'+esc(amtText(e))+'</span></div>'}).join('');
  for(const b of $('queue').querySelectorAll('[data-qf]'))mountFig(b,b.dataset.qf);
 }
 
@@ -1171,7 +1198,7 @@ function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase=
  if(e.k==='time')startTimer(amount(e)*(e.s?2:1));else{clearInterval(tick)}render()}
 function finishEx(){if(S.idx<S.list.length-1)endTone();const id=S.list[S.idx];S.done.push(id);logDone(id);S.idx++;S.fb=S.list.indexOf(id,S.idx)<0?id:null;S.fbDone='';
  if(S.idx>=S.list.length){finish();return}
- S.phase='rest';S.ten=false;startTimer(REST());{const n=byId[S.list[S.idx]];say('Pause. Als Nächstes: '+(n?n.n:''),520)}render()}
+ S.phase='rest';S.ten=false;{const n=byId[S.list[S.idx]],pv=byId[S.list[S.idx-1]];startTimer(REST(n));const sw=!S.prog&&n&&pv&&partOf(n)!==partOf(pv);say((sw?'Teil 2. Stretching. ':'Pause. ')+'Als Nächstes: '+(n?n.n:''),520)}render()}
 function finish(){clearInterval(tick);S.phase='finished';beep(880,.15);setTimeout(()=>beep(1175,.3),180);say('Geschafft. Stark gemacht!',650);render()}
 function reset(list){clearInterval(tick);if(!list)progRest=0;S={list:list||build(),idx:0,phase:'ready',left:0,total:0,done:[],paused:false,half:false,fb:null,fbDone:''};briefKey='';render()}
 
@@ -1193,6 +1220,9 @@ const PROGS=[
  {id:'morning',n:'Morning Stretch',fig:'wgs',d:'Sanft wach werden, Gelenke ölen',rest:8,
   ids:['kind','katzekuh','openbook','wgs','hip9090','hocke','seitneig','hueftcars'],
   w:'Morgens sind Bandscheiben und Gelenke noch steif von der Nacht. Der Ablauf weckt den Körper von unten nach oben: erst ruhig am Boden, dann in den Stand. Fließende Bewegungen statt langem Halten bringen den Kreislauf in Schwung.'}];
+PROGS.push({id:'stretch',n:'Nur Dehnen',fig:'kind',d:'Ruhiger Tag: alles Wichtige einmal gedehnt',rest:10,
+  ids:['wadeD','hamstand','quad','adduktor','brust','seitneig','hueftbeuger','taube','hamstring','kind'],
+  w:'Für Tage, an denen du nur dehnen willst: von den Waden über Beinrückseite und Hüfte bis zu Brust und Flanke. Erst im Stehen, dann am Boden. Beinrückseite, Taube und Kindhaltung sind auch dein Boden-Block. Ruhig ausatmen, nicht wippen.'});
 const progById=Object.fromEntries(PROGS.map(p=>[p.id,p]));
 function progSecs(pr){const l=pr.ids.filter(id=>byId[id]);return l.reduce((a,id)=>a+secs(byId[id]),0)+pr.rest*Math.max(0,l.length-1)}
 function renderProgs(){$('progs').innerHTML=PROGS.map(pr=>'<button type="button" class="prog" data-prog="'+pr.id+'"><div class="pf" data-pf="'+pr.fig+'"></div><span class="pt"><strong>'+esc(pr.n)+'</strong><small>'+esc(pr.d)+'</small></span><span class="pm">'+Math.max(1,Math.round(progSecs(pr)/60))+' Min.</span></button>').join('');
@@ -1214,7 +1244,7 @@ $('go').onclick=()=>{if(!S.list.length)return;primeVoice();openPlay()};
 $('close').onclick=()=>{if(S.phase==='finished'||S.phase==='ready'){closePlay();return}
  if(Date.now()-closeArmed<3000){closePlay();return}closeArmed=Date.now();S.paused=true;render();$('phase').textContent='Nochmal tippen zum Beenden';setTimeout(()=>{if(!$('play').hidden)render()},3000)};
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('prep').hidden)closePrep();if(ev.key===' '&&!$('play').hidden&&ev.target===document.body){ev.preventDefault();$('main').click()}});
-$('skip').onclick=()=>{clearInterval(tick);hush();S.idx++;if(S.idx>=S.list.length){finish();return}S.phase=S.phase==='ready'?'ready':'rest';if(S.phase==='rest'){S.ten=false;startTimer(REST());const n=byId[S.list[S.idx]];say('Als Nächstes: '+(n?n.n:''),150)}render()};
+$('skip').onclick=()=>{clearInterval(tick);hush();S.idx++;if(S.idx>=S.list.length){finish();return}S.phase=S.phase==='ready'?'ready':'rest';if(S.phase==='rest'){S.ten=false;startTimer(REST(byId[S.list[S.idx]]));const n=byId[S.list[S.idx]];say('Als Nächstes: '+(n?n.n:''),150)}render()};
 $('mix').onclick=()=>{prefs.mix={d:todayKey(),n:mixN()+1};savePrefs();reset()};
 
 /* options */
@@ -1256,13 +1286,11 @@ $('goal').onchange=()=>{prefs.gm=+$('goal').value;savePrefs();renderWeek()};
 /* library */
 const MODE_NAME={mobi_stabi:'Mobi & Stabi',stretching:'Stretching'};
 function setTog(m,v){m.dataset.v=v;const bs=[...m.querySelectorAll('button')];bs.forEach((b,i)=>{b.setAttribute('aria-checked',b.dataset.v===v);if(b.dataset.v===v)m.style.setProperty('--i',i)})}
-function renderMode(){setTog($('mode'),prefs.mode);setTog($('pos'),prefs.pos);}
-function setMode(v){if(!KATS.includes(v)||v===prefs.mode)return;prefs.mode=v;savePrefs();renderMode();renderCards();if(S.phase==='ready'||S.phase==='finished')reset()}
-$('mode').onclick=ev=>{const b=ev.target.closest('button');if(b)setMode(b.dataset.v)};
+function renderMode(){setTog($('pos'),prefs.pos);}
+function setMode(v){}
 function setPos(v){if(v===prefs.pos)return;prefs.pos=v;savePrefs();renderMode();renderCards();if(S.phase==='ready'||S.phase==='finished')reset()}
 $('pos').onclick=ev=>{const b=ev.target.closest('button');if(b)setPos(b.dataset.v)};
 $('pos').onkeydown=ev=>{const o=['alle','stehen','boden'];let i=o.indexOf(prefs.pos);if(ev.key==='ArrowLeft')i=Math.max(0,i-1);else if(ev.key==='ArrowRight')i=Math.min(2,i+1);else return;ev.preventDefault();setPos(o[i]);$('pos').querySelector('[data-v="'+o[i]+'"]').focus()};
-$('mode').onkeydown=ev=>{if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.preventDefault();const v=ev.key==='ArrowLeft'?'mobi_stabi':'stretching';setMode(v);$('mode').querySelector('[data-v="'+v+'"]').focus()}};
 let archF=ls.get('archF','alle'),archQ='';
 const GROUPS=[['mobi_stabi','Mobi & Stabi','Aktiv: Der Muskel arbeitet und hält die Position.',[['Mobilität',e=>e.c==='Mobilität'],['Stabilität',e=>e.c==='Stabilität'],['Kraft',e=>e.c==='Kraft'],['Weitere',e=>!['Mobilität','Stabilität','Kraft'].includes(e.c)]]],
  ['stretching','Stretching','Passiv: Der Muskel wird lang gehalten, 30 bis 60 Sekunden.',[['Im Stehen',e=>e.pos==='stehen'],['Sitzen & Liegen',e=>e.pos!=='stehen']]]];
