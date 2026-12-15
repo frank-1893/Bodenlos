@@ -236,6 +236,10 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .mode.tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:0;padding:10px 14px 14px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--shadow);text-align:left;color:var(--ink);transition:background .25s,box-shadow .25s,outline-color .25s;outline:2px solid transparent;outline-offset:-2px}
 .mode.tiles button[aria-checked=true]{background:light-dark(#fff,rgba(255,255,255,.14));outline-color:var(--acc)}
 .mode.tiles b{font-size:17px;font-weight:800}
+.mode.tiles .wk{display:flex;gap:5px;margin:6px 0 3px}
+.mode.tiles .wk i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.mode.tiles .wk i.on{background:var(--acc)}.mode.tiles .wk.d i.on{background:#E8875A}
+.mode.tiles small b{color:var(--ink)}
 .mode.tiles small{font-size:12.5px;color:var(--mute);font-weight:500}
 .tfig{display:block;width:100%;max-width:150px;align-self:center;margin-bottom:2px}
 @media(max-width:380px){.mode.tiles b{font-size:15px}}
@@ -336,6 +340,11 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .cal .c.goal{background:var(--acc);color:var(--accink);font-weight:800}
 .cal .c.today{outline:2px solid var(--ink);outline-offset:2px}
 .cal .c span{position:relative}
+.cal .c .kd{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);display:flex;gap:3px}
+.cal .c .kd i{width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 1.5px light-dark(#fff,#123)}
+.cal .c .kd i.s{background:var(--acc)}.cal .c .kd i.d{background:#E8875A}
+.cal .c.goal .kd i.s{background:#fff;box-shadow:none}
+.lg.s,.lg.d{width:10px;height:10px}.lg.s{background:var(--acc)}.lg.d{background:#E8875A}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:13px;color:var(--mute)}
 .legend span{display:flex;align-items:center;gap:6px}
 .lg{display:inline-block;width:14px;height:14px;border-radius:50%}
@@ -507,7 +516,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
    <div class="dayrow"><span id="dayLine">Heute</span> · <b id="dayTitle">Heute</b> · <button type="button" class="wplink" id="wpLink">Plan ›</button></div>
    <button type="button" class="hfloor" id="hFloor" hidden></button>
   </div>
-  <div class="mode tiles" id="mode" role="radiogroup" aria-label="Trainingsart" data-v="mobi_stabi"><button role="radio" data-v="mobi_stabi" aria-checked="true"><span class="tfig" data-st="wgs"></span><b>Mobi &amp; Stabi</b><small>Aktiv bewegen &amp; halten</small></button><button role="radio" data-v="stretching" aria-checked="false"><span class="tfig" data-st="taube"></span><b>Stretching</b><small>Passiv dehnen</small></button></div>
+  <div class="mode tiles" id="mode" role="radiogroup" aria-label="Trainingsart" data-v="mobi_stabi"><button role="radio" data-v="mobi_stabi" aria-checked="true"><span class="tfig" data-st="wgs"></span><b>Mobi &amp; Stabi</b><span class="wk" id="wkS"></span><small id="wkSL"></small></button><button role="radio" data-v="stretching" aria-checked="false"><span class="tfig" data-st="taube"></span><b>Stretching</b><span class="wk d" id="wkD"></span><small id="wkDL"></small></button></div>
   <div class="selcard">
   <div class="mode" id="pos" role="radiogroup" aria-label="Position"><span class="thumb"></span><button role="radio" data-v="alle" aria-checked="true">Alle</button><button role="radio" data-v="stehen" aria-checked="false">Im Stehen</button><button role="radio" data-v="boden" aria-checked="false">Sitzen &amp; Liegen</button></div>
   <div class="dialbox">
@@ -624,7 +633,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   <div class="month glass">
    <div class="mhead"><h2 id="weekTitle">Monat</h2><div class="mnav"><button type="button" id="mPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="mNext" aria-label="Nächster Monat">›</button></div></div>
    <div class="cal" id="days" role="grid" aria-label="Trainingskalender"></div>
-   <div class="legend"><span><i class="lg goal"></i>Tagesziel erreicht</span><span><i class="lg part"></i>trainiert</span><span><i class="lg today"></i>heute</span></div>
+   <div class="legend"><span><i class="lg goal"></i>Tagesziel erreicht</span><span><i class="lg part"></i>trainiert</span><span><i class="lg today"></i>heute</span><span><i class="lg s"></i>Stabi</span><span><i class="lg d"></i>Dehnen</span></div>
   </div>
  </div>
 </section>
@@ -968,7 +977,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ls={get(k,d){try{const v=localStorage.getItem('kp_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kp_'+k,JSON.stringify(v))}catch(e){}}};
 
 over=ls.get('custom',{});rebuild();
-let prefs=Object.assign({min:10,goal:7,gm:7,rest:20,off:[],mode:'mobi_stabi',voice:true},ls.get('prefs',{}));
+let prefs=Object.assign({min:10,goal:7,gm:7,rest:20,off:[],mode:'mobi_stabi',voice:true,wkS:2,wkD:4},ls.get('prefs',{}));
 if(Array.isArray(prefs.on)){const known=['liege','knie','ausfall','becken','dips','wade','superman','wand','plank','seit','birddog','deadbug','einbein','bergst',...Object.keys(over)];
  prefs.off=known.filter(id=>!prefs.on.includes(id));delete prefs.on;delete prefs.cat;delete prefs.lvl}
 if(!KATS.includes(prefs.mode))prefs.mode='mobi_stabi';
@@ -1475,7 +1484,13 @@ function logDone(id){
 const wdn=['Mo','Di','Mi','Do','Fr','Sa','So'];
 let mOff=0;
 const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function renderTRing(){const k=todayKey();const m=days[k]?days[k].items.reduce((a,it)=>a+(+it.s>0?+it.s:byId[it.id]?secs(byId[it.id]):60),0)/60:0;
+function kinds(k){const r={s:false,d:false};if(days[k])for(const it of days[k].items){const e=byId[it.id];if(!e)continue;if(e.kategorie==='stretching')r.d=true;else r.s=true}return r}
+function weekKinds(){const now=new Date();const td=(now.getDay()+6)%7;let s=0,d=0;for(let i=0;i<=td;i++){const r=kinds(key(new Date(now.getFullYear(),now.getMonth(),now.getDate()-td+i)));if(r.s)s++;if(r.d)d++}return {s,d}}
+function renderWk(){const w=weekKinds();for(const [id,n,of] of [['wkS',w.s,prefs.wkS],['wkD',w.d,prefs.wkD]]){
+ $(id).innerHTML=Array.from({length:of},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
+ $(id+'L').innerHTML=n>=of?'<b>✓ '+Math.min(n,of)+' von '+of+'</b> diese Woche':n+' von '+of+' diese Woche';
+ $(id).setAttribute('aria-label',n+' von '+of+' Tagen diese Woche')}}
+function renderTRing(){renderWk();const k=todayKey();const m=days[k]?days[k].items.reduce((a,it)=>a+(+it.s>0?+it.s:byId[it.id]?secs(byId[it.id]):60),0)/60:0;
  const C=2*Math.PI*19,f=Math.min(1,m/prefs.gm);const a=$('tArc');a.style.strokeDasharray=C;a.style.strokeDashoffset=C*(1-f);
  $('tVal').textContent=f>=1?'✓':Math.floor(m);
  {const has=k=>days[k]&&days[k].items.length;let st=0;const d=new Date();const today=!!has(key(d));if(!today)d.setDate(d.getDate()-1);while(has(key(d))){st++;d.setDate(d.getDate()-1)}
@@ -1500,10 +1515,10 @@ function renderWeek(){
  const cnt=k=>days[k]?days[k].items.length:0;
  const mins=k=>days[k]?days[k].items.reduce((a,it)=>a+(+it.s>0?+it.s:byId[it.id]?secs(byId[it.id]):60),0)/60:0;
  let html=wdn.map(w=>'<div class="wd" aria-hidden="true">'+w+'</div>').join('')+'<div></div>'.repeat(lead);let goalDays=0,trained=0;
- for(let d=1;d<=nd;d++){const k=key(new Date(y,m,d));const c=mins(k);const fut=k>tk;
+ for(let d=1;d<=nd;d++){const k=key(new Date(y,m,d));const c=mins(k);const fut=k>tk;const kk=kinds(k);
   const g=c>=prefs.gm;if(g)goalDays++;if(c)trained++;
   const cls=['c',g?'goal':c?'part':'',fut?'fut':'',k===tk?'today':''].filter(Boolean).join(' ');
-  html+='<div class="'+cls+'"'+(c&&!g?' style="--p:'+Math.max(6,Math.round(c/prefs.gm*100))+'"':'')+' role="gridcell" aria-label="'+d+'. '+MON[m]+(c?': '+Math.round(c)+' Minuten'+(g?', Tagesziel erreicht':''):'')+(k===tk?', heute':'')+'"><span>'+d+'</span></div>'}
+  html+='<div class="'+cls+'"'+(c&&!g?' style="--p:'+Math.max(6,Math.round(c/prefs.gm*100))+'"':'')+' role="gridcell" aria-label="'+d+'. '+MON[m]+(c?': '+Math.round(c)+' Minuten'+(g?', Tagesziel erreicht':''):'')+(k===tk?', heute':'')+(c?(kk.s?', Stabi':'')+(kk.d?', Dehnen':''):'')+'"><span>'+d+'</span>'+(kk.s||kk.d?'<span class="kd" aria-hidden="true">'+(kk.s?'<i class="s"></i>':'')+(kk.d?'<i class="d"></i>':'')+'</span>':'')+'</div>'}
  $('days').innerHTML=html;
  $('weekTitle').textContent=MON[m]+' '+y;$('mNext').disabled=mOff>=0;
  let streak=0;let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
