@@ -375,8 +375,13 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .play .readout{gap:6px}
 .play .readout .big{font-size:clamp(44px,8dvh,72px)}
 .play .info h2{font-size:clamp(22px,3.4dvh,30px);margin:0}
-.play .cue{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.play .why{margin-top:6px;font-size:14px;line-height:1.4}
+.play .cue{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.play .why{display:none!important}
+.howbtn{display:none}
+.play .howbtn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);color:var(--mute);font-size:14px;font-weight:600;margin-top:4px}
+.play .howbtn span{transition:transform .2s}.play.how .howbtn span{transform:rotate(180deg)}
+.play:not(.how) .cue{display:none}
+.play.rest .howbtn{display:none}
 .play .why .wc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .play .tags{display:none}
 .play .ring>svg circle{stroke-width:5}
@@ -390,8 +395,8 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .play .ctrl .pri{min-width:min(190px,44vw);min-height:64px;font-size:19px;font-weight:800}
 .icb2{width:56px;height:56px;min-height:56px;padding:0;display:grid;place-items:center;border-radius:50%}
 .icb2:disabled{opacity:.35}
-@media(max-height:680px){.play .why{display:none}.play .cue{-webkit-line-clamp:2}}
-@media(max-height:560px){.play .cue{display:none}}
+@media(max-height:680px){.play .cue{-webkit-line-clamp:3}}
+@media(max-height:560px){.play .cue{-webkit-line-clamp:2}}
 .sport{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .sport>span{font-weight:600;color:var(--mute);font-size:15px;margin-right:2px}
 .sport button{min-height:40px;padding:0 16px;font-size:15px;font-weight:600;background:var(--glass);color:var(--mute)}
@@ -532,6 +537,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
  <div class="info">
   <div class="readout"><span class="big" id="big">8</span><span class="unit" id="unit">Wdh.</span></div>
   <h2 id="exName">Liegestütz</h2>
+  <button type="button" class="howbtn" id="howBtn" aria-expanded="false">Anleitung <span aria-hidden="true">⌄</span></button>
   <p class="cue" id="exCue"></p>
   <p class="why" id="exWhy" hidden></p>
   <div class="fb" id="fb" hidden><p id="fbQ"></p><div id="fbB"><button data-fb="1">Zu leicht</button><button data-fb="0">Passt</button><button data-fb="-1">Zu schwer</button></div></div>
@@ -1075,7 +1081,8 @@ function render(){
  }else{
   const rest=S.phase==='rest';
   $('phase').textContent=S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?'Pause · gleich: '+e.n:S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length);
-  $('exName').textContent=e.n;$('exCue').textContent=e.t;
+  $('exName').textContent=e.n.replace(/\s*\([^)]*\)/g,'').trim();$('exCue').textContent=e.t;
+  if(S.howFor!==S.idx){S.howFor=S.idx;$('play').classList.remove('how');$('howBtn').setAttribute('aria-expanded','false')}
   renderFb();
   const w=$('exWhy');if(e.why){w.innerHTML='<span class="wc"><b>Wofür:</b> '+esc(e.why)+'</span>';w.hidden=false}else w.hidden=true;
   $('exTags').innerHTML=[e.c,e.f,amtText(e)].map(x=>'<span class="tag">'+esc(x)+'</span>').join('');
@@ -1153,6 +1160,7 @@ $('main').onclick=()=>{const e=byId[S.list[S.idx]];
  if(S.phase==='finished'||!e){closePlay();return}
  if(S.phase==='ready'||S.phase==='rest'){beginWork();return}
  if(S.phase==='work'){clearInterval(tick);finishEx()}};
+$('howBtn').onclick=()=>{const on=$('play').classList.toggle('how');$('howBtn').setAttribute('aria-expanded',String(on))};
 $('pause').onclick=()=>{S.paused=!S.paused;if(S.paused)hush();render()};
 $('voice').onclick=()=>{prefs.voice=!prefs.voice;savePrefs();renderVoice();if(prefs.voice)say('Sprachansage an',0);else hush()};renderVoice();
 /* special programs */
