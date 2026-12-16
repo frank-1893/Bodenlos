@@ -1478,7 +1478,7 @@ function showTab(t,noScroll){for(const v of document.querySelectorAll('.view'))v
  for(const b of document.querySelectorAll('.tabbar button'))b.toggleAttribute('aria-current',b.dataset.tab===t),b.dataset.tab===t&&b.setAttribute('aria-current','page');
  if(!noScroll)scrollTo({top:0});if(t==='arch')renderCards();if(t==='cal')renderWeek();if(t==='goal'){renderWeek();renderFloor();zSub(goalSub||'ov',noScroll);goalSub=null}}
 let goalSub=null;
-function zSub(sb,noScroll){$('vGoal').dataset.sub=sb;if(!noScroll)scrollTo({top:0});renderZOv()}
+function zSub(sb,noScroll){$('vGoal').dataset.sub=sb;if(!noScroll)scrollTo({top:0});renderZOv();if(sb==='boden')requestAnimationFrame(()=>{try{const L=fList(),t=floorD[todayKey()];fSet(t?+t.cm:L.length?L[L.length-1].cm:fV,true)}catch(e){}})}
 function renderZOv(){try{
  const L=fList(),last=L[L.length-1],first=L[0];
  if(!last){$('zvB').textContent='–';$('zsB').textContent='noch keine Messung';$('zxB').innerHTML=''}
