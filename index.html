@@ -246,6 +246,25 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .brand span{color:var(--acc)}
 .wplink{border:0;background:none;padding:0;min-height:32px;margin-top:2px;font-size:14px;font-weight:600;color:var(--acc)}
 .wph{font-size:20px;margin:22px 4px 6px}
+/* Ziel: Übersicht in Kacheln */
+#vGoal [data-zpart]{display:none}
+#vGoal[data-sub="boden"] [data-zpart="boden"],#vGoal[data-sub="bau"] [data-zpart="bau"],#vGoal[data-sub="serie"] [data-zpart="serie"],#vGoal[data-sub="monat"] [data-zpart="monat"]{display:block}
+#vGoal:not([data-sub="ov"]) .zov,#vGoal[data-sub="ov"] .zback{display:none}
+#vGoal[data-sub="bau"] .zhd,#vGoal[data-sub="serie"] .zhd,#vGoal[data-sub="monat"] .zhd{display:none}
+#vGoal[data-sub="bau"] .pz{margin-top:6px}
+#vGoal[data-sub="serie"] .wph,#vGoal[data-sub="monat"] .wph{font-size:clamp(34px,10vw,48px);font-weight:800;letter-spacing:-.03em;margin:6px 2px 14px}
+.zback{min-height:40px;border:0;background:none;padding:0 2px;color:var(--acc);font-size:16px;font-weight:700;margin:0 0 6px}
+.ztiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+.ztile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:138px;border-radius:26px;padding:14px 15px;text-align:left;font-weight:500;width:100%;min-width:0}
+.ztile:active{transform:scale(.98)}
+.zl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute)}.zl i{font-style:normal}
+.zx{display:block;min-height:22px}.zx svg{display:block;width:100%;height:28px}
+.zx .pl{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.zx .fl{stroke:var(--ink);stroke-width:2}
+.zx .dt{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.zx .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:120px}.zx .mg i{aspect-ratio:1;border-radius:50%;background:var(--line)}.zx .mg i.g{background:var(--acc)}.zx .mg i.p{background:color-mix(in srgb,var(--acc) 40%,transparent)}.zx .mg i.f{opacity:.4}.zx .wk7{max-width:none;gap:5px}.zx .wl{display:block;font-size:11px;color:var(--mute);margin-top:5px}
+.zv{display:block}.zv b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.zv b.a{color:var(--acc)}.zv small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.3}
+.zmeas{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:12px;min-height:60px;border-radius:24px;padding:0 10px 0 18px;font-size:16px}
+.zmeas span{background:var(--acc);color:var(--accink);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700}
 .floor{margin-top:16px;padding:14px 16px 14px;border-radius:28px}
 .fhead{margin-top:4px;font-size:clamp(46px,13vw,68px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .fhead span{color:var(--acc)}
@@ -658,13 +677,23 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 </section>
 </div>
 
-<div class="view" id="vGoal" data-view="goal" hidden>
+<div class="view" id="vGoal" data-view="goal" data-sub="ov" hidden>
 <section class="band">
  <div class="wrap narrow">
-  <div class="dayline">Dein Ziel</div>
-  <h1 class="fhead" id="fHead">Das ist Bodenlos<span aria-hidden="true">.</span></h1>
-  <p class="fsub" id="fSub"></p>
-  <section class="floor glass" id="floor" aria-label="Finger-Boden-Abstand">
+  <button type="button" class="zback" id="zBack">‹ Übersicht</button>
+  <div class="dayline zhd">Dein Ziel</div>
+  <h1 class="fhead zhd" id="fHead">Das ist Bodenlos<span aria-hidden="true">.</span></h1>
+  <p class="fsub zhd" id="fSub"></p>
+  <div class="zov" id="zOv">
+   <div class="ztiles">
+    <button type="button" class="ztile glass" data-go="boden"><span class="zl">Boden<i aria-hidden="true">›</i></span><span class="zx" id="zxB" aria-hidden="true"></span><span class="zv"><b class="a" id="zvB"></b><small id="zsB"></small></span></button>
+    <button type="button" class="ztile glass" data-go="bau"><span class="zl">Baustellen<i aria-hidden="true">›</i></span><span class="zx" id="zxP" aria-hidden="true"></span><span class="zv"><b id="zvP"></b><small id="zsP"></small></span></button>
+    <button type="button" class="ztile glass" data-go="serie"><span class="zl">Serie<i aria-hidden="true">›</i></span><span class="zx" id="zxS" aria-hidden="true"></span><span class="zv"><b id="zvS"></b><small id="zsS"></small></span></button>
+    <button type="button" class="ztile glass" data-go="monat"><span class="zl">Monat<i aria-hidden="true">›</i></span><span class="zx" id="zxM" aria-hidden="true"></span><span class="zv"><b id="zvM"></b><small id="zsM"></small></span></button>
+   </div>
+   <button type="button" class="zmeas glass" id="zMeas"><b id="zmT">Heute messen</b><span id="zmB">Eintragen</span></button>
+  </div>
+  <section class="floor glass" data-zpart="boden" id="floor" aria-label="Finger-Boden-Abstand">
    <div class="fchart" id="fChart"></div>
    <div class="fin">
     <div class="finl"><b>Heute messen</b><span id="fDate"></span></div>
@@ -681,11 +710,12 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
    <details class="ftable fhow"><summary>So misst du richtig</summary><p class="fhint">Kurz warm machen, Füße zusammen, Knie gestreckt, langsam vorbeugen. Dann mit dem Zollstock den Abstand zwischen Fingerspitzen und Boden messen. Kommst du weiter als bis zum Boden, wähle einen Wert unter 0. Am besten einmal pro Woche, immer zur gleichen Tageszeit.</p></details>
    <details class="ftable"><summary>Alle Messungen</summary><ul id="fList"></ul></details>
   </section>
-  <section class="pz" id="pz" aria-labelledby="pzH">
+  <section class="pz" data-zpart="bau" id="pz" aria-labelledby="pzH">
    <div class="pzhead"><div><h2 class="pzh" id="pzH">Bodenlose Baustellen<span aria-hidden="true">.</span></h2><p class="pzs" id="pzSent"></p><button type="button" class="pzlink" id="pzCheck">Wochencheck ›</button></div><div class="pzfig" id="pzFig" aria-hidden="true"></div></div>
    <div class="glass pzchart" id="pzChart"></div>
    <div class="pzchips" id="pzChips"></div>
   </section>
+  <div data-zpart="serie">
   <h2 class="wph">Dranbleiben</h2>
   <div class="glass zstats">
    <div class="stats">
@@ -700,11 +730,14 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
    </div>
    <p class="note" id="saveNote">Fortschritt wird geladen …</p>
   </div>
+  </div>
+  <div data-zpart="monat">
   <h2 class="wph">Monat</h2>
   <div class="month glass">
    <div class="mhead"><h2 id="weekTitle">Monat</h2><div class="mnav"><button type="button" id="mPrev" aria-label="Vorheriger Monat">‹</button><button type="button" id="mNext" aria-label="Nächster Monat">›</button></div></div>
    <div class="cal" id="days" role="grid" aria-label="Trainingskalender"></div>
    <div class="legend"><span><i class="lg goal"></i>Tagesziel erreicht</span><span><i class="lg part"></i>trainiert</span><span><i class="lg today"></i>heute</span><span><i class="lg s"></i>Stabi</span><span><i class="lg d"></i>Dehnen</span></div>
+  </div>
   </div>
  </div>
 </section>
@@ -1417,7 +1450,30 @@ $('archQ').oninput=ev=>{archQ=ev.target.value;renderCards()};
 /* ---------- tabs ---------- */
 function showTab(t,noScroll){for(const v of document.querySelectorAll('.view'))v.hidden=v.dataset.view!==t;
  for(const b of document.querySelectorAll('.tabbar button'))b.toggleAttribute('aria-current',b.dataset.tab===t),b.dataset.tab===t&&b.setAttribute('aria-current','page');
- if(!noScroll)scrollTo({top:0});if(t==='arch')renderCards();if(t==='cal')renderWeek();if(t==='goal'){renderWeek();renderFloor()}}
+ if(!noScroll)scrollTo({top:0});if(t==='arch')renderCards();if(t==='cal')renderWeek();if(t==='goal'){renderWeek();renderFloor();zSub(goalSub||'ov',noScroll);goalSub=null}}
+let goalSub=null;
+function zSub(sb,noScroll){$('vGoal').dataset.sub=sb;if(!noScroll)scrollTo({top:0});renderZOv()}
+function renderZOv(){try{
+ const L=fList(),last=L[L.length-1],first=L[0];
+ if(!last){$('zvB').textContent='–';$('zsB').textContent='noch keine Messung';$('zxB').innerHTML=''}
+ else{$('zvB').textContent=last.cm<=0?'Boden ✓':cmTxt(last.cm)+' cm';$('zsB').textContent=L.length>1?Math.max(0,first.cm-last.cm)+' cm geschafft':'erste Messung';
+  const P=L.slice(-8),hi=Math.max(...P.map(x=>x.cm))+1,lo=Math.min(...P.map(x=>x.cm))-1,Y=v=>3+(hi-v)/(hi-lo||1)*22;
+  $('zxB').innerHTML=P.length>1?'<svg viewBox="0 0 120 30" preserveAspectRatio="none">'+(lo<=0?'<line class="fl" x1="0" x2="120" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'"/>':'')+'<polyline class="pl" points="'+P.map((x,i)=>(4+i*112/(P.length-1)).toFixed(1)+','+Y(x.cm).toFixed(1)).join(' ')+'"/></svg>':''}
+ const op=pzOpen(),wk=wkKey(),miss=op.some(id=>!(pz.w[wk]&&isFinite(pz.w[wk][id])));
+ $('zvP').textContent=op.length;$('zsP').textContent=!op.length?'alles im Griff':'offen · '+(miss?'Check fällig':'Check erledigt');
+ $('zxP').innerHTML=op.map(id=>'<i class="dt" style="background:'+pzCol(id)+'"></i>').join('');
+ const st=+$('sStreak').textContent||0;$('zvS').textContent=st+(st===1?' Tag':' Tage');
+ const tk=todayKey(),mn=k=>days[k]?days[k].items.reduce((a,it)=>a+(+it.s>0?+it.s:byId[it.id]?secs(byId[it.id]):60),0)/60:0;
+ let wd='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=key(d),c=mn(k);wd+='<i class="'+(c>=prefs.gm?'g':c?'p':'')+'"></i>'}$('zxS').innerHTML='<span class="mg wk7">'+wd+'</span><span class="wl">letzte 7 Tage</span>';
+ const tm=mn(tk);$('zsS').textContent='heute '+(tm>0&&tm<1?'<1':Math.floor(tm))+' von '+prefs.gm+' Min.';
+ const now=new Date(),y=now.getFullYear(),m=now.getMonth(),nd=new Date(y,m+1,0).getDate();let g=0,cells='';
+ for(let d=1;d<=nd;d++){const k=key(new Date(y,m,d)),c=mn(k);if(c>=prefs.gm)g++;cells+='<i class="'+(c>=prefs.gm?'g':c?'p':k>tk?'f':'')+'"></i>'}
+ $('zxM').innerHTML='<span class="mg">'+cells+'</span>';$('zvM').textContent=g;$('zsM').textContent=(g===1?'Ziel-Tag im ':'Ziel-Tage im ')+MON[m];
+ const td=floorD[tk];$('zmT').textContent=td?'Heute gemessen: '+cmTxt(+td.cm)+' cm':'Heute messen';$('zmB').textContent=td?'Ändern':'Eintragen';
+}catch(e){}}
+$('zOv').onclick=ev=>{const b=ev.target.closest('[data-go]');if(b)zSub(b.dataset.go)};
+$('zBack').onclick=()=>zSub('ov');
+$('zMeas').onclick=()=>{zSub('boden',true);setTimeout(()=>$('fdial').scrollIntoView({block:'center',behavior:'smooth'}),60)};
 document.querySelector('.tabbar').onclick=ev=>{const b=ev.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)};
 
 /* ---------- add / edit exercises ---------- */
@@ -1611,7 +1667,7 @@ function renderTRing(){renderWk();const k=todayKey();const m=days[k]?days[k].ite
  {const has=k=>days[k]&&days[k].items.length;let st=0;const d=new Date();const today=!!has(key(d));if(!today)d.setDate(d.getDate()-1);while(has(key(d))){st++;d.setDate(d.getDate()-1)}
   $('hStreak').textContent=st;const c=$('sChip');c.classList.toggle('zero',!st);c.classList.toggle('risk',st>0&&!today);
   c.setAttribute('aria-label',st?st+(st===1?' Tag':' Tage')+' in Folge trainiert'+(today?'':', heute noch trainieren, damit die Serie hält'):'Noch keine Serie, starte heute');c.title=c.getAttribute('aria-label')}$('tRing').setAttribute('aria-label','Heute '+Math.floor(m)+' von '+prefs.gm+' Minuten, zu deinem Ziel');}
-$('tRing').onclick=()=>showTab('goal');$('sChip').onclick=()=>showTab('goal');$('hFloor').onclick=()=>showTab('goal');
+$('tRing').onclick=()=>showTab('goal');$('sChip').onclick=()=>showTab('goal');$('hFloor').onclick=()=>{goalSub='boden';showTab('goal')};
 for(const box of document.querySelectorAll('.tfig')){const svg=mountFig(box,box.dataset.st);if(svg)heroFigs.add(svg)}
 function renderPlanWeek(){renderTRing();
  const now=new Date();const td=(now.getDay()+6)%7;const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-td);const tk=todayKey();
@@ -1671,7 +1727,7 @@ $('fSave').onclick=()=>{const k=todayKey();const doc={date:k,cm:fV};floorD[k]=do
 $('fList').onclick=ev=>{const k=ev.target.dataset&&ev.target.dataset.fdel;if(!k)return;
  if(ev.target.dataset.arm!=='1'){ev.target.dataset.arm='1';ev.target.textContent='Wirklich löschen?';return}
  delete floorD[k];ls.set('floor',floorD);if(floorDb)writing=writing.then(()=>floorDb.db.doc(floorDb.path+'/'+k).delete()).catch(()=>{});renderFloor()};
-function renderFloor(){
+function renderFloor(){renderZOv();
  const L=fList(),last=L[L.length-1],first=L[0];const done=!!last&&last.cm<=0;
  $('vGoal').classList.toggle('done',done);
  $('fHead').innerHTML=(done?'Das ist nicht mehr Bodenlos':'Das ist Bodenlos')+'<span aria-hidden="true">.</span>';
@@ -1778,7 +1834,7 @@ function pzSentence(){const open=pzOpen(),done=Object.keys(pz.z).filter(id=>pzBy
  add(better,'wird besser','werden besser');add(same,'bleibt gleich','bleiben gleich');add(worse,'braucht mehr Ruhe','brauchen mehr Ruhe');add(done.length,'ist im Griff','sind im Griff');
  if(!parts.length)return 'Trag jede Woche ein, wie stark du die Stellen spürst. Der Plan kräftigt sie gezielt.';
  return parts.slice(0,-1).join(', ')+(parts.length>1?', ':'')+parts[parts.length-1]+'.'}
-function renderPz(){
+function renderPz(){renderZOv();
  $('pzFig').innerHTML=pzMan();$('pzChart').innerHTML=pzChart();$('pzSent').textContent=pzSentence();
  const wk=wkKey(),miss=pzOpen().some(id=>!(pz.w[wk]&&isFinite(pz.w[wk][id])));
  $('pzCheck').hidden=!pzOpen().length;$('pzCheck').innerHTML=(miss?'<i aria-hidden="true"></i>':'')+'Wochencheck ›';
