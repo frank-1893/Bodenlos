@@ -1799,7 +1799,7 @@ const wkKey=d=>{d=d?new Date(d):new Date();d.setDate(d.getDate()-(d.getDay()+6)%
 const pzOpen=()=>Object.keys(pz.z).filter(id=>pzById[id]&&!pz.z[id].done);
 const pzCol=id=>PZC[(pz.z[id]&&pz.z[id].c)||0];
 function pzVals(id){return Object.keys(pz.w).sort().filter(k=>pz.w[k]&&isFinite(pz.w[k][id])).map(k=>({k,v:+pz.w[k][id]}))}
-function pzSave(){ls.set('pz',pz);try{if(S&&S.phase==='ready'&&!S.prog&&$('play').hidden&&$('prep').hidden)reset()}catch(e){}if(pzDb)writing=writing.then(()=>pzDb.db.doc(pzDb.path+'/state').set(pz)).catch(()=>{});renderPz()}
+function pzSave(){ls.set('pz',pz);try{if(S&&S.phase==='ready'&&!S.prog&&$('play').hidden&&$('prep').hidden)reset()}catch(e){}if(pzDb)writing=writing.then(()=>pzDb.db.doc(pzDb.path+'/state').set(pzOut())).catch(()=>{});renderPz()}
 function limb(x1,y1,x2,y2,w1,w2,c){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,f=v=>v.toFixed(1);
  return '<path d="M'+f(x1+nx*w1/2)+' '+f(y1+ny*w1/2)+'L'+f(x2+nx*w2/2)+' '+f(y2+ny*w2/2)+'A'+w2/2+' '+w2/2+' 0 0 1 '+f(x2-nx*w2/2)+' '+f(y2-ny*w2/2)+'L'+f(x1-nx*w1/2)+' '+f(y1-ny*w1/2)+'A'+w1/2+' '+w1/2+' 0 0 1 '+f(x1+nx*w1/2)+' '+f(y1+ny*w1/2)+'Z" fill="'+c+'"/>'}
 function pzMan(){const P='var(--pzP)',P2='var(--pzP2)',J='var(--pzJ)';let g='',s='',m='';
@@ -1876,11 +1876,16 @@ $('pzSheet').onclick=ev=>{if(ev.target.id==='pzSheet'){pzClose();return}const b=
  if(x==='done'){pz.z[id].done=true;pzSave();pzQ=pzQ.filter(q=>q!==id);pzNext();return}
  if(x==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich entfernen? Der Verlauf geht verloren.';return}delete pz.z[id];for(const k in pz.w)if(pz.w[k])delete pz.w[k][id];pzSave();pzQ=pzQ.filter(q=>q!==id);pzNext()}};
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('pzSheet').hidden)pzClose()});
+/* Wochenwerte als Liste speichern: die Datenbank verwirft Schlüssel, die wie ein Datum aussehen */
+function pzOut(){const wl=[];for(const k in pz.w)for(const id in (pz.w[k]||{}))if(isFinite(pz.w[k][id]))wl.push({k,id,v:+pz.w[k][id]});return {z:pz.z,init:1,wl}}
+function pzIn(v){const w={};for(const e of (Array.isArray(v.wl)?v.wl:[]))if(e&&e.k&&e.id&&isFinite(e.v))(w[e.k]=w[e.k]||{})[e.id]=+e.v;
+ for(const k in (v.w||{}))for(const id in v.w[k])if(!(w[k]&&id in w[k]))(w[k]=w[k]||{})[id]=v.w[k][id];
+ for(const k in pz.w)for(const id in (pz.w[k]||{}))if(!(w[k]&&id in w[k]))(w[k]=w[k]||{})[id]=pz.w[k][id];return w}
 function syncPz(db,uid){const path='data/users/'+uid+'/lists/pz';let first=true;
  db.collection(path).onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
   const d=snap.docs.find(x=>x.id==='state');const v=d&&d.data();
-  if(first){first=false;pzDb={db,path};if(!v||!v.z){if(Object.keys(pz.z).length)writing=writing.then(()=>db.doc(path+'/state').set(pz)).catch(()=>{});return}}
-  if(v&&v.z){pz={z:v.z||{},w:v.w||{},init:1};ls.set('pz',pz);renderPz()}},()=>{})}
+  if(first){first=false;pzDb={db,path};if(!v||!v.z){if(Object.keys(pz.z).length)writing=writing.then(()=>db.doc(path+'/state').set(pzOut())).catch(()=>{});return}}
+  if(v&&v.z){const fresh=!Array.isArray(v.wl);pz={z:v.z||{},w:pzIn(v),init:1};ls.set('pz',pz);renderPz();if(fresh&&Object.keys(pz.w).length)writing=writing.then(()=>db.doc(path+'/state').set(pzOut())).catch(()=>{})}},()=>{})}
 /* which open zone does an exercise serve */
 function pzFor(id){for(const zid of pzOpen()){if(pzById[zid].ex.includes(id))return zid}return null}
 window.__pzOpen=pzOpen;
