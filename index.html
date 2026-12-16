@@ -1276,7 +1276,7 @@ function finishEx(){if(S.idx<S.list.length-1)endTone();const id=S.list[S.idx];S.
  S.phase='rest';S.ten=false;startTimer(REST());{const n=byId[S.list[S.idx]];say('Pause. Als Nächstes: '+(n?n.n:''),520)}render()}
 function finish(){clearInterval(tick);S.phase='finished';beep(880,.15);setTimeout(()=>beep(1175,.3),180);render();const ph=showFin();say(ph,1300)}
 /* Abschluss-Animation */
-const FIN=['Bodenlose Leistung.','Das war mal wieder bodenlos.','Einfach bodenlos.','Bodenlos gut.','Ein Stück näher am Boden.','Bodenlos stark.','Unten wird es enger.'];
+const FIN=['Bodenlose Leistung.','Das war mal wieder bodenlos.','Einfach bodenlos.'];
 function showFin(){const L=ls.get('floor',{}),ks=Object.keys(L).sort(),lastF=ks.length?+L[ks[ks.length-1]].cm:null;
  let pool=FIN.slice();if(lastF!==null&&lastF<=0)pool=['Nicht mehr bodenlos. Aber immer noch stark.','Boden erreicht. Bodenlose Leistung.'];
  const prev=ls.get('finLast','');let ph=pool[Math.floor(Math.random()*pool.length)];if(ph===prev&&pool.length>1)ph=pool[(pool.indexOf(ph)+1)%pool.length];ls.set('finLast',ph);
