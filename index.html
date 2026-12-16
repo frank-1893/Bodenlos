@@ -1171,15 +1171,13 @@ function makePlan(){
   warm=F.easy?[]:mob.slice(0,prefs.min>=6?2:1);
   main=ranked.filter(e=>!warm.includes(e));if(!main.length){main=warm;warm=[]}}
  const warmT=warm.reduce((a,e)=>a+per(e),0),rest=Math.max(60,target-warmT);
- const avg=main.slice(0,6).reduce((a,e)=>a+per(e),0)/Math.min(6,main.length);
- // circuit: pick enough exercises for about two rounds, at least three
- let K=Math.max(3,Math.round(rest/avg/2));K=Math.min(K,8,main.length);
- if(rest<avg*K*1.4)K=Math.min(main.length,Math.max(K,Math.round(rest/avg)));
- let pick=main.slice(0,K);
+ // jede Übung nur einmal: so viele verschiedene, wie in die Zeit passen; Wiederholung nur, wenn die Auswahl nicht reicht
+ let pick=[],tt=0;for(const e of main){if(pick.length&&tt+per(e)>rest+per(e)/2)break;pick.push(e);tt+=per(e)}
  if(prefs.mode==='stretching')pick.sort((a,b)=>(a.pos==='stehen'?0:1)-(b.pos==='stehen'?0:1));
  else{const kr=pick.filter(e=>e.c==='Kraft'),ot=pick.filter(e=>e.c!=='Kraft');pick=[];for(let i=0;i<Math.max(kr.length,ot.length);i++){if(kr[i])pick.push(kr[i]);if(ot[i])pick.push(ot[i])}}
  const out=[];let t=0,i=0;
- while(out.length<60){const e=i<warm.length?warm[i]:pick[(i-warm.length)%pick.length];const next=t+(out.length?REST():0)+secs(e);
+ const seq=pick.concat(main.filter(e=>!pick.includes(e)));
+ while(out.length<60){const e=i<warm.length?warm[i]:seq[(i-warm.length)%seq.length];const next=t+(out.length?REST():0)+secs(e);
   if(out.length&&next>target&&next-target>target-t)break;out.push(e.id);t=next;i++;if(t>=target)break}
  return out.map(e=>e.id||e);
 }
