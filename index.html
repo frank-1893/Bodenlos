@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#DDEBE8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1D1A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EDF3F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07110F" media="(prefers-color-scheme: dark)">
 <meta name="claude:search" content="Eine Trainings-App für kurze Einheiten zu Kraft, Mobilität, Stabilität und Dehnung, etwa Liegestütz, Unterarmstütz oder Kindhaltung. Umschalter trennen Mobi und Stabi von Stretching sowie Übungen im Stehen von solchen am Boden. Ein Ring-Timer mit animierten Strichfiguren führt durch die Einheit, die ihren Schwerpunkt erklärt. Ruhiger Hintergrund in Mint und Pfirsich mit milchglasartigen Karten. Ähnlich einer Workout-Timer- oder Fitness-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -582,6 +582,150 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 @keyframes spt{from{transform:translateY(10px);opacity:0}to{transform:none}}
 @keyframes spo{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#splash,#splash *{animation-duration:.01s!important;animation-delay:0s!important}#splash{animation:spo .2s .4s forwards!important}}
+/* ===== Apple-Stil ===== */
+:root{
+--bg:light-dark(#EDF3F1,#07110F);--ink:light-dark(#10231F,#F1F7F5);--mute:light-dark(#52665F,#A2B5B0);
+--glass:light-dark(rgba(255,255,255,.8),rgba(38,52,48,.78));--glass2:light-dark(#EAF0EE,rgba(255,255,255,.13));--edge:transparent;
+--line:light-dark(rgba(16,35,31,.11),rgba(255,255,255,.13));--peach:light-dark(#FBD3BC,#40241A);--mint:light-dark(#B4E0D6,#11403A);
+--warm:light-dark(#E0703F,#FF9A6E);--shadow:0 1px 2px light-dark(rgba(16,35,31,.04),transparent),0 8px 24px light-dark(rgba(16,35,31,.05),transparent);
+--fillc:light-dark(rgba(16,35,31,.07),rgba(255,255,255,.1));--tint:color-mix(in srgb,var(--acc) 13%,transparent)}
+:root body{font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+:root :is(h1,h2,h3,b,strong,.brand,.zv b,.fhead,.wph,.pzh,.big){font-weight:700}
+:root body::before{background:radial-gradient(120% 46% at 88% -4%,var(--peach) 0,transparent 72%),radial-gradient(110% 44% at 0% 26%,var(--mint) 0,transparent 74%)}
+:root .band{padding-top:calc(18px + env(safe-area-inset-top));padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+:root :is(.glass,.selcard,.progs,.wplan,.alist,.queue,.brief,.search,.manual){border:0;box-shadow:var(--shadow)}
+:root button{transition:transform .18s cubic-bezier(.3,.7,.2,1),background .2s,color .2s}
+:root button:active{transform:scale(.97)}
+:root .tabbar button:active{transform:none}
+/* Startseite */
+:root .hero2{gap:4px;padding-top:0}
+:root .lbox{width:58px;height:58px;border-radius:15px;border:0;background:light-dark(#fff,rgba(255,255,255,.12));box-shadow:0 6px 18px light-dark(rgba(16,35,31,.09),rgba(0,0,0,.3))}
+:root .lmark{width:46px;height:46px}
+:root .hero2 .brand{font-size:37px;margin-top:6px}
+:root .dayrow{line-height:1.2;gap:5px}
+:root #dayTitle{margin:0;font-weight:600}
+:root .dayrow .wplink{font-weight:600;margin-left:2px}
+:root .hstat{padding:2px 2px 2px 10px;border:0}
+:root .mode.tiles{gap:12px;margin-top:12px}
+:root .mode.tiles button{position:relative;padding:4px 16px 14px;border:0;border-radius:26px;background:light-dark(rgba(255,255,255,.5),rgba(38,52,48,.5));outline:0}
+:root .mode.tiles button[aria-checked=true]{background:light-dark(#fff,rgba(66,86,80,.86));box-shadow:0 10px 28px light-dark(rgba(16,35,31,.09),rgba(0,0,0,.3))}
+:root .mode.tiles button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:root .mode.tiles button::after{content:"";position:absolute;right:13px;top:13px;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px light-dark(rgba(16,35,31,.2),rgba(255,255,255,.28))}
+:root .mode.tiles button[aria-checked=true]::after{box-shadow:none;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.4l3.400 3.400L17 9' fill='none' stroke='white' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root .mode.tiles b{font-size:17px;font-weight:600}
+:root .mode.tiles small{font-size:13px}
+:root .mode.tiles .wk{gap:4px;margin:7px 0 4px;width:100%}
+:root .mode.tiles .wk i{flex:1;width:auto;height:5px;border-radius:3px}
+:root .tfig{max-width:136px;margin:-6px auto 4px}
+:root .tfig .fl{display:none}
+:root .selcard{margin-top:12px;padding:6px;gap:0;border-radius:26px}
+:root .selcard .mode{background:var(--fillc);padding:3px}
+:root .selcard .mode .thumb,:root #archMode .thumb{top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));background:light-dark(#fff,rgba(255,255,255,.22));box-shadow:0 1px 5px rgba(0,0,0,.12)}
+:root .mode:not(.tiles) button[aria-checked=true]{font-weight:600}
+:root .selcard .dialbox,:root .fzrow{min-height:48px;padding:0 10px 0 12px;margin:0}
+:root .selcard .dialbox{border-top:0}
+:root .dl2{font-weight:500;color:var(--ink)}
+:root .du{font-weight:500}
+:root .dpill{background:var(--fillc)!important;box-shadow:none}
+:root .fzrow select{font-weight:500;color:var(--mute)}
+:root .startbtn{min-height:62px;margin-top:12px;padding:0 22px 0 18px;gap:10px;border-radius:999px;box-shadow:0 10px 26px light-dark(rgba(15,118,110,.26),rgba(0,0,0,.35)),inset 0 1px 0 rgba(255,255,255,.22)}
+:root .startbtn .sb-ic{width:28px;height:28px;background:none}
+:root .startbtn .sb-tx{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+:root .startbtn strong{font-size:20px;font-weight:600}
+:root .startbtn small{font-size:15px;opacity:1;white-space:nowrap}
+:root .startbtn .sb-ar{display:none}
+:root .progh{font-size:20px;color:var(--ink);margin:30px 4px 10px;letter-spacing:-.015em}
+:root .progs{padding:0 18px}
+:root .prog{min-height:52px;font-size:17px}
+:root .prog strong{font-size:17px;font-weight:500}
+:root .prog .pm{font-weight:400}
+/* Leiste */
+:root .tabbar{padding:5px;gap:0;background:light-dark(rgba(250,253,252,.74),rgba(24,36,33,.72));border:0;-webkit-backdrop-filter:blur(26px) saturate(1.9);backdrop-filter:blur(26px) saturate(1.9);box-shadow:inset 0 0 0 .5px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18)),0 0 0 .5px light-dark(rgba(16,35,31,.08),transparent),0 10px 34px rgba(0,0,0,.16)}
+:root .tabbar button:not(.plus){font-size:11px;font-weight:600;min-height:52px;border-radius:999px;color:light-dark(#2F4540,#D3E2DE)}
+:root .tabbar button:not(.plus)[aria-current=page]{background:var(--fillc);color:var(--acc)}
+:root .tabbar .plus{box-shadow:none}
+/* Deine Einheit */
+:root .prep::before,:root .play::before{background:radial-gradient(120% 46% at 88% -4%,var(--peach) 0,transparent 72%),radial-gradient(110% 50% at 0% 30%,var(--mint) 0,transparent 74%)}
+:root :is(.icb,.icb2,.sndtest){border:0;background:var(--glass);color:var(--ink)}
+:root .prephead h2{font-size:30px}
+:root .sndtest{min-height:44px;font-weight:600;font-size:14px}
+:root .queue{padding:2px 16px;border-radius:26px}
+:root .prep .q{grid-template-columns:64px minmax(0,1fr) auto;column-gap:14px;row-gap:1px;padding:9px 0}
+:root .prep .q>b{grid-column:3;grid-row:1/3;background:none;color:var(--mute);font-weight:500;font-size:15px;width:auto}
+:root .prep .q>.qf{grid-column:1;grid-row:1/3;width:64px;border-radius:14px;background:var(--fillc)}
+:root .prep .q>.nm{grid-column:2;grid-row:1;align-self:end;line-height:1.25;font-size:17px;font-weight:500}
+:root .prep .q>.am{grid-column:2;grid-row:2;align-self:start}
+:root .prepbar .pri,:root .play .ctrl .pri{font-weight:600}
+:root .prepbar #mix{border:0;background:var(--glass)}
+/* Training */
+:root .ptop{grid-template-columns:44px minmax(0,1fr) 44px}
+:root .ptop .vid[hidden]{display:none}
+:root .ptop:has(.vid:not([hidden])){grid-template-columns:44px minmax(0,1fr) 44px 44px}
+:root .pprog .phase{font-size:15px;font-weight:600;color:var(--ink)}
+:root .pprog .bar{height:4px;max-width:180px;margin:0 auto}
+:root .play .ring .bgc{fill:light-dark(rgba(255,255,255,.72),rgba(38,52,48,.6));stroke:var(--tint);stroke-width:6}
+:root .play .ring .fg{stroke-width:6}
+:root .play .ring.rest .bgc{stroke:color-mix(in srgb,var(--warm) 18%,transparent)}
+:root .play .ring .stage{inset:14% 9%}
+:root .play .ring .fl{stroke-width:1.5}
+:root .play .readout .big{font-size:clamp(56px,11dvh,96px);letter-spacing:-.05em;line-height:.95}
+:root .play .readout .unit{font-size:19px;font-weight:500}
+:root .play .info h2{font-size:clamp(23px,3.4dvh,28px);line-height:1.15;text-wrap:balance}
+:root .pztag{background:color-mix(in srgb,var(--c,#E8875A) 20%,transparent);color:var(--ink);font-weight:600;margin:2px auto 4px}
+:root .pztag::first-letter{color:var(--c,#E8875A)}
+:root .play .howbtn{border:0;background:none;color:var(--acc);font-size:16px;min-height:40px;margin-top:0}
+:root .next{font-weight:500;margin:0;text-wrap:balance}
+:root .play .ctrl{background:none;border:0;padding:0;gap:18px}
+:root .play .icb2{width:62px;height:62px}
+:root .play .fb{padding:14px;border-radius:24px;background:var(--glass);width:100%}
+:root .play .fb div{display:grid;grid-template-columns:repeat(3,1fr)}
+:root .play .fb button{border:0;background:var(--fillc);min-height:44px;padding:0 4px}
+/* Plan, Ziel, Archiv */
+:root #vCal .wph{display:none}
+:root .wpi{font-size:15px;margin:10px 2px 16px}
+:root .wplan{border-radius:26px;padding:0 16px}
+:root .wplan summary{min-height:64px;padding:8px 0}
+:root .wplan .wd2{font-weight:600;background:var(--fillc)}
+:root .wplan .wn b{font-size:17px;font-weight:600}
+:root .wplan .ez{background:var(--tint)}
+:root .fhead{font-size:clamp(44px,12.5vw,64px)}
+:root .ztile{padding:15px 16px;border-radius:26px}
+:root .zl{font-size:15px;font-weight:600;color:var(--ink)}:root .zl i{color:var(--mute)}
+:root .zv small{font-size:13px}
+:root .zmeas b{font-weight:600}
+:root .zmeas span{font-weight:600}
+:root #archMode{border:0;background:var(--fillc);padding:3px}
+:root .search{background:var(--fillc);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root .sub{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;margin:22px 4px 8px}
+:root .alist{border-radius:26px;padding:0 16px}
+:root .sw{width:52px;height:32px}:root .sw span::after{width:28px;height:28px;top:2px;left:2px}:root .sw input:checked+span::after{transform:translateX(20px)}
+@media(max-width:560px){:root .sheet{padding:40px 8px calc(8px + env(safe-area-inset-bottom))}:root .sheetin{border-radius:34px}}
+@media(max-height:700px){:root .lbox{width:46px;height:46px;border-radius:12px}:root .lmark{width:37px;height:37px}:root .hero2 .brand{font-size:30px;margin-top:2px}:root .tfig{max-width:104px}:root .mode.tiles,:root .selcard,:root .startbtn{margin-top:9px}:root .startbtn{min-height:56px}:root .selcard .dialbox,:root .fzrow{min-height:44px}}
+@media(max-width:350px){:root .startbtn small{font-size:13px}}
+:root .wplan .today .wd2{background:var(--acc);color:var(--accink)}
+:root .play .ring .stage svg{-webkit-mask:linear-gradient(90deg,transparent 2%,#000 16%,#000 84%,transparent 98%);mask:linear-gradient(90deg,transparent 2%,#000 16%,#000 84%,transparent 98%)}
+:root .mode.tiles small{white-space:nowrap;letter-spacing:-.01em}
+@media(max-width:380px){:root .mode.tiles small{font-size:12px}:root .mode.tiles button{padding-inline:14px}:root .prephead h2{font-size:25px}:root .sndtest{padding:0 12px;font-size:13px}}
+:root .arow{display:block;padding:0}
+:root .arow summary{display:grid;grid-template-columns:60px minmax(0,1fr) auto 12px;gap:12px;align-items:center;min-height:64px;padding:7px 0;cursor:pointer;list-style:none}
+:root .arow summary::-webkit-details-marker{display:none}
+:root .arow summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:14px}
+:root .arow .stage{width:60px;border-radius:14px;background:var(--fillc);padding:2px}
+:root .arow .stage .fl{display:none}
+:root .arow h3{font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+:root .arow .am{font-size:15px;color:var(--mute);text-align:end;max-width:92px;line-height:1.25}
+:root .arow .am::before{content:none}
+:root .arow.off .am>span{display:none}:root .arow.off .am::before{content:"Aus"}
+:root .arow .chev{width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);opacity:.7;transition:transform .2s}
+:root .arow[open] .chev{transform:rotate(225deg) translate(-2px,-2px)}
+:root .arow .more{padding:2px 0 12px}
+:root .arow .cue2{font-size:15px;line-height:1.45}
+:root .arow .meta{font-size:14px;margin-top:8px;line-height:1.45}
+:root .arow .incl{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-top:10px;border-top:1px solid var(--line);font-size:16px;cursor:pointer}
+:root .arow .ra{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:root .arow .ra button{border:0;min-height:46px;padding:0 8px;font-size:16px;font-weight:600;background:var(--fillc);color:var(--ink)}
+:root .arow .ra .go{background:var(--tint);color:var(--acc)}
+:root .dayline+h1{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1356,7 +1500,7 @@ function renderQueue(){
  const n=S.list.length,d=S.done.length;
  const sec=Math.round(S.list.reduce((a,id)=>a+secs(byId[id]),0)+REST()*Math.max(0,n-1));
  if(!S.prog&&S.list.length>1)$('dayLine').textContent=DAYN[dow()];$('dayTitle').textContent=focus().n;
- const uq=new Set(S.list).size;if(!S.prog&&S.list.length>1)$('startSub').textContent=n?(prefs.mode==='stretching'?'Stretching':'Mobi & Stabi')+' · '+uq+' Übungen · ca. '+Math.max(1,Math.round(sec/60))+' Min.':'Keine passenden Übungen';$('start').disabled=!n;
+ const uq=new Set(S.list).size;if(!S.prog&&S.list.length>1)$('startSub').textContent=n?uq+' Übungen · '+Math.max(1,Math.round(sec/60))+' Min.':'Keine passenden Übungen';$('start').disabled=!n;
  $('prepLine').textContent=S.prog?'Sonderprogramm':DAYN[dow()]+' · '+(prefs.mode==='stretching'?'Stretching: ':'')+focus().n;$('prepT').textContent=S.prog?progById[S.prog].n:'Deine Einheit';
  $('qinfo').textContent=d+' / '+n+' · ca. '+Math.floor(sec/60)+':'+pad(sec%60)+' Min.';
  $('qbar').style.width=(n?d/n*100:0)+'%';
@@ -1496,6 +1640,7 @@ $('mode').onkeydown=ev=>{if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.prev
 let archF=ls.get('archF','alle'),archQ='';
 const GROUPS=[['mobi_stabi','Mobi & Stabi','Aktiv: Der Muskel arbeitet und hält die Position.',[['Mobilität',e=>e.c==='Mobilität'],['Stabilität',e=>e.c==='Stabilität'],['Kraft',e=>e.c==='Kraft'],['Weitere',e=>!['Mobilität','Stabilität','Kraft'].includes(e.c)]]],
  ['stretching','Stretching','Passiv: Der Muskel wird lang gehalten, 30 bis 60 Sekunden.',[['Im Stehen',e=>e.pos==='stehen'],['Sitzen & Liegen',e=>e.pos!=='stehen']]]];
+const archOpen=new Set();
 function renderCards(){
  const q=archQ.trim().toLowerCase();
  const hit=e=>!q||[e.n,e.f,e.t,e.c,e.why,zonesOf(e).join(' '),(e.fuer||[]).map(k=>SP[k].n+' '+SP[k].a).join(' ')].join(' ').toLowerCase().includes(q);
@@ -1507,14 +1652,15 @@ function renderCards(){
   html+='<section class="agroup"><h2>'+title+' <small>'+inK.length+'</small></h2><p>'+desc+'</p>';
   for(const [sn,fn] of subs){const l=inK.filter(fn).sort((x,y)=>x.n.localeCompare(y.n,'de'));if(!l.length)continue;
    html+='<div class="sub">'+sn+' · '+l.length+'</div><div class="alist">'+l.map(e=>
-   '<div class="arow'+(isOn(e)?'':' off')+'"><div class="stage" data-st="'+esc(figKey(e))+'"></div><div><h3>'+esc(e.n)+(e.own?'<span class="own">Eigene</span>':'')+'</h3><div class="meta"><b>'+esc(amtText(e))+'</b>'+(e.adj?' · Stufe '+(e.adj>0?'+':'')+e.adj:'')+' · '+(e.pos==='stehen'?'Im Stehen':'Sitzen & Liegen')+(e.f?' · '+esc(e.f):'')+(e.v?' · <a class="vid" style="min-height:0" href="'+esc(e.v)+'" target="_blank" rel="noopener noreferrer">Video</a>':'')+'</div>'+((e.fuer||[]).length?'<div>'+e.fuer.map(k=>'<span class="tagsp">'+esc(SP[k].n)+'</span>').join('')+'</div>':'')+'</div>'+
-   '<div class="ra"><label class="sw" title="In Einheiten aufnehmen"><input type="checkbox" id="on-'+e.id+'" data-on="'+e.id+'"'+(isOn(e)?' checked':'')+' aria-label="'+esc(e.n)+' in Einheiten aufnehmen"><span></span></label><button type="button" data-ed="'+e.id+'">Bearbeiten</button><button type="button" class="ic" data-go="'+e.id+'" aria-label="'+esc(e.n)+' jetzt machen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div></div>').join('')+'</div>'}
+   '<details class="arow'+(isOn(e)?'':' off')+'" data-id="'+esc(e.id)+'"'+(archOpen.has(e.id)?' open':'')+'><summary><div class="stage" data-st="'+esc(figKey(e))+'"></div><h3>'+esc(e.n)+(e.own?'<span class="own">Eigene</span>':'')+'</h3><span class="am"><span>'+esc(amtText(e))+'</span></span><i class="chev" aria-hidden="true"></i></summary><div class="more">'+(e.t?'<p class="cue2">'+esc(e.t)+'</p>':'')+'<div class="meta">'+(e.pos==='stehen'?'Im Stehen':'Sitzen & Liegen')+(e.f?' · '+esc(e.f):'')+(e.adj?' · Stufe '+(e.adj>0?'+':'')+e.adj:'')+(e.fuer||[]).map(k=>' · '+esc(SP[k].n)).join('')+(e.v?' · <a class="vid" style="min-height:0" href="'+esc(e.v)+'" target="_blank" rel="noopener noreferrer">Video</a>':'')+'</div>'+
+   '<label class="incl"><span>In Einheiten aufnehmen</span><span class="sw"><input type="checkbox" id="on-'+e.id+'" data-on="'+e.id+'"'+(isOn(e)?' checked':'')+'><span></span></span></label><div class="ra"><button type="button" data-ed="'+e.id+'">Bearbeiten</button><button type="button" class="go" data-go="'+e.id+'">Jetzt machen</button></div></div></details>').join('')+'</div>'}
   html+='</section>'}
  $('cards').innerHTML=html||'<p style="color:var(--mute);margin-top:20px">'+(own&&!q?'Noch keine eigenen Übungen. Über das Plus kannst du welche hinzufügen.':'Keine Übung gefunden.')+'</p>';
  for(const s of [...live])if(s!==playerFig)live.delete(s);
  if(io)io.disconnect();
  for(const box of $('cards').querySelectorAll('[data-st]')){const svg=mountFig(box,box.dataset.st);if(svg&&io)io.observe(svg)}}
 const io=!reduce&&'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?live.add(en.target):live.delete(en.target))):null;
+$('cards').addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset&&d.dataset.id)d.open?archOpen.add(d.dataset.id):archOpen.delete(d.dataset.id)},true);
 $('cards').onclick=ev=>{const ed=ev.target.closest('[data-ed]');if(ed){openForm(ed.dataset.ed);return}const g=ev.target.closest('[data-go]');if(g){reset([g.dataset.go]);showTab('train');openPrep()}};
 $('cards').onchange=ev=>{const id=ev.target.dataset.on;if(!id)return;prefs.off=ev.target.checked?prefs.off.filter(x=>x!==id):[...new Set([...prefs.off,id])];savePrefs();ev.target.closest('.arow').classList.toggle('off',!ev.target.checked);$('archCount').textContent=EX.length+' Übungen · '+EX.filter(isOn).length+' aktiv';if(S.phase==='ready')reset()};
 setTog($('archMode'),archF);
