@@ -900,6 +900,15 @@ const BASE=[
  {id:"schulterQuer",kategorie:"stretching",n:"Schulter quer vor der Brust",c:"Dehnung",k:"time",b:30,s:1,f:"Hintere Schulter, oberer Rücken",t:"Einen Arm gestreckt quer vor die Brust führen. Mit der anderen Hand am Oberarm sanft heranziehen. Die Schulter bleibt unten, weg vom Ohr."},
  {id:"nackenSchraeg",kategorie:"stretching",n:"Nacken schräg nach unten",c:"Dehnung",k:"time",b:30,s:1,f:"Hinterer seitlicher Nacken, Schulterblattheber",t:"Aufrecht auf einem Stuhl sitzen, eine Hand hält die Sitzfläche. Den Kopf schräg nach unten drehen, als würdest du in die eigene Achsel schauen. Die andere Hand liegt ohne Druck am Hinterkopf."},
  {id:"zehWand",kategorie:"stretching",n:"Großzehe an der Wand",c:"Dehnung",k:"time",b:30,s:1,f:"Großzehe, Fußsohle",t:"Vor eine Wand stellen, die Großzehe gegen die Wand nach oben stellen, der Fußballen bleibt am Boden. Das Knie langsam Richtung Wand schieben, bis die Fußsohle zieht."},
+ {id:"nackenIso",n:"Nacken-Isometrie",c:"Stabilität",k:"time",b:40,f:"tiefe Nackenmuskeln",t:"Aufrecht stehen. Eine Hand an die Stirn legen und den Kopf sanft dagegen drücken, ohne dass er sich bewegt. 8 bis 10 Sekunden halten, dann Hand an den Hinterkopf, danach an jede Seite. Nur etwa ein Drittel deiner Kraft."},
+ {id:"kopfheben",n:"Kopf heben in Rückenlage",c:"Kraft",k:"reps",b:8,f:"tiefe Halsbeuger, Nacken",t:"Auf dem Rücken liegen, Knie angestellt. Das Kinn leicht einziehen, als würdest du nicken, und den Kopf nur 2 bis 3 cm vom Boden heben. 5 Sekunden halten, langsam ablegen."},
+ {id:"rudernTuch",n:"Rudern mit Handtuch an der Tür",c:"Kraft",k:"reps",b:10,f:"oberer Rücken, Schulterblätter, Arme",t:"Ein Handtuch um eine feste Türklinke legen, beide Enden greifen und mit gestreckten Armen leicht nach hinten lehnen. Schulterblätter zusammenziehen und dich zur Tür ziehen, langsam zurück. Je schräger du stehst, desto schwerer."},
+ {id:"schulterkreis",n:"Schulterkreisen",c:"Mobilität",k:"reps",b:10,f:"Schultern, Nacken",t:"Locker stehen, Arme hängen. Die Schultern langsam und groß nach vorn, oben, hinten und unten kreisen. Hinten die Schulterblätter bewusst zusammenführen. Nach der Hälfte die Richtung wechseln."},
+ {id:"wandLiege",n:"Liegestütz an der Wand",c:"Kraft",k:"reps",b:12,f:"Brust, Arme, Schultern, Rumpf",t:"Etwa eine Armlänge vor eine Wand stellen, Hände auf Schulterhöhe an die Wand. Körper gerade halten, die Brust zur Wand senken und wieder wegdrücken. Für die Handgelenke die Finger leicht nach außen drehen."},
+ {id:"hgDreh",n:"Unterarm drehen mit Flasche",c:"Kraft",k:"reps",b:10,s:1,f:"Unterarme, Handgelenke",t:"Sitzen, Unterarm auf dem Oberschenkel. Eine Flasche am unteren Ende greifen wie einen Hammer. Langsam nach innen und nach außen drehen, bis die Flasche fast waagerecht ist."},
+ {id:"fingerSpreiz",n:"Faust und Finger spreizen",c:"Mobilität",k:"reps",b:15,f:"Hände, Unterarme, Handgelenke",t:"Arme locker nach vorn strecken. Kräftig eine Faust machen, dann alle Finger so weit wie möglich spreizen. Mit einem Gummiband um die Finger wird daraus eine Kraftübung."},
+ {id:"zehGreif",n:"Handtuch mit den Zehen greifen",c:"Kraft",k:"reps",b:10,s:1,f:"Fußmuskeln, Großzehe",t:"Sitzen, ein Handtuch flach vor die Füße legen. Mit den Zehen das Handtuch zu dir heranziehen, die Ferse bleibt am Boden. Zum Schluss die Großzehe allein in den Boden drücken."},
+ {id:"sohleRoll",n:"Fußsohle mit Ball rollen",c:"Mobilität",k:"time",b:45,s:1,f:"Fußsohle, Großzehenballen",t:"Im Stehen einen Tennisball unter die Fußsohle legen und mit leichtem Druck von der Ferse bis unter die Zehen rollen. Am Großzehenballen kurz verweilen. Halt dich bei Bedarf an einer Wand fest."},
 ];
 /* animated stick figures: keyframes per exercise, side view, floor at y=100 */
 const FIG={
@@ -973,6 +982,15 @@ const FIG={
  schulterQuer:{sp:1.8,f:["h80,17 s80,30 e92,32 w104,32 E90,38 W92,32 p80,58 k84,79 f86,100 K76,79 F74,100","h80,17 s80,30 e90,33 w100,30 E88,38 W90,33 p80,58 k84,79 f86,100 K76,79 F74,100"]},
  nackenSchraeg:{sp:2,prop:'chair',f:["h34,26 s32,38 e42,30 w40,20 E30,50 W28,64 p34,66 k56,68 f58,100 t68,100","h42,32 s33,38 e44,29 w44,23 E30,50 W28,64 p34,66 k56,68 f58,100 t68,100"]},
  zehWand:{sp:2,prop:'wallF',f:["h86,18 s86,30 e100,34 w119,32 p84,58 k96,79 f108,100 t120,90 K78,79 F76,100 T86,100","h92,20 s91,32 e104,34 w119,32 p87,58 k104,80 f108,100 t120,90 K80,79 F76,100 T86,100"]},
+ nackenIso:{sp:1.6,f:["h84,18 s80,30 e94,26 w90,16 p80,58 k80,79 f80,100 t90,100","h83,18 s80,30 e94,26 w89,16 p80,58 k80,79 f80,100 t90,100"]},
+ kopfheben:{sp:1.8,f:["h30,90 s42,94 e54,98 w66,98 p80,96 k98,78 f112,100 t120,100 K102,96 F124,98","h32,81 s42,93 e54,98 w66,98 p80,96 k98,78 f112,100 t120,100 K102,96 F124,98"]},
+ rudernTuch:{sp:1.5,prop:'wallF',f:["h70,22 s74,34 e96,33 w117,32 p86,60 k94,80 f100,100 t110,100","h82,20 s84,32 e74,40 w98,33 p90,59 k96,80 f100,100 t110,100"]},
+ schulterkreis:{sp:1.2,f:["h80,18 s80,30 e80,44 w81,58 p80,58 k80,79 f80,100 t90,100","h80,18 s78,27 e78,41 w79,55 p80,58 k80,79 f80,100 t90,100","h80,18 s82,30 e82,44 w83,58 p80,58 k80,79 f80,100 t90,100"]},
+ wandLiege:{sp:1.3,prop:'wallF',f:["h102,26 s97,36 e108,36 w119,36 p88,62 k85,81 f82,100 t92,100","h110,30 s106,40 e106,50 w119,38 p92,64 k87,82 f82,100 t92,100"]},
+ hgDreh:{sp:1.4,prop:'chair',f:["h33,26 s32,38 e44,56 w57,55 p34,66 k56,68 f58,100 t68,100","h33,26 s32,38 e44,56 w60,56 p34,66 k56,68 f58,100 t68,100"]},
+ fingerSpreiz:{sp:1,f:["h80,18 s80,30 e94,32 w108,32 E92,34 W106,34 p80,58 k80,79 f80,100 t90,100","h80,18 s80,30 e94,32 w109,31 E92,34 W107,33 p80,58 k80,79 f80,100 t90,100"]},
+ zehGreif:{sp:1.3,prop:'chair',f:["h33,26 s32,38 e44,52 w52,64 p34,66 k56,68 f58,100 t69,100","h33,26 s32,38 e44,52 w52,64 p34,66 k56,68 f58,100 t66,97"]},
+ sohleRoll:{sp:1.8,f:["h80,18 s80,30 e80,44 w81,58 p80,58 k80,79 f80,100 t90,100 K86,80 F90,96 T100,96","h80,18 s80,30 e80,44 w81,58 p80,58 k80,79 f80,100 t90,100 K88,80 F96,96 T106,96"]},
 };
 function parseFrame(str){const o={};String(str).replace(/([a-zA-Z])(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(m,k,x,y)=>{o[k]=[+x,+y]});o.E=o.E||o.e;o.W=o.W||o.w;o.K=o.K||o.k;o.F=o.F||o.f;if(o.t)o.T=o.T||o.t;return o}
 for(const id in FIG){FIG[id].P=FIG[id].f.map(parseFrame)}
@@ -1077,8 +1095,17 @@ const META={
  schulterQuer:["stehen","Schultern|Rücken","Löst die hintere Schulter und den Bereich zwischen den Schulterblättern, der bei Bildschirmarbeit fest wird."],
  nackenSchraeg:["boden","Nacken|Schultern","Erreicht den Muskel zwischen Nacken und Schulterblatt, der oft für Verspannungen am oberen Schulterblatt sorgt. Passt zu deinen Baustellen Nacken und Schulterblatt."],
  zehWand:["stehen","Waden & Füße","Bringt das Großzehengrundgelenk sanft in Streckung. Genau diese Bewegung brauchst du beim Abrollen im Gehen und Laufen."],
+ nackenIso:["stehen","Nacken|Schultern","Kräftigt die tiefen Nackenmuskeln, ohne das Gelenk zu bewegen. Ideal, wenn der Nacken empfindlich ist."],
+ kopfheben:["boden","Nacken","Trainiert die tiefen Halsbeuger. Sie stabilisieren die Halswirbelsäule und sind bei Nackenschmerzen oft zu schwach."],
+ rudernTuch:["stehen","Rücken|Schultern|Brust & Arme","Zieht die Schultern zurück und kräftigt die Muskeln zwischen den Schulterblättern. Der Gegenspieler zum Sitzen am Bildschirm."],
+ schulterkreis:["stehen","Schultern|Nacken","Bewegt Schultergürtel und Nacken durch den vollen Umfang und löst Spannung vom Sitzen."],
+ wandLiege:["stehen","Brust & Arme|Schultern|Rumpf","Die leichte Liegestütz-Variante im Stehen. Kräftigt Brust und Arme und belastet die Handgelenke weniger."],
+ hgDreh:["boden","Brust & Arme","Kräftigt die Drehung im Unterarm. Das stabilisiert das Handgelenk beim Stützen und Tragen."],
+ fingerSpreiz:["stehen","Brust & Arme","Bewegt Finger und Handgelenk und kräftigt die Streckmuskeln, die beim Tippen und Greifen zu kurz kommen."],
+ zehGreif:["boden","Waden & Füße","Kräftigt die kleinen Fußmuskeln und die Großzehe. Ein starkes Fußgewölbe entlastet das Großzehengrundgelenk."],
+ sohleRoll:["stehen","Waden & Füße","Lockert die Fußsohle und den Großzehenballen. Gut vor dem Laufen oder nach langem Stehen."],
  seitneig:["stehen","Rücken|Schultern|Wirbelsäule","Dehnt die Flanke vom Becken bis zum Arm. Gibt dem Brustkorb Platz zum Atmen, der beim Sitzen und auf dem Rad zusammengedrückt wird."]};
-const FUER={"hamTuch":["lauf","rad"],"ragdoll":["buero","lauf"],"graetsche":["lauf"],"schmetterling":["rad","buero"],"drehLieg":["buero","rad"],"knieBrust":["buero","rad"],"schulterQuer":["buero","rad"],"nackenSchraeg":["buero","rad"],"zehWand":["lauf"],"liege":["buero"],"knie":["lauf", "rad"],"ausfall":["lauf"],"becken":["lauf", "rad", "buero"],"wade":["lauf"],"superman":["rad", "buero"],"wand":["rad"],"plank":["lauf", "rad"],"seit":["lauf"],"birddog":["buero", "lauf"],"deadbug":["lauf", "rad"],"einbein":["lauf"],"bergst":["lauf"],"katzekuh":["buero", "rad"],"hueftcars":["lauf", "buero"],"wgs":["lauf", "rad", "buero"],"hocke":["buero"],"hamstring":["lauf", "rad"],"hueftbeuger":["lauf", "rad", "buero"],"brust":["buero", "rad"],"kind":["buero"],"gesaess":["lauf", "rad"],"wadeD":["lauf"],"quad":["lauf", "rad"],"nacken":["buero", "rad"],"kinntuck":["buero", "rad"],"wallslide":["buero", "rad"],"ytw":["buero", "rad"],"openbook":["buero", "rad"],"hip9090":["lauf", "buero"],"copenhagen":["lauf"],"curlup":["rad", "buero"],"rdl1":["lauf"],"bulgar":["lauf", "rad"],"abdukt":["lauf"],"sprung":["lauf"],"baer":["rad"],"lat":["buero"],"adduktor":["lauf"],"taube":["lauf", "rad", "buero"],"thorax":["buero", "rad"],"hamstand":["lauf", "buero"],"unterarm":["buero", "rad"],"tibialis":["lauf"],"soleus":["lauf", "rad"],"brueckeEin":["lauf", "rad", "buero"],"hiphike":["lauf"],"pogo":["lauf"],"fuss":["lauf"],"kobra":["rad", "buero"],"scap":["buero", "rad"],"couch":["lauf", "rad", "buero"],"drehsitz":["buero"],"piriSitz":["buero", "rad", "lauf"],"seitneig":["buero", "rad"]};
+const FUER={"nackenIso":["buero"],"kopfheben":["buero"],"rudernTuch":["buero","rad"],"schulterkreis":["buero","rad"],"wandLiege":["buero"],"fingerSpreiz":["buero","rad"],"sohleRoll":["lauf"],"hamTuch":["lauf","rad"],"ragdoll":["buero","lauf"],"graetsche":["lauf"],"schmetterling":["rad","buero"],"drehLieg":["buero","rad"],"knieBrust":["buero","rad"],"schulterQuer":["buero","rad"],"nackenSchraeg":["buero","rad"],"zehWand":["lauf"],"liege":["buero"],"knie":["lauf", "rad"],"ausfall":["lauf"],"becken":["lauf", "rad", "buero"],"wade":["lauf"],"superman":["rad", "buero"],"wand":["rad"],"plank":["lauf", "rad"],"seit":["lauf"],"birddog":["buero", "lauf"],"deadbug":["lauf", "rad"],"einbein":["lauf"],"bergst":["lauf"],"katzekuh":["buero", "rad"],"hueftcars":["lauf", "buero"],"wgs":["lauf", "rad", "buero"],"hocke":["buero"],"hamstring":["lauf", "rad"],"hueftbeuger":["lauf", "rad", "buero"],"brust":["buero", "rad"],"kind":["buero"],"gesaess":["lauf", "rad"],"wadeD":["lauf"],"quad":["lauf", "rad"],"nacken":["buero", "rad"],"kinntuck":["buero", "rad"],"wallslide":["buero", "rad"],"ytw":["buero", "rad"],"openbook":["buero", "rad"],"hip9090":["lauf", "buero"],"copenhagen":["lauf"],"curlup":["rad", "buero"],"rdl1":["lauf"],"bulgar":["lauf", "rad"],"abdukt":["lauf"],"sprung":["lauf"],"baer":["rad"],"lat":["buero"],"adduktor":["lauf"],"taube":["lauf", "rad", "buero"],"thorax":["buero", "rad"],"hamstand":["lauf", "buero"],"unterarm":["buero", "rad"],"tibialis":["lauf"],"soleus":["lauf", "rad"],"brueckeEin":["lauf", "rad", "buero"],"hiphike":["lauf"],"pogo":["lauf"],"fuss":["lauf"],"kobra":["rad", "buero"],"scap":["buero", "rad"],"couch":["lauf", "rad", "buero"],"drehsitz":["buero"],"piriSitz":["buero", "rad", "lauf"],"seitneig":["buero", "rad"]};
 for(const b of BASE){const m=META[b.id];if(m){b.pos=m[0];b.z=m[1].split('|');b.why=m[2]}b.fuer=FUER[b.id]||[]}
 const SP={lauf:{n:'Laufen',a:'Läufer',w:'Beim Laufen landet bei jedem Schritt das Zwei- bis Dreifache des Körpergewichts auf Waden, Achillessehne, Knie und Hüfte. Kräftige Waden, ein stabiles Becken und freie Hüftbeuger schützen vor den typischen Läuferbeschwerden.'},
  rad:{n:'Radfahren',a:'Radfahrer',w:'Auf dem Rad sitzt du lange gebeugt: Hüftbeuger und Oberschenkel werden kurz, oberer Rücken und Nacken steif. Der Ausgleich streckt die Hüfte, richtet den oberen Rücken auf und kräftigt das Gesäß, das beim Treten oft zu wenig mitarbeitet.'},
@@ -1097,6 +1124,25 @@ const ZONES={
  'Gleichgewicht':'Gleichgewicht trainiert die schnellen Reflexe, die dich vor Umknicken und Stürzen schützen.',
  'Nacken':'Ein entspannter Nacken beugt Kopfschmerzen und Verspannungen vom Bildschirm vor.'};
 const ZKEYS=[['Rumpf',/rumpf|bauch|core/],['Rücken',/rücken|rueck/],['Beine',/bein|oberschenkel|quadri|hamstring/],['Gesäß',/gesäß|gesaess|po\b|glute/],['Brust & Arme',/brust|arm|trizeps|bizeps/],['Schultern',/schulter/],['Hüfte',/hüft|hueft|leiste/],['Wirbelsäule',/wirbel/],['Waden & Füße',/wade|fuß|fuss|sprung|achilles/],['Gleichgewicht',/gleichgewicht|balance|koordination/],['Nacken',/nacken|hals/]];
+const REG={'Oberkörper':['Nacken','Schultern','Brust & Arme'],'Rumpf & Rücken':['Rumpf','Rücken','Wirbelsäule'],'Hüfte & Gesäß':['Hüfte','Gesäß'],'Beine & Füße':['Beine','Waden & Füße','Gleichgewicht']};
+const REGW={'Oberkörper':'Nacken, Schultern, Brust und Arme: Kraft zum Stützen und Tragen und eine aufrechte Haltung gegen den Bildschirm-Buckel.',
+ 'Rumpf & Rücken':'Ein stabiler Rumpf schützt die Wirbelsäule und überträgt Kraft zwischen Ober- und Unterkörper. Eine bewegliche Wirbelsäule gleicht langes Sitzen aus.',
+ 'Hüfte & Gesäß':'Eine freie Hüfte und ein kräftiges Gesäß entlasten den unteren Rücken und die Knie. Beim Sitzen schalten beide gern ab.',
+ 'Beine & Füße':'Kräftige Beine, elastische Waden und stabile Füße tragen dich durch den Tag und schützen Knie, Sprunggelenk und Achillessehne.'};
+const regOf=z=>Object.keys(REG).find(r=>REG[r].includes(z))||z;
+/* interne Feinmarkierungen für die Baustellen: ein System für alles */
+const TG={kinntuck:'Nacken',nackenIso:'Nacken',kopfheben:'Nacken',nacken:'Nacken',nackenSchraeg:'Nacken',ytw:'Nacken|Schulterblatt|Schulter',scap:'Nacken|Schulterblatt|Schulter',wallslide:'Nacken|Schulterblatt|Schulter',schulterkreis:'Nacken|Schulter',rudernTuch:'Nacken|Schulterblatt|Schulter',
+ superman:'Schulterblatt|LWS',openbook:'Schulterblatt',thorax:'Schulterblatt',schulterQuer:'Schulterblatt|Schulter',lat:'Schulterblatt|Schulter',drehsitz:'Schulterblatt',baer:'Schulterblatt',
+ liege:'Schulter',wandLiege:'Schulter',brust:'Schulter',
+ hgflasche:'Handgelenk',hgkreis:'Handgelenk',hgwipp:'Handgelenk',hgDreh:'Handgelenk',fingerSpreiz:'Handgelenk',unterarm:'Handgelenk',
+ wand:'Knie',hiphike:'Knie|Hüftgelenk',abdukt:'Knie|Hüftgelenk',brueckeEin:'Knie|Hüftgelenk',knie:'Knie',sprung:'Knie|Achilles',tibialis:'Knie|Achilles',rdl1:'Knie',quad:'Knie',couch:'Knie|Hüftgelenk',
+ zehyoga:'Großzehe',grosszeh:'Großzehe',fuss:'Großzehe',zehGreif:'Großzehe',sohleRoll:'Großzehe',zehWand:'Großzehe',
+ curlup:'LWS',seit:'LWS',birddog:'LWS',deadbug:'LWS',becken:'LWS|Hüftgelenk',katzekuh:'LWS',kobra:'LWS',knieBrust:'LWS',kind:'LWS',drehLieg:'LWS',
+ copenhagen:'Hüftgelenk',hip9090:'Hüftgelenk',hueftcars:'Hüftgelenk',taube:'Hüftgelenk',hueftbeuger:'Hüftgelenk',gesaess:'Hüftgelenk',
+ soleus:'Achilles',wade:'Achilles',wadeD:'Achilles',einbein:'Achilles'};
+const TGKEYS=[['Nacken',/nacken|hals/],['Schulterblatt',/schulterbl|brustwirbel|oberer rücken/],['Schulter',/schulter/],['Handgelenk',/handgelenk|unterarm|finger/],['Knie',/knie/],['Großzehe',/zeh|fußsohle|fussohle/],['LWS',/unterer rücken|lendenwirbel/],['Hüftgelenk',/hüfte|huefte/],['Achilles',/achilles|wade/]];
+const BASEIDS=new Set(BASE.map(b=>b.id));
+const tagsOf=e=>TG[e.id]?TG[e.id].split('|'):BASEIDS.has(e.id)?[]:TGKEYS.filter(([,r])=>r.test(((e.n||'')+' '+(e.f||'')).toLowerCase())).map(([t])=>t);
 const zonesOf=e=>e.z&&e.z.length?e.z:ZKEYS.filter(([,r])=>r.test((e.f||'').toLowerCase())).map(([z])=>z);
 const POS=['stehen','boden'];
 const CATS=['Kraft','Stabilität','Mobilität','Dehnung'];
@@ -1132,7 +1178,7 @@ if(!KATS.includes(prefs.mode))prefs.mode='mobi_stabi';
 if(!/^\d{4}-\d{2}-\d{2}$/.test(prefs.start||'')){const n=new Date();prefs.start=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');ls.set('prefs',prefs)}
 if(!['alle',...POS].includes(prefs.pos))prefs.pos='alle';
 const posOk=e=>prefs.pos==='alle'||!e.pos||e.pos===prefs.pos;
-const inView=e=>e.kategorie===prefs.mode&&posOk(e);
+const inView=e=>e.kategorie===prefs.mode;
 const isOn=e=>!prefs.off.includes(e.id);
 const savePrefs=()=>ls.set('prefs',prefs);
 
@@ -1156,18 +1202,18 @@ const secs=e=>{const a=amount(e)*(e.s?2:1);return e.k==='time'?a:a*3.2};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let days=ls.get('days',{});   // { 'YYYY-MM-DD': {date, items:[{id,t}]} }
 const FOCUS=[
- {n:'Beine & Gesäß',z:['Beine','Gesäß','Rumpf'],w:'Die großen Muskeln von Beinen und Gesäß tragen dich durch den Tag. Zum Wochenstart setzen sie den stärksten Trainingsreiz.'},
- {n:'Oberkörper & Rücken',z:['Brust & Arme','Schultern','Rücken'],w:'Drückkraft vorn und Haltekraft hinten im Gleichgewicht: Das schützt die Schultern und hält dich aufrecht.'},
+ {n:'Beine & Füße',z:['Beine','Waden & Füße','Gleichgewicht','Gesäß'],w:'Die großen Muskeln der Beine tragen dich durch den Tag. Zum Wochenstart setzen sie den stärksten Trainingsreiz, Waden und Füße kommen gleich mit.'},
+ {n:'Oberkörper',z:['Brust & Arme','Schultern','Nacken','Rücken'],w:'Drückkraft vorn und Haltekraft hinten im Gleichgewicht: Das schützt Schultern und Nacken und hält dich aufrecht.'},
  {n:'Mobilität',z:['Hüfte','Wirbelsäule','Schultern'],easy:1,w:'Leichter Tag zur aktiven Erholung: Die Gelenke gehen durch den vollen Bewegungsumfang, während sich die Muskeln von Montag und Dienstag erholen.'},
- {n:'Rumpf & Gleichgewicht',z:['Rumpf','Gleichgewicht','Waden & Füße'],w:'Ein stabiler Rumpf und gute Balance schützen den Rücken und machen jede andere Bewegung sicherer.'},
+ {n:'Rumpf & Rücken',z:['Rumpf','Rücken','Wirbelsäule'],w:'Ein stabiler Rumpf schützt den Rücken und macht jede andere Bewegung sicherer.'},
  {n:'Ganzkörper',z:[],w:'Alles einmal: Der ganze Körper arbeitet zusammen, so wie im Alltag. Die Übungen, die am längsten Pause hatten, sind dran.'},
- {n:'Hüfte & Körperrückseite',z:['Hüfte','Gesäß','Rücken'],w:'Langes Sitzen macht die Hüfte steif und schaltet das Gesäß ab. Heute bekommt die Körperrückseite Kraft und die Hüfte Bewegung.'},
+ {n:'Hüfte & Gesäß',z:['Hüfte','Gesäß','Beine'],w:'Langes Sitzen macht die Hüfte steif und schaltet das Gesäß ab. Heute bekommt die Körperrückseite Kraft und die Hüfte Bewegung.'},
  {n:'Erholung',z:['Rücken','Hüfte','Nacken'],easy:1,w:'Erholungstag: ruhiger, mit Fokus auf Beweglichkeit. Muskeln wachsen in der Pause, nicht im Training.'}];
 let progRest=0;
 const REST=()=>progRest||(prefs.mode==='stretching'?10:20);   // fixed pauses: 20 s between strength sets, 10 s to change stretch position
 prefs.sp=['lauf','rad','buero'];
-const fzToday=()=>prefs.fz&&prefs.fz.d===todayKey()&&ZONES[prefs.fz.z]?prefs.fz.z:'';
-const focus=()=>{const z=fzToday();if(z.startsWith('sp:')){const k=z.slice(3);return {n:'Ausgleich '+SP[k].n,z:[],sport:k,own:1,w:SP[k].w}}return z?{n:z,z:[z],own:1,w:ZONES[z]}:FOCUS[dow()]};
+const fzToday=()=>prefs.fz&&prefs.fz.d===todayKey()&&REG[prefs.fz.z]?prefs.fz.z:'';
+const focus=()=>{const z=fzToday();if(z.startsWith('sp:')){const k=z.slice(3);return {n:'Ausgleich '+SP[k].n,z:[],sport:k,own:1,w:SP[k].w}}return z?{n:z,z:REG[z],own:1,w:REGW[z]}:FOCUS[dow()]};
 function seeded(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);let a=h>>>0;
  return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function lastDoneMap(){const m={},tk=todayKey();for(const k in days){if(k>=tk)continue;for(const it of days[k].items||[])if(!m[it.id]||m[it.id]<k)m[it.id]=k}return m}
@@ -1188,7 +1234,8 @@ function makePlan(){
   let sc=(hit?1.5+hit:0)*1.5;const fu=e.fuer||[];sc+=fu.filter(x=>prefs.sp.includes(x)).length*.9;if(F.sport)sc+=fu.includes(F.sport)?4:-2.5;
   const d=last[e.id]?daysBetween(last[e.id],tk):99;sc+=d===99?2.5:d<=1?-3:Math.min(d,6)*.4;
   if(prefs.mode==='mobi_stabi'&&F.easy)sc+=e.c==='Mobilität'?2.5:e.c==='Kraft'?-2.5:1;
-  if(pzT.has(e.id))sc+=9;
+  if(!posOk(e))sc-=10;
+  if(pzT.has(e.id))sc+=9;else if(window.__pzProt)sc-=window.__pzProt(e);
   return sc+rnd()*1.2};
  const ranked=pool.map(e=>({e,sc:score(e)})).sort((a,b)=>b.sc-a.sc).map(x=>x.e);
  const target=prefs.min*60,per=e=>secs(e)+REST();
@@ -1283,25 +1330,25 @@ function sportBrief(F){const ks=F.sport?[F.sport]:prefs.sp;const uniq=[...new Se
  return rows?'<h3 style="margin-top:16px;font-size:17px">Dein Ausgleich</h3><ul>'+rows+'</ul>':''}
 function renderBrief(){
  if(S.prog){const pr=progById[S.prog];const k='p|'+S.prog;if(k===briefKey)return;briefKey=k;const box=$('brief');
-  const zs={};for(const id of S.list)for(const z of zonesOf(byId[id]))zs[z]=(zs[z]||0)+1;const top=Object.entries(zs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([z])=>z);
-  box.innerHTML='<div class="dl">Sonderprogramm</div><h3>'+esc(pr.n)+'</h3><p>'+esc(pr.w)+'</p>'+(top.length?'<ul>'+top.map(z=>'<li><b>'+esc(z)+'</b>'+esc(ZONES[z]||'')+'</li>').join('')+'</ul>':'');box.hidden=false;return}
+  const zs={};for(const id of S.list)for(const z of new Set(zonesOf(byId[id]).map(regOf)))zs[z]=(zs[z]||0)+1;const top=Object.entries(zs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([z])=>z);
+  box.innerHTML='<div class="dl">Sonderprogramm</div><h3>'+esc(pr.n)+'</h3><p>'+esc(pr.w)+'</p>'+(top.length?'<ul>'+top.map(z=>'<li><b>'+esc(z)+'</b>'+esc(REGW[z]||'')+'</li>').join('')+'</ul>':'');box.hidden=false;return}
  const k=prefs.mode+'|'+prefs.pos+'|'+prefs.sp.join('+')+'|'+S.list.join(',');if(k===briefKey)return;briefKey=k;
  const box=$('brief');if(!S.list.length){box.hidden=true;return}
  const w={};let tot=0;
- for(const id of S.list){const e=byId[id];const zs=zonesOf(e);const t=secs(e);if(!zs.length)continue;for(const z of zs){w[z]=(w[z]||0)+t/zs.length;tot+=t/zs.length}}
+ for(const id of S.list){const e=byId[id];const zs=[...new Set(zonesOf(e).map(regOf))];const t=secs(e);if(!zs.length)continue;for(const z of zs){w[z]=(w[z]||0)+t/zs.length;tot+=t/zs.length}}
  const top=Object.entries(w).sort((a,b)=>b[1]-a[1]);
  const main=top.filter(([,v],i)=>i<3&&(i===0||v/tot>=.14)).map(([z])=>z);
  const isStr=prefs.mode==='stretching';
  const warm=!isStr&&S.list.length>1&&byId[S.list[0]].c==='Mobilität';
  let why=isStr?'Lange, ruhige Haltezeiten: Erst nach 20 bis 30 Sekunden lässt die Grundspannung im Muskel nach. Deshalb dranbleiben und ruhig ausatmen.'
   :(warm?'Erst mobilisieren, damit die Gelenke bereit sind. Danach wechseln sich Kraft und Stabilität ab: Eine Muskelgruppe erholt sich, während die andere arbeitet.':'Kraft und Stabilität wechseln sich ab: Eine Muskelgruppe erholt sich, während die andere arbeitet.');
- if(prefs.pos==='stehen')why+=' Alles im Stehen, also auch im Büro machbar.';else if(prefs.pos==='boden')why+=' Alles im Sitzen oder Liegen, eine Matte hilft.';
+ if(prefs.pos==='stehen')why+=S.list.every(id=>byId[id].pos!=='boden')?' Alles im Stehen, also auch im Büro machbar.':' Vor allem im Stehen. Wo es zu wenige passende Übungen gibt, ergänzt die App welche im Sitzen oder Liegen.';else if(prefs.pos==='boden')why+=S.list.every(id=>byId[id].pos!=='stehen')?' Alles im Sitzen oder Liegen, eine Matte hilft.':' Vor allem im Sitzen oder Liegen, ergänzt um einzelne Übungen im Stehen.';
  const F=focus();const rounds=(()=>{const c={};S.list.forEach(id=>c[id]=(c[id]||0)+1);return Math.max(...Object.values(c))})();
  if(!isStr&&rounds>1)why+=' Die Hauptübungen laufen als Zirkel in '+rounds+' Runden.';
- if(F.own&&!EX.some(e=>inView(e)&&isOn(e)&&(F.sport?(e.fuer||[]).includes(F.sport):zonesOf(e).includes(F.n))))why+=' Für '+F.n+' gibt es hier noch keine passende Übung. Schau bei '+(isStr?'Mobi & Stabi':'Stretching')+' oder füge eine über ein Bild hinzu.';
+ if(F.own&&!EX.some(e=>inView(e)&&isOn(e)&&(F.sport?(e.fuer||[]).includes(F.sport):zonesOf(e).some(z=>F.z.includes(z)))))why+=' Für '+F.n+' gibt es hier noch keine passende Übung. Schau bei '+(isStr?'Mobi & Stabi':'Stretching')+' oder füge eine über ein Bild hinzu.';
  if(deload())why+=' Diese Woche ist Entlastungswoche: alle Mengen 20 % leichter, damit sich Sehnen und Gelenke an das Training anpassen.';
  box.innerHTML='<div class="dl">'+(F.own?'Eigener Fokus heute: '+esc(F.n)+' (statt '+DAYN[dow()]+': '+esc(FOCUS[dow()].n)+')':DAYN[dow()]+': '+esc(F.n))+'</div><p>'+esc(F.w)+'</p><h3 style="margin-top:12px">'+(main.length?(isStr?'Heute dehnst du vor allem ':'Heute stärkst du vor allem ')+esc(joinAnd(main)):'Deine Einheit heute')+'</h3><p>'+esc(why)+'</p>'+
-  '<ul>'+main.map(z=>'<li><b>'+esc(z)+'</b>'+esc(ZONES[z]||'')+'</li>').join('')+'</ul>'+sportBrief(F)+
+  '<ul>'+main.map(z=>'<li><b>'+esc(z)+'</b>'+esc(REGW[z]||'')+'</li>').join('')+'</ul>'+sportBrief(F)+
   (top.length?'<div class="zb" aria-label="Anteil nach Körperbereich">'+top.slice(0,5).map(([z,v])=>'<span>'+esc(z)+'</span><i style="width:'+(v/top[0][1]*100).toFixed(0)+'%"></i><span class="pc">'+Math.round(v/tot*100)+' %</span>').join('')+'</div>':'');
  box.hidden=false}
 function renderQueue(){
@@ -1402,7 +1449,7 @@ $('mix').onclick=()=>{prefs.mix={d:todayKey(),n:mixN()+1};savePrefs();reset()};
 
 /* options */
 function renderDur(){setDial(prefs.min,true);const z=fzToday(),F=FOCUS[dow()];
- $('fz').innerHTML='<option value="">Plan: '+esc(FOCUS[dow()].n)+'</option><optgroup label="Körperbereich">'+Object.keys(ZONES).map(k=>'<option value="'+esc(k)+'"'+(k===z?' selected':'')+'>'+esc(k)+'</option>').join('')+'</optgroup>'}
+ $('fz').innerHTML='<option value="">Plan: '+esc(FOCUS[dow()].n)+'</option><optgroup label="Körperbereich">'+Object.keys(REG).map(k=>'<option value="'+esc(k)+'"'+(k===z?' selected':'')+'>'+esc(k)+'</option>').join('')+'</optgroup>'}
 $('fz').onchange=()=>{const z=$('fz').value;prefs.fz=z?{d:todayKey(),z}:null;savePrefs();if(S.phase==='ready'||S.phase==='finished')reset()};
 function numIn(id,lo,hi,apply){const el=$(id);let t=null;
  el.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const v=Math.round(+el.value);if(el.value===''||!(v>=lo&&v<=hi))return;apply(v);savePrefs();if(S.phase==='ready'||S.phase==='finished')reset();else renderQueue()},400)};
@@ -1701,7 +1748,7 @@ function renderPlanWeek(){renderTRing();
  $('wplan').innerHTML=FOCUS.map((F,i)=>{const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i);const k=key(d);
   const m=days[k]?days[k].items.reduce((a,it)=>a+(+it.s>0?+it.s:byId[it.id]?secs(byId[it.id]):60),0)/60:0;
   const st=m>=prefs.gm?'<span class="ok" aria-label="Tagesziel erreicht">✓</span>':m>0?Math.round(m)+' Min.':k>tk?'':(k===tk?'heute':'');
-  const zs=F.z.length?F.z.join(' · '):'Alles, was am längsten Pause hatte';
+  const zs=F.z.length?[...new Set(F.z.map(regOf))].join(' · '):'Alles, was am längsten Pause hatte';
   return '<details data-i="'+i+'"'+(i===td?' class="today"':'')+(open.includes(String(i))?' open':'')+'><summary><span class="wd2">'+wdn[i]+'</span><span class="wn"><b>'+esc(F.n)+(F.easy?' <span class="ez">leicht</span>':'')+'</b><small>'+esc(zs)+'</small></span><span class="ws">'+st+'</span></summary><p class="wx">'+esc(F.w)+'</p></details>'}).join('')}
 $('wpLink').onclick=()=>{showTab('cal');const t=$('wplan').querySelector('.today');if(t)t.open=true};
 function renderWeek(){
@@ -1818,6 +1865,10 @@ const PZ=[
 const WRIST=['liege','bergst','baer','birddog','katzekuh','dips','wgs','plank'];
 const PZC=['#E8875A','#E0A93B','#7C6FD8','#3C8DD6','#D65C8E','#5BA55B','#C77B30','#2FA3A3'];
 const pzById=Object.fromEntries(PZ.map(z=>[z.id,z]));
+const PZTG={nacken:'Nacken',bwsr:'Schulterblatt',hand:'Handgelenk',knie:'Knie',zeh:'Großzehe',schulter:'Schulter',bws:'Schulterblatt',lws:'LWS',huefte:'Hüftgelenk',achilles:'Achilles'};
+const pzEx=zid=>EX.filter(e=>tagsOf(e).includes(PZTG[zid])).map(e=>e.id);
+/* Schutz: belastende Übungen bei offenen Baustellen seltener einplanen */
+const PROT={hand:['liege','bergst','baer','dips','plank','birddog','wgs'],zeh:['wade','pogo','bulgar','ausfall','hocke'],knie:['pogo','bulgar','hocke','ausfall','wand'],achilles:['pogo'],lws:['superman']};
 let pz=ls.get('pz',{z:{},w:{}}),pzDb=null;if(!pz.z)pz.z={};if(!pz.w)pz.w={};
 if(!pz.init&&!Object.keys(pz.z).length){['nacken','hand','knie','zeh','bwsr'].forEach((id,c)=>pz.z[id]={c,since:todayKey(),done:false});pz.init=1;ls.set('pz',pz)}
 const wkKey=d=>{d=d?new Date(d):new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return key(d)};
@@ -1912,13 +1963,19 @@ function syncPz(db,uid){const path='data/users/'+uid+'/lists/pz';let first=true;
   if(first){first=false;pzDb={db,path};if(!v||!v.z){if(Object.keys(pz.z).length)writing=writing.then(()=>db.doc(path+'/state').set(pzOut())).catch(()=>{});return}}
   if(v&&v.z){const fresh=!Array.isArray(v.wl);pz={z:v.z||{},w:pzIn(v),init:1};ls.set('pz',pz);renderPz();if(fresh&&Object.keys(pz.w).length)writing=writing.then(()=>db.doc(path+'/state').set(pzOut())).catch(()=>{})}},()=>{})}
 /* which open zone does an exercise serve */
-function pzFor(id){for(const zid of pzOpen()){if(pzById[zid].ex.includes(id))return zid}return null}
+function pzFor(id){for(const zid of pzOpen()){if(pzEx(zid).includes(id))return zid}return null}
+window.__pzProt=e=>{let p=0;for(const zid of pzOpen())if((PROT[zid]||[]).includes(e.id)&&!pzEx(zid).includes(e.id))p+=3;return p};
 window.__pzOpen=pzOpen;
 window.__pzTag=id=>{const z=pzFor(id);if(z)return {f:pzById[z].f,c:pzCol(z)};if(pz.z.hand&&!pz.z.hand.done&&WRIST.includes(id))return {f:'Handgelenke schonen: auf Fäusten stützen',c:pzCol('hand')};return null};
-window.__pzTargets=(pool,last,tk)=>{const T=new Set();const zage=id=>Math.min(99,...pzById[id].ex.map(x=>last[x]?daysBetween(last[x],tk):99));
- const zs=pzOpen().map(id=>({id,v:(pzVals(id).slice(-1)[0]||{v:5}).v,a:zage(id)})).sort((a,b)=>(b.v+Math.min(b.a,7)*.6)-(a.v+Math.min(a.a,7)*.6)).slice(0,2);
- for(const z of zs){const c=pzById[z.id].ex.map(id=>pool.find(e=>e.id===id)).filter(e=>e&&!T.has(e.id));if(!c.length)continue;
-  const age=e=>last[e.id]?daysBetween(last[e.id],tk):99;c.sort((a,b)=>age(b)-age(a));T.add(c[0].id)}return T};
+window.__pzTargets=(pool,last,tk)=>{const T=new Set();
+ // jede Baustelle 2- bis 3-mal pro Woche, nicht an zwei Tagen hintereinander
+ const ago=n=>{const d=new Date(tk+'T12:00');d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const hitOn=(k,ids)=>!!(days[k]&&(days[k].items||[]).some(it=>ids.includes(it.id)));
+ const zs=pzOpen().map(id=>{const ids=pzEx(id),v=(pzVals(id).slice(-1)[0]||{v:4}).v;let h=0;for(let n=1;n<=6;n++)if(hitOn(ago(n),ids))h++;
+  return {id,ids,v,need:(v>=5?3:2)-h,yest:hitOn(ago(1),ids)}}).filter(z=>z.need>0&&!z.yest).sort((a,b)=>(b.need-a.need)||(b.v-a.v)).slice(0,2);
+ const age=e=>last[e.id]?daysBetween(last[e.id],tk):99;
+ for(const z of zs){const c=pool.filter(e=>z.ids.includes(e.id)&&!T.has(e.id)&&age(e)>1);if(!c.length)continue;
+  c.sort((a,b)=>(posOk(b)-posOk(a))||(age(b)-age(a)));T.add(c[0].id)}return T};
 renderPz();
 
 /* db: one private document per day */
