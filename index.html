@@ -730,6 +730,8 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 :root .prepnote{margin:0 0 12px;padding:14px 18px;border-radius:22px;background:color-mix(in srgb,#E8703F 15%,var(--glass));font-size:15px;line-height:1.4}
 :root .prepnote ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}:root .prepnote[hidden]{display:none}
 :root .prepbar [hidden]{display:none}
+:root .prepnote p{margin:10px 0}:root .stg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--glass2)}
+:root .stg button{min-height:44px;padding:0;border:0;border-radius:999px;background:none;font-size:15px;font-weight:600;color:var(--ink)}:root .stg [aria-pressed=true]{background:var(--acc);color:var(--accink)}
 </style>
 </head>
 <body>
@@ -1039,8 +1041,12 @@ const BASE=[
  {id:"halSesam",n:"Großzehenballen lockern",c:"Mobilität",k:"time",b:30,s:1,f:"Großzehenballen, Sesambeine",t:"Sitzen, den Fuß aufs andere Knie legen. Den Daumen unter den Großzehenballen legen und das Gewebe mit leichtem Druck langsam Richtung Ferse und wieder zurück schieben. Bei Druckschmerz weniger Druck oder auslassen."},
  {id:"halDruck",n:"Großzehe in den Boden drücken",c:"Kraft",k:"reps",b:8,s:1,f:"Großzehenbeuger, Fußmuskeln",t:"Barfuß sitzen, der Fuß steht flach. Die Großzehe lang in den Boden drücken, ohne sie zu krallen. 5 Sekunden halten, lösen. Mit halber Kraft anfangen."},
  {id:"halTuch",n:"Großzehe gegen Handtuch beugen",c:"Kraft",k:"reps",b:10,s:1,f:"Großzehenbeuger",t:"Sitzen, die Ferse am Boden. Ein dünnes Handtuch oder Band von unten um die Großzehe legen und leicht halten. Die Zehe gegen den Zug langsam nach unten drücken und langsam zurücklassen. Nach oben nur so weit, wie es nicht schmerzt."},
- {id:"halSpreiz",n:"Großzehe abspreizen",c:"Stabilität",k:"reps",b:10,f:"Großzehe, Fußmuskeln",t:"Barfuß sitzen, beide Füße flach. Die Großzehen zur Fußinnenseite bewegen, weg von den anderen Zehen. 3 Sekunden halten, lösen. Klappt es noch nicht, mit dem Finger helfen."},
+ {id:"halSpreiz",n:"Großzehe abspreizen",c:"Stabilität",k:"reps",b:6,f:"Großzehe, Fußmuskeln",t:"Barfuß sitzen, beide Füße flach. Die Großzehen zur Fußinnenseite bewegen, weg von den anderen Zehen. 2 Sekunden halten, lösen. Klappt es noch nicht, mit dem Finger helfen. Kündigt sich ein Krampf an, aufhören und die Fußinnenseite ausstreichen."},
  {id:"halGang",n:"Langsam abrollen",c:"Mobilität",k:"time",b:60,f:"Fußmuskeln, Großzehe, Waden",t:"Langsam mit kleinen Schritten gehen. Mit der Ferse aufsetzen, über die Mitte rollen und sanft über den Großzehenballen abdrücken. Schritte so kurz halten, dass die Zehe nicht schmerzt. Mit bequemen Schuhen, wenn es barfuß zieht."},
+ {id:"fussSitz",n:"Kurzer Fuß im Sitzen",c:"Stabilität",k:"reps",b:8,s:1,f:"Fußgewölbe, Fußmuskeln",t:"Barfuß sitzen, der Fuß steht flach. Den Großzehenballen Richtung Ferse ziehen, sodass sich das Gewölbe hebt. Die Zehen bleiben lang und krallen nicht. 3 Sekunden mit halber Kraft halten, lösen."},
+ {id:"fussEin",n:"Einbeinstand mit Kurzem Fuß",c:"Stabilität",k:"time",b:30,s:1,f:"Fußgewölbe, Sprunggelenk, Gleichgewicht",t:"Barfuß neben einer Wand stehen. Das Gewölbe leicht heben, dann das andere Bein anheben. Ferse, Großzehenballen und Kleinzehenballen bleiben am Boden, das Knie zeigt geradeaus. Bei Bedarf mit einem Finger abstützen."},
+ {id:"fussInnen",n:"Handtuch zwischen den Füßen drücken",c:"Kraft",k:"reps",b:10,f:"Hinterer Schienbeinmuskel, Fußgewölbe",t:"Barfuß sitzen, ein fest gerolltes Handtuch zwischen die Vorfüße legen. Die Fersen bleiben am Platz, die Knie bewegen sich nicht. Mit den Fußinnenseiten 5 Sekunden drücken, langsam lösen. Die Kraft kommt aus dem Fuß, nicht aus den Oberschenkeln."},
+ {id:"innenLock",n:"Fußinnenseite lockern",c:"Mobilität",k:"time",b:40,s:1,f:"Fußinnenseite, Fußmuskeln",t:"Sitzen, den Fuß aufs andere Knie legen. Mit dem Daumen an der Innenkante langsam von der Ferse bis kurz vor den Großzehenballen streichen. Auf festen Stellen 10 Sekunden ruhig bleiben. Hilft auch direkt bei einem Krampf."},
  {id:"plStufe",n:"Fersen senken und heben",c:"Kraft",k:"time",b:60,f:"Plantarfaszie, Wade, Fußsohle",t:"Mit dem ganzen Vorfuß auf eine Stufe stellen, die Fersen sind frei. Gut festhalten. Fersen 3 Sekunden senken, 3 Sekunden heben, 2 Sekunden halten. Nur bis der Fuß waagerecht ist, nicht auf die Zehen. Zu leicht? Dann mehr Gewicht auf ein Bein."},
  {id:"plDehn",kategorie:"stretching",n:"Plantarfaszie dehnen",c:"Dehnung",k:"time",b:40,s:1,f:"Plantarfaszie, Fußsohle",t:"Sitzen, den Fuß aufs andere Knie legen. Fußspitze anziehen und nur die vier kleinen Zehen sanft zum Schienbein ziehen. Die Großzehe bleibt frei. 10 Sekunden halten, kurz lösen. Mit dem Daumen der anderen Hand die Fußsohle ausstreichen."},
  {id:"hgIso",n:"Handgelenk gegenhalten",c:"Stabilität",k:"time",b:40,s:1,f:"Handgelenke, Unterarme",t:"Lockere Faust, das Handgelenk ist gerade. Mit der anderen Hand nacheinander von oben, unten, innen und außen drücken, je 10 Sekunden. Das Handgelenk bewegt sich nicht. Mit etwa halber Kraft anfangen."},
@@ -1128,6 +1134,8 @@ const FIG={
  hgkreis:{sp:1.2,f:["h80,18 s80,30 e94,32 w108,27 E92,34 W106,29 p80,58 k80,79 f80,100 t90,100","h80,18 s80,30 e94,32 w108,37 E92,34 W106,39 p80,58 k80,79 f80,100 t90,100"]},
  hgwipp:{sp:1.6,f:["h110,72 s100,66 m80,66 e100,82 w100,98 p60,66 k60,98 f36,98","h120,70 s110,66 m88,66 e106,82 w100,98 p68,66 k60,98 f36,98"]},
  zehyoga:{sp:1.3,f:["h80,18 s80,30 e80,44 w81,58 p80,58 k80,79 f80,100 t92,100","h80,18 s80,30 e80,44 w81,58 p80,58 k80,79 f80,100 t91,95"]},
+ fussSitz:{sp:2.5,foot:'kurz'},fussInnen:{sp:2,foot:'innen'},innenLock:{sp:2.5,foot:'lock'},
+ fussEin:{sp:1.6,f:['h79,18 s80,30 e86,44 w96,50 E72,44 W64,51 p80,58 k81,79 f80,100 t90,100 K98,62 F98,82','h82,18 s81,30 e88,42 w99,46 E73,42 W63,47 p80,58 k81,79 f80,100 t90,100 K98,61 F98,81']},
  plStufe:{sp:3,foot:'stufe'},plDehn:{sp:2.5,foot:'pdehn'},hgIso:{sp:2,foot:'hIso'},fingerDehn:{sp:2.5,foot:'hFin'},
  faustWand:{sp:1.6,prop:'wallF',f:["h103,28 s97,38 e108,40 w119,40 p88,62 k85,81 f82,100 t92,100","h98,25 s91,37 m88,48 e105,39 w119,40 p87,61 k85,81 f82,100 t92,100"]},
  aussenrot:{sp:1.6,f:["h75,17 s75,30 e64,45 w72,53 E86,45 W78,53 p75,58 k70,79 f68,100 K80,79 F82,100","h75,17 s75,30 e64,45 w50,51 E86,45 W100,51 p75,58 k70,79 f68,100 K80,79 F82,100"]},
@@ -1167,6 +1175,10 @@ function footG(t,u){
  const toe=(d,x)=>'<g transform="translate('+(x||0).toFixed(1)+' 0) rotate('+d.toFixed(1)+' 99 86)"><path class="b" d="'+capD([99,87],[131,93],11,8,0)+'"/>'+jt+'</g>';
  const hand=(d,x)=>'<g transform="translate('+x.toFixed(1)+' 0) rotate('+d.toFixed(1)+' 99 86)"><path class="hd2" d="'+capD([117,78],[146,52],5.5,7,0)+capD([120,101],[149,72],5.5,7,0)+'"/></g>';
  const band='<path class="far2" d="M44 92C60 84 76 84 92 91"/>';
+ if(t==='lock'){const x=38+u*44,y=88-9*Math.sin(u*Math.PI);return body+toe(4)+band+'<path class="hd2" d="'+capD([x,y],[x-4,y-34],7,8.5,0)+'"/>'+arr(74,48,8,.6)}
+ if(t==='innen'){const F=k=>{let o='<path class="fr" d="M18 58C18 40 34 38 52 42C70 46 84 32 98 32C110 34 112 50 109 64C106 80 92 86 74 82C52 78 18 80 18 58Z"/>';[[106,53,125,54,5.5],[106,63,122,66,5],[103,72,117,76,4.7],[97,79,109,85,4.5]].forEach(q=>{o+='<path class="fr" d="'+capD([q[0],q[1]],[q[2],q[3]],q[4]+.5,q[4],0)+'"/>'});
+   return '<g transform="translate(28 '+(k>0?50:46)+') scale(.72 '+(.72*k)+') translate(-6 '+(-22-u*3).toFixed(1)+')">'+o+'<path class="b" d="'+capD([98,40],[128,41],8.5,7.5,0)+'"/><circle class="hx" cx="98" cy="40" r="4"/></g>'};
+  return F(1)+F(-1)+'<rect class="st2" x="84" y="42" width="44" height="13" rx="6.5"/>'+arr(136,72,-90,u)+arr(136,24,90,u)}
  if(t==='stufe')return '<path class="st2" d="M80 88H158V112H80Z"/><g transform="translate(0 -14)"><g transform="rotate('+(-15+u*15).toFixed(1)+' 99 98)">'+body+band+'</g>'+toe(0)+'</g>';
  if(t==='pdehn'){const d=-4-u*30,R=(x,q)=>'<g transform="rotate('+d.toFixed(1)+' 97 80)"><path class="'+q+'" d="'+x+'"/></g>';return R(capD([97,80],[126,82],8,6,0),'fr dk')+body+band+toe(4)+R(capD([117,74],[136,40],5.5,7,0),'hd2')}
  if(t==='hIso'||t==='hFin'){const arm='<path class="fr" d="'+capD([4,62],[74,58],14,10,0)+'"/>',wj='<circle class="hx" cx="76" cy="58" r="4"/>';
@@ -1191,7 +1203,7 @@ function checkAnim(a){
  const sp=Math.min(2.5,Math.max(.6,+a.sp||1.2));return {sp,frames:fr}}
 const PROPS={chair:'<path class="pr" d="M14 36V68H50M18 68V104M46 68V104"/>',wall:'<path class="pr" d="M42 8V104"/>',wallR:'<path class="pr" d="M110 8V104"/>',wallF:'<path class="pr" d="M121 8V104"/>'};
 const MQ=['fr sE','fr EW','fr pK','fr KF','fr FT','j E','j K','fh W','b sm','b mp','j m','b pk','b kf','b ft','j k','b sn','hd','b se','b ew','j e','h w'];
-const figSVG=id=>FIG[id].foot?'<svg class="fig mq" viewBox="0 0 '+(FIG[id].foot==='spreiz'?'150 100':'158 112')+'" data-fig="'+id+'" aria-hidden="true">'+(/spreiz|zug|mob|sesam|stufe|pdehn|hIso|hFin/.test(FIG[id].foot)?'':'<line class="fl" x1="4" y1="103.5" x2="154" y2="103.5"/>')+'<g data-foot></g></svg>':'<svg class="fig mq" viewBox="0 0 150 110" data-fig="'+id+'" aria-hidden="true"><line class="fl" x1="4" y1="104.5" x2="146" y2="104.5"/>'+(PROPS[FIG[id].prop]||'')+
+const figSVG=id=>FIG[id].foot?'<svg class="fig mq" viewBox="0 0 '+(FIG[id].foot==='spreiz'?'150 100':'158 112')+'" data-fig="'+id+'" aria-hidden="true">'+(/spreiz|zug|mob|sesam|stufe|pdehn|hIso|hFin|innen|lock/.test(FIG[id].foot)?'':'<line class="fl" x1="4" y1="103.5" x2="154" y2="103.5"/>')+'<g data-foot></g></svg>':'<svg class="fig mq" viewBox="0 0 150 110" data-fig="'+id+'" aria-hidden="true"><line class="fl" x1="4" y1="104.5" x2="146" y2="104.5"/>'+(PROPS[FIG[id].prop]||'')+
  MQ.map(x=>{const [c,r]=x.split(' ');return c==='hd'?'<ellipse class="b" data-q="hd" rx="6.2" ry="7.2"/>':(c==='j'||c==='h'||c==='fh')?'<circle class="'+(c==='j'?'j':c==='fh'?'fr':'b')+'" data-q="'+c+r+'"/>':'<path class="'+c+'" data-q="'+r+'"/>'}).join('')+'</svg>';
 const SEGW={s:[0,0],sE:[3.3,2.7],EW:[2.6,2],pK:[4.7,3.6],KF:[3.4,2.5],FT:[2.5,1.7],sm:[7,5.2],mp:[4.8,5.6],pk:[4.7,3.6],kf:[3.4,2.5],ft:[2.5,1.7],sn:[2.6,2.4],se:[3.3,2.7],ew:[2.6,2]};
 function capD(a,b,r1,r2,g){let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy);if(L<.01)return '';dx/=L;dy/=L;
@@ -1283,6 +1295,10 @@ const META={
  knieBrust:["boden","Rücken|Hüfte","Macht den unteren Rücken lang und nimmt Druck von den Lendenwirbeln. Sanft genug für Tage, an denen der Rücken zwickt."],
  schulterQuer:["stehen","Schultern|Rücken","Löst die hintere Schulter und den Bereich zwischen den Schulterblättern, der bei Bildschirmarbeit fest wird."],
  nackenSchraeg:["boden","Nacken|Schultern","Erreicht den Muskel zwischen Nacken und Schulterblatt, der oft für Verspannungen am oberen Schulterblatt sorgt. Passt zu deinen Baustellen Nacken und Schulterblatt."],
+ fussSitz:["boden","Waden & Füße","Die Grundübung für das Fußgewölbe. Im Sitzen lernst du die Spannung, ohne dass Gewicht auf dem Fuß liegt."],
+ fussEin:["stehen","Waden & Füße|Gleichgewicht","Hier muss das Gewölbe dein ganzes Gewicht tragen. So kommt die Kraft beim Gehen und Laufen an."],
+ fussInnen:["boden","Waden & Füße","Kräftigt den hinteren Schienbeinmuskel. Seine Sehne zieht das Fußgewölbe von oben hoch."],
+ innenLock:["boden","Waden & Füße","Lockert den Muskel, der die Großzehe führt und das Gewölbe stützt. Gut nach dem Training und nach dem Schwimmen."],
  plStufe:["stehen","Waden & Füße","Belastet die Plantarfaszie gezielt, damit sie widerstandsfähiger wird. Die Bewegung endet waagerecht, so bleibt das Großzehengelenk geschont."],
  plDehn:["boden","Waden & Füße","Dehnt die Sehnenplatte unter dem Fuß. Hilft am besten morgens vor den ersten Schritten und nach langem Sitzen."],
  hgIso:["stehen","Brust & Arme","Lehrt die Muskeln rund ums Handgelenk, es in der Mitte zu halten. Bei überbeweglichen Gelenken müssen sie die Führung übernehmen."],
@@ -1337,7 +1353,7 @@ const TG={kinntuck:'Nacken',nackenIso:'Nacken',kopfheben:'Nacken',nacken:'Nacken
  liege:'Schulter',wandLiege:'Schulter',brust:'Schulter',
  hgflasche:'Handgelenk',hgkreis:'Handgelenk',hgwipp:'Handgelenk',hgDreh:'Handgelenk',fingerSpreiz:'Handgelenk',unterarm:'Handgelenk',
  wand:'Knie',hiphike:'Knie|Hüftgelenk',abdukt:'Knie|Hüftgelenk',brueckeEin:'Knie|Hüftgelenk',knie:'Knie',sprung:'Knie|Achilles',tibialis:'Knie|Achilles',rdl1:'Knie',quad:'Knie',couch:'Knie|Hüftgelenk',
- zehyoga:'Großzehe',grosszeh:'Großzehe',fuss:'Großzehe',zehGreif:'Großzehe',sohleRoll:'Großzehe',plStufe:'Fußsohle|Achilles',plDehn:'Fußsohle',hgIso:'Handgelenk',faustWand:'Handgelenk|Schulter|Schulterblatt',aussenrot:'Schulter',fingerDehn:'Handgelenk',halZug:'Großzehe',halSesam:'Großzehe',halDruck:'Großzehe',halTuch:'Großzehe',halSpreiz:'Großzehe',halGang:'Großzehe',zehWand:'Fußsohle',
+ zehyoga:'Großzehe',grosszeh:'Großzehe',fuss:'Großzehe',zehGreif:'Großzehe',sohleRoll:'Großzehe',fussSitz:'Fußsohle',fussEin:'Fußsohle',fussInnen:'Fußsohle',innenLock:'Fußsohle',plStufe:'Fußsohle|Achilles',plDehn:'Fußsohle',hgIso:'Handgelenk',faustWand:'Handgelenk|Schulter|Schulterblatt',aussenrot:'Schulter',fingerDehn:'Handgelenk',halZug:'Großzehe',halSesam:'Großzehe',halDruck:'Großzehe',halTuch:'Großzehe',halSpreiz:'Großzehe',halGang:'Großzehe',zehWand:'Fußsohle',
  curlup:'LWS',seit:'LWS',birddog:'LWS',deadbug:'LWS',becken:'LWS|Hüftgelenk',katzekuh:'LWS',kobra:'LWS',knieBrust:'LWS',kind:'LWS',drehLieg:'LWS',
  copenhagen:'Hüftgelenk',hip9090:'Hüftgelenk',hueftcars:'Hüftgelenk',taube:'Hüftgelenk',hueftbeuger:'Hüftgelenk',gesaess:'Hüftgelenk',
  soleus:'Achilles',wade:'Achilles',wadeD:'Achilles',einbein:'Achilles'};
@@ -1623,6 +1639,12 @@ const PROGS=[
   r:['Handgelenke <b>gerade</b> halten, nie bis zum Anschlag.','Beim Dehnen soll es im <b>Muskel</b> ziehen, nicht im Gelenk.','<b>Kribbeln, Taubheit oder Schwellung:</b> aufhören und ärztlich abklären.'],
   ids:['fingerSpreiz','hgIso','hgflasche','hgDreh','faustWand','aussenrot','rudernTuch','fingerDehn','cmxqmwr6nikd','cmxm8jj3iq5e'],
   w:'Überbewegliche Handgelenke brauchen Muskeln, die sie führen. Zuerst lernst du, das Gelenk in der Mitte zu halten, dann kräftigst du die Unterarme. Stabile Schultern nehmen den Händen Arbeit ab. Gedehnt wird am Schluss und nur der Muskel.'},
+ {id:'arch',n:'Starkes Fußgewölbe',d:'In drei Stufen zu kräftigen Füßen',rest:8,alt:['plStufe'],ids:[],
+  st:[{t:'Im Sitzen lernen',how:'täglich möglich',need:10,ids:['fussSitz','halSpreiz','fussSitz','halSpreiz','innenLock']},
+      {t:'Im Stehen kräftigen',how:'dreimal pro Woche',need:9,ids:['fuss','halSpreiz','plStufe','fussInnen','abdukt','hiphike','innenLock']},
+      {t:'Auf einem Bein halten',how:'dreimal pro Woche',need:0,ids:['fussEin','halSpreiz','plStufe','fussInnen','hiphike','abdukt','fussEin','innenLock']}],
+  r:['Mit <b>halber Kraft</b> anfangen und die Zehen nicht krallen.','<b>Krampf:</b> aufhören, Fuß anziehen und die Innenseite mit dem Daumen drücken.'],
+  w:'Das Gewölbe wird von drei Seiten gehalten: von den kleinen Muskeln im Fuß, von den Sehnen aus dem Unterschenkel und von der Hüfte, die das Bein gerade führt. Die Stufen bauen aufeinander auf, damit deine Füße nicht überfordert werden.'},
  {id:'full',n:'Ganzkörper-Stretch',d:'Einmal von Kopf bis Fuß dehnen',rest:8,
   r:['Ruhig atmen und nicht wippen.','Es darf <b>deutlich ziehen</b>, aber nicht wehtun.','Beim Ausatmen ein kleines Stück weiter.'],
   ids:['nacken','schulterQuer','brust','seitneig','quad','wadeD','ragdoll','hueftbeuger','graetsche','gesaess','drehLieg','kind'],
@@ -1637,16 +1659,22 @@ const PROGS=[
   ids:['kind','katzekuh','openbook','wgs','hip9090','hocke','seitneig','hueftcars'],
   w:'Morgens sind Bandscheiben und Gelenke noch steif von der Nacht. Der Ablauf weckt den Körper von unten nach oben: erst ruhig am Boden, dann in den Stand. Fließende Bewegungen statt langem Halten bringen den Kreislauf in Schwung.'}];
 const progById=Object.fromEntries(PROGS.map(p=>[p.id,p]));
+/* Stufen: der Stand ergibt sich aus den gespeicherten Trainingstagen */
+function archState(){const st=progById.arch.st;let g=1,n=0;for(const k of Object.keys(days).sort()){const it=(days[k].items||[]).filter(x=>x.g>=1&&x.g<=3);if(it.length<3)continue;const d=it[it.length-1].g;if(d!==g){g=d;n=0}n++;if(g<3&&n>=st[g-1].need){g++;n=0}}return {g,n}}
+let archPick=0;
+function archSync(){const a=progById.arch;a.g=archPick||archState().g;a.ids=a.st[a.g-1].ids}
+function archNote(){const a=progById.arch,x=archState(),q=a.st[a.g-1],left=q.need-(a.g===x.g?x.n:0);return '<div class="stg" role="group" aria-label="Stufe">'+[1,2,3].map(i=>'<button type="button" data-stg="'+i+'" aria-pressed="'+(i===a.g)+'">Stufe '+i+'</button>').join('')+'</div><p><b>'+q.t+'</b>, '+q.how+'.'+(a.g<3?' Noch '+left+(left===1?' Tag':' Tage')+' bis Stufe '+(a.g+1)+'.':'')+'</p>'}
 function progSecs(pr){const l=pr.ids.filter(id=>byId[id]);return l.reduce((a,id)=>a+secs(byId[id]),0)+pr.rest*Math.max(0,l.length-1)}
-function renderProgs(){$('progs').innerHTML=PROGS.map(pr=>'<button type="button" class="prog" data-prog="'+pr.id+'" title="'+esc(pr.d)+'"><span class="pt"><strong>'+esc(pr.n)+'</strong></span><span class="pm">'+Math.max(1,Math.round(progSecs(pr)/60))+' Min.</span></button>').join('');
+function renderProgs(){archSync();$('progs').innerHTML=PROGS.map(pr=>'<button type="button" class="prog" data-prog="'+pr.id+'" title="'+esc(pr.d)+'"><span class="pt"><strong>'+esc(pr.n)+'</strong></span><span class="pm">'+Math.max(1,Math.round(progSecs(pr)/60))+' Min.</span></button>').join('');
 }
-function startProg(id){const pr=progById[id];if(!pr)return;progRest=pr.rest;const ld=pr.alt?lastDoneMap():{},l=pr.ids.filter(x=>byId[x]&&!(pr.alt&&pr.alt.includes(x)&&ld[x]&&daysBetween(ld[x],todayKey())===1));reset(l);S.prog=id;briefKey='';qKey='';openPrep()}
-$('progs').onclick=ev=>{const b=ev.target.closest('[data-prog]');if(b)startProg(b.dataset.prog)};
+function startProg(id){const pr=progById[id];if(!pr)return;archSync();progRest=pr.rest;const ld=pr.alt?lastDoneMap():{},l=pr.ids.filter(x=>byId[x]&&!(pr.alt&&pr.alt.includes(x)&&ld[x]&&daysBetween(ld[x],todayKey())===1));reset(l);S.prog=id;briefKey='';qKey='';openPrep()}
+$('prepNote').onclick=ev=>{const b=ev.target.closest('[data-stg]');if(!b)return;archPick=+b.dataset.stg;startProg('arch');const f=$('prepNote').querySelector('[aria-pressed=true]');if(f)f.focus({preventScroll:true})};
+$('progs').onclick=ev=>{archPick=0;const b=ev.target.closest('[data-prog]');if(b)startProg(b.dataset.prog)};
 /* screens: home -> prep -> play */
 let qKey='';
 function lock(on){document.documentElement.style.overflow=on?'hidden':''}
-function openPrep(){qKey='';renderQueue();{const r=S.prog&&progById[S.prog].r,x=$('prepNote');x.hidden=!r;x.innerHTML=r?'<ul>'+r.map(t=>'<li>'+t+'</li>').join('')+'</ul>':''}$('mix').hidden=!!S.prog;$('prep').hidden=false;lock(true);$('prep').querySelector('.prepin').scrollTop=0;$('go').focus({preventScroll:true})}
-function closePrep(){$('prep').hidden=true;if($('play').hidden)lock(false);if(S.prog||S.list.length===1)reset()}
+function openPrep(){qKey='';renderQueue();{const r=S.prog&&progById[S.prog].r,x=$('prepNote');x.hidden=!r;x.innerHTML=r?(S.prog==='arch'?archNote():'')+'<ul>'+r.map(t=>'<li>'+t+'</li>').join('')+'</ul>':''}$('mix').hidden=!!S.prog;$('prep').hidden=false;lock(true);$('prep').querySelector('.prepin').scrollTop=0;$('go').focus({preventScroll:true})}
+function closePrep(){archPick=0;renderProgs();$('prep').hidden=true;if($('play').hidden)lock(false);if(S.prog||S.list.length===1)reset()}
 function openPlay(){$('prep').hidden=true;$('play').hidden=false;lock(true);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});r&&r.catch(()=>{})}catch(e){}try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{wake=w}).catch(()=>{})}catch(e){}
  if(S.phase==='ready'){const e=byId[S.list[S.idx]];S.phase='rest';S.pre=true;S.ten=false;startTimer(5);say('Mach dich bereit. Erste Übung: '+(e?e.n:''),250);render()}else render()}
 let wake=null,closeArmed=0;
@@ -1941,7 +1969,7 @@ async function syncEx(db,uid){
 let dbRef=null,uid=null,loaded=false,writing=Promise.resolve();
 function logDone(id){
  const k=todayKey();const d=days[k]?{date:k,items:[...days[k].items]}:{date:k,items:[]};
- const e0=byId[id];d.items.push({id,t:Date.now(),s:e0?Math.round(secs(e0)):60});days[k]=d;ls.set('days',days);renderWeek();
+ const e0=byId[id];d.items.push({id,t:Date.now(),s:e0?Math.round(secs(e0)):60,...(S.prog==='arch'?{g:progById.arch.g}:{})});days[k]=d;ls.set('days',days);renderWeek();
  if(dbRef&&loaded){const snapshot={date:k,items:d.items};writing=writing.then(()=>dbRef.doc('data/users/'+uid+'/'+k).set(snapshot)).catch(()=>{$('saveNote').textContent='Speichern gerade nicht möglich. Der Tag bleibt in diesem Browser erhalten.'})}
 }
 const wdn=['Mo','Di','Mi','Do','Fr','Sa','So'];
