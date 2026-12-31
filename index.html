@@ -91,6 +91,7 @@ select{min-height:44px;font-size:16px;border-radius:12px;border:1px solid var(--
 .fig .far{stroke:var(--acc);opacity:.45}
 .fig:not(.mq) circle{fill:var(--ink)}
 .fig .fl{stroke:var(--line);stroke-width:3}
+.fig .kid{--fb:light-dark(#EE8A5A,#F39A6C);--ff:light-dark(#F7CDB6,#8A4E33)}.fig .kid .kh{fill:light-dark(#8A4B2C,#5E311C)}.fig .kid .kf{fill:#3A1D10}.fig .kid .ks{fill:none;stroke:#3A1D10;stroke-width:1.500;stroke-linecap:round}
 .fig.mq .hx{fill:#E8703F}.fig .hd2{fill:light-dark(#8FA39E,#8CA19B)}.fig .far2{fill:none;stroke:#E8703F;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.fig .st2{fill:light-dark(#C9D3D0,#3C4A46)}.fig .dk{filter:brightness(.88)}.fig .tw{fill:none;stroke:light-dark(#8FA39E,#8CA19B);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .fig .pr{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round}
 .info{max-width:540px;width:100%}
@@ -1043,6 +1044,16 @@ const BASE=[
  {id:"halTuch",n:"Großzehe gegen Handtuch beugen",c:"Kraft",k:"reps",b:10,s:1,f:"Großzehenbeuger",t:"Sitzen, die Ferse am Boden. Ein dünnes Handtuch oder Band von unten um die Großzehe legen und leicht halten. Die Zehe gegen den Zug langsam nach unten drücken und langsam zurücklassen. Nach oben nur so weit, wie es nicht schmerzt."},
  {id:"halSpreiz",n:"Großzehe abspreizen",c:"Stabilität",k:"reps",b:6,f:"Großzehe, Fußmuskeln",t:"Barfuß sitzen, beide Füße flach. Die Großzehen zur Fußinnenseite bewegen, weg von den anderen Zehen. 2 Sekunden halten, lösen. Klappt es noch nicht, mit dem Finger helfen. Kündigt sich ein Krampf an, aufhören und die Fußinnenseite ausstreichen."},
  {id:"halGang",n:"Langsam abrollen",c:"Mobilität",k:"time",b:60,f:"Fußmuskeln, Großzehe, Waden",t:"Langsam mit kleinen Schritten gehen. Mit der Ferse aufsetzen, über die Mitte rollen und sanft über den Großzehenballen abdrücken. Schritte so kurz halten, dass die Zehe nicht schmerzt. Mit bequemen Schuhen, wenn es barfuß zieht."},
+ {id:"duoApfel",duo:1,n:"Äpfel pflücken",c:"Mobilität",k:"time",b:30,f:"Schultern, Beine, ganzer Körper",t:"Du: Beide Arme weit nach oben strecken, die Fersen bleiben am Boden. Dann in die Hocke und die Äpfel in den Korb legen. Er: macht dasselbe und pflückt so hoch, wie er kommt.",kid:"so hoch er kann, dann in den Korb",say:"Äpfel pflücken! Ganz hoch strecken, und ab in den Korb!"},
+ {id:"duoFrosch",duo:1,n:"Frosch",c:"Kraft",k:"time",b:30,f:"Beine, Gesäß",t:"Du: Langsame Kniebeugen, die Fersen bleiben am Boden. Er: hüpft wie ein Frosch aus der Hocke und quakt. Nach ein paar Sprüngen kurz ausruhen.",kid:"5 Froschhüpfer, dann Pause",say:"Jetzt sind wir Frösche! Quak, quak!"},
+ {id:"duoStorch",duo:1,n:"Storch",c:"Stabilität",k:"time",b:30,f:"Fußgewölbe, Gleichgewicht",t:"Du: Auf einem Bein stehen, das Fußgewölbe leicht heben. Zwischendurch das Bein wechseln. Er: hält deine Hand oder die Wand und hebt ein Bein an.",kid:"an deiner Hand, 3 Sekunden",say:"Wir stehen wie ein Storch, auf einem Bein!"},
+ {id:"duoBaum",duo:1,kategorie:"stretching",n:"Baum im Wind",c:"Dehnung",k:"time",b:30,f:"Seitlicher Rumpf",t:"Du: Einen Arm über den Kopf und zur Seite neigen, 5 Sekunden halten, dann die andere Seite. Er: wackelt mit den Armen wie ein Baum im Wind, erst sanft, dann im Sturm.",kid:"hin und her wiegen, ohne Ziehen",say:"Wir sind Bäume im Wind. Hin, und her!"},
+ {id:"duoBaer",duo:1,n:"Bär läuft um den Berg",c:"Stabilität",k:"time",b:30,f:"Rumpf, Schultern",t:"Du: Unterarmstütz auf den Knien, der Rücken bleibt gerade. Du bist der Berg. Er: läuft auf Händen und Füßen wie ein Bär um dich herum. Nicht auf dir klettern lassen.",kid:"2 Runden um dich herum",say:"Der kleine Bär läuft um den Berg. Brumm!"},
+ {id:"duoKatze",duo:1,n:"Katze und Kuh",c:"Mobilität",k:"time",b:30,f:"Wirbelsäule",t:"Beide im Vierfüßlerstand, du auf den Fäusten. Rücken rund machen und miauen, dann den Bauch sinken lassen und muhen. Langsam im Wechsel.",kid:"4-mal miau und muh",say:"Buckel wie eine Katze: miau! Und jetzt die Kuh: muh!"},
+ {id:"duoFlug",duo:1,n:"Flugzeug",c:"Kraft",k:"time",b:20,f:"Rücken, Gesäß",t:"Beide liegen auf dem Bauch. Du: Arme und Brust leicht anheben, 5 Sekunden halten, ablegen. Er: streckt die Arme aus und fliegt eine kleine Kurve.",kid:"kurz fliegen, dann landen",say:"Das Flugzeug startet. Arme ausstrecken, und los!"},
+ {id:"duoBruecke",duo:1,n:"Brücke für Autos",c:"Kraft",k:"time",b:30,f:"Gesäß, Rücken",t:"Beide liegen auf dem Rücken, die Füße stehen auf. Du: Becken heben, 3 Sekunden halten, langsam senken. Er: hebt den Po, und du lässt ein Spielzeugauto darunter durchfahren.",kid:"3 Autos fahren durch",say:"Wir bauen eine Brücke. Po hoch, das Auto kommt!"},
+ {id:"duoSchmett",duo:1,kategorie:"stretching",n:"Schmetterling zu zweit",c:"Dehnung",k:"time",b:30,f:"Innenseite der Oberschenkel, Hüfte",t:"Beide sitzen, Fußsohlen zusammen, Knie nach außen. Du: Mit langem Rücken leicht nach vorn neigen und ruhig halten. Er: klappt die Knie wie Flügel sanft auf und ab. Nicht nachdrücken.",kid:"sanft mit den Flügeln schlagen",say:"Wir sind Schmetterlinge und schlagen mit den Flügeln."},
+ {id:"duoMaus",duo:1,kategorie:"stretching",n:"Schlafende Maus",c:"Dehnung",k:"time",b:30,f:"Rücken, Schultern",t:"Beide knien, der Po sinkt zu den Fersen, die Stirn zum Boden. Du: Arme lang nach vorn, ruhig atmen. Er: macht sich ganz klein und ist mucksmäuschenstill.",kid:"ganz klein und leise",say:"Psst. Jetzt schläft die Maus. Ganz leise atmen."},
  {id:"fussSitz",n:"Kurzer Fuß im Sitzen",c:"Stabilität",k:"reps",b:8,s:1,f:"Fußgewölbe, Fußmuskeln",t:"Barfuß sitzen, der Fuß steht flach. Den Großzehenballen Richtung Ferse ziehen, sodass sich das Gewölbe hebt. Die Zehen bleiben lang und krallen nicht. 3 Sekunden mit halber Kraft halten, lösen."},
  {id:"fussEin",n:"Einbeinstand mit Kurzem Fuß",c:"Stabilität",k:"time",b:30,s:1,f:"Fußgewölbe, Sprunggelenk, Gleichgewicht",t:"Barfuß neben einer Wand stehen. Das Gewölbe leicht heben, dann das andere Bein anheben. Ferse, Großzehenballen und Kleinzehenballen bleiben am Boden, das Knie zeigt geradeaus. Bei Bedarf mit einem Finger abstützen."},
  {id:"fussInnen",n:"Handtuch zwischen den Füßen drücken",c:"Kraft",k:"reps",b:10,f:"Hinterer Schienbeinmuskel, Fußgewölbe",t:"Barfuß sitzen, ein fest gerolltes Handtuch zwischen die Vorfüße legen. Die Fersen bleiben am Platz, die Knie bewegen sich nicht. Mit den Fußinnenseiten 5 Sekunden drücken, langsam lösen. Die Kraft kommt aus dem Fuß, nicht aus den Oberschenkeln."},
@@ -1134,6 +1145,12 @@ const FIG={
  hgkreis:{sp:1.2,f:["h80,18 s80,30 e94,32 w108,27 E92,34 W106,29 p80,58 k80,79 f80,100 t90,100","h80,18 s80,30 e94,32 w108,37 E92,34 W106,39 p80,58 k80,79 f80,100 t90,100"]},
  hgwipp:{sp:1.6,f:["h110,72 s100,66 m80,66 e100,82 w100,98 p60,66 k60,98 f36,98","h120,70 s110,66 m88,66 e106,82 w100,98 p68,66 k60,98 f36,98"]},
  zehyoga:{sp:1.3,f:["h80,18 s80,30 e80,44 w81,58 p80,58 k80,79 f80,100 t92,100","h80,18 s80,30 e80,44 w81,58 p80,58 k80,79 f80,100 t91,95"]},
+ duoApfel:{sp:1.4,duo:[['h80,18 s80,30 e86,17 w90,4 E76,17 W78,3 p80,58 k81,79 f80,100 t90,100','h84,42 s79,54 e91,66 w102,79 E89,68 W100,81 p64,78 k88,78 f80,100 t90,100'],0],at:[-15,82]},
+ duoFrosch:{sp:1.1,duo:['knie',['h74,46 s69,60 e80,75 w88,92 p55,82 k79,78 f66,100 t77,100','h81,-10 s78,8 e91,2 w100,-10 p72,38 k84,56 f70,74 t79,81']],at:[-15,95]},
+ duoStorch:{sp:1.6,duo:['fussEin',0],at:[-20,75]},duoBaum:{sp:1.8,duo:['seitneig',0],at:[-15,92]},
+ duoBaer:{sp:.9,vb:'-22 -8 244 116',duo:[['h114,74 s104,80 e104,100 w120,100 p70,90 k50,100 f34,88','h114,73 s104,79 e104,100 w120,100 p70,88 k50,100 f34,88'],['h108,88 s97,76 e101,88 w107,100 E92,87 W86,100 p64,58 k60,80 f50,100 t60,100 K72,79 F78,100 T88,100','h108,86 s97,75 e94,87 w87,100 E101,87 W107,100 p64,57 k72,78 f78,100 t88,100 K60,79 F50,100 T60,100']],at:[-28,118]},
+ duoKatze:{sp:1.6,vb:'-22 -8 244 116',duo:['katzekuh',0],at:[-30,118]},duoFlug:{sp:1.2,vb:'-22 -8 244 116',duo:['superman',0],at:[-22,118]},duoBruecke:{sp:1.2,vb:'-22 -8 244 116',duo:['becken',0],at:[-18,116]},
+ duoSchmett:{sp:1.4,duo:['schmetterling',0],at:[-25,85]},duoMaus:{sp:2.2,vb:'-22 -8 244 116',duo:['kind',0],at:[-35,100]},
  fussSitz:{sp:2.5,foot:'kurz'},fussInnen:{sp:2,foot:'innen'},innenLock:{sp:2.5,foot:'lock'},
  fussEin:{sp:1.6,f:['h79,18 s80,30 e86,44 w96,50 E72,44 W64,51 p80,58 k81,79 f80,100 t90,100 K98,62 F98,82','h82,18 s81,30 e88,42 w99,46 E73,42 W63,47 p80,58 k81,79 f80,100 t90,100 K98,61 F98,81']},
  plStufe:{sp:3,foot:'stufe'},plDehn:{sp:2.5,foot:'pdehn'},hgIso:{sp:2,foot:'hIso'},fingerDehn:{sp:2.5,foot:'hFin'},
@@ -1166,6 +1183,7 @@ const FIG={
 };
 function parseFrame(str){const o={};String(str).replace(/([a-zA-Z])(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(m,k,x,y)=>{o[k]=[+x,+y]});o.E=o.E||o.e;o.W=o.W||o.w;o.K=o.K||o.k;o.F=o.F||o.f;if(o.t)o.T=o.T||o.t;return o}
 for(const id in FIG){FIG[id].f=FIG[id].f||[];FIG[id].P=FIG[id].f.map(parseFrame)}
+for(const id in FIG){const d=FIG[id].duo;if(d){const a=(Array.isArray(d[0])?d[0]:FIG[d[0]].f).map(parseFrame);FIG[id].dP=[a,d[1]?d[1].map(parseFrame):a]}}
 /* Nahansicht Fuß: u läuft weich von 0 bis 1 */
 function footG(t,u){
  const arr=(x,y,r,o)=>'<path d="M-9 0H7M1 -6L8 0L1 6" transform="translate('+x+' '+y+') rotate('+r+')" class="far2" style="opacity:'+(.25+.75*o).toFixed(2)+'"/>';
@@ -1203,15 +1221,20 @@ function checkAnim(a){
  const sp=Math.min(2.5,Math.max(.6,+a.sp||1.2));return {sp,frames:fr}}
 const PROPS={chair:'<path class="pr" d="M14 36V68H50M18 68V104M46 68V104"/>',wall:'<path class="pr" d="M42 8V104"/>',wallR:'<path class="pr" d="M110 8V104"/>',wallF:'<path class="pr" d="M121 8V104"/>'};
 const MQ=['fr sE','fr EW','fr pK','fr KF','fr FT','j E','j K','fh W','b sm','b mp','j m','b pk','b kf','b ft','j k','b sn','hd','b se','b ew','j e','h w'];
-const figSVG=id=>FIG[id].foot?'<svg class="fig mq" viewBox="0 0 '+(FIG[id].foot==='spreiz'?'150 100':'158 112')+'" data-fig="'+id+'" aria-hidden="true">'+(/spreiz|zug|mob|sesam|stufe|pdehn|hIso|hFin|innen|lock/.test(FIG[id].foot)?'':'<line class="fl" x1="4" y1="103.5" x2="154" y2="103.5"/>')+'<g data-foot></g></svg>':'<svg class="fig mq" viewBox="0 0 150 110" data-fig="'+id+'" aria-hidden="true"><line class="fl" x1="4" y1="104.5" x2="146" y2="104.5"/>'+(PROPS[FIG[id].prop]||'')+
+/* zu zweit: große Figur und kleine Figur mit eigenem Aussehen */
+const KIDH='<g data-q="hd"><path class="kh" d="M-12 -8C-13 -21 13 -21 12 -8C7 -13 -5 -13 -12 -8Z"/><ellipse class="b" cy="-5" rx="12.500" ry="12.500"/><circle class="kf" cx="-4.600" cy="-4" r="1.600"/><circle class="kf" cx="4.600" cy="-4" r="1.600"/><path class="ks" d="M-4.200 1Q0 5 4.200 1"/></g>';
+const mqG=kid=>MQ.map(x=>{const [c,r]=x.split(' ');return c==='hd'?(kid?KIDH:'<ellipse class="b" data-q="hd" rx="6.2" ry="7.2"/>'):(c==='j'||c==='h'||c==='fh')?(kid&&c==='j'?'':'<circle class="'+(c==='j'?'j':c==='fh'?'fr':'b')+'" data-q="'+c+r+'"/>'):'<path class="'+c+'" data-q="'+r+'"/>'}).join('');
+const duoSVG=id=>{const [a,b]=FIG[id].at;return '<svg class="fig mq" viewBox="'+(FIG[id].vb||'14 -8 152 116')+'" data-fig="'+id+'" aria-hidden="true"><line class="fl" x1="-20" y1="104.5" x2="216" y2="104.5"/><g data-duo="0" transform="translate('+a+' 0)">'+mqG(0)+'</g><g data-duo="1" class="kid" transform="translate('+b+' 41.8) scale(.6)">'+mqG(1)+'</g></svg>'};
+const figSVG=id=>FIG[id].duo?duoSVG(id):FIG[id].foot?'<svg class="fig mq" viewBox="0 0 '+(FIG[id].foot==='spreiz'?'150 100':'158 112')+'" data-fig="'+id+'" aria-hidden="true">'+(/spreiz|zug|mob|sesam|stufe|pdehn|hIso|hFin|innen|lock/.test(FIG[id].foot)?'':'<line class="fl" x1="4" y1="103.5" x2="154" y2="103.5"/>')+'<g data-foot></g></svg>':'<svg class="fig mq" viewBox="0 0 150 110" data-fig="'+id+'" aria-hidden="true"><line class="fl" x1="4" y1="104.5" x2="146" y2="104.5"/>'+(PROPS[FIG[id].prop]||'')+
  MQ.map(x=>{const [c,r]=x.split(' ');return c==='hd'?'<ellipse class="b" data-q="hd" rx="6.2" ry="7.2"/>':(c==='j'||c==='h'||c==='fh')?'<circle class="'+(c==='j'?'j':c==='fh'?'fr':'b')+'" data-q="'+c+r+'"/>':'<path class="'+c+'" data-q="'+r+'"/>'}).join('')+'</svg>';
 const SEGW={s:[0,0],sE:[3.3,2.7],EW:[2.6,2],pK:[4.7,3.6],KF:[3.4,2.5],FT:[2.5,1.7],sm:[7,5.2],mp:[4.8,5.6],pk:[4.7,3.6],kf:[3.4,2.5],ft:[2.5,1.7],sn:[2.6,2.4],se:[3.3,2.7],ew:[2.6,2]};
 function capD(a,b,r1,r2,g){let dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy);if(L<.01)return '';dx/=L;dy/=L;
  if(g&&L>2*g+1){a=[a[0]+dx*g,a[1]+dy*g];b=[b[0]-dx*g,b[1]-dy*g]}const nx=-dy,ny=dx,f=v=>v.toFixed(1);
  return 'M'+f(a[0]+nx*r1)+' '+f(a[1]+ny*r1)+'L'+f(b[0]+nx*r2)+' '+f(b[1]+ny*r2)+'A'+r2+' '+r2+' 0 0 0 '+f(b[0]-nx*r2)+' '+f(b[1]-ny*r2)+'L'+f(a[0]-nx*r1)+' '+f(a[1]-ny*r1)+'A'+r1+' '+r1+' 0 0 0 '+f(a[0]+nx*r1)+' '+f(a[1]+ny*r1)+'Z'}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function drawFig(svg,time){const F=FIG[svg.dataset.fig];if(!F)return;if(F.foot){svg.querySelector('[data-foot]').innerHTML=footG(F.foot,(1-Math.cos(Math.PI*time/F.sp))/2);return}const P=F.P,n=P.length;
- const tt=(time/F.sp)%n,i=Math.floor(tt),u=(1-Math.cos(Math.PI*(tt-i)))/2,a=P[i],b=P[(i+1)%n];
+function drawFig(svg,time){const F=FIG[svg.dataset.fig];if(!F)return;if(F.foot){svg.querySelector('[data-foot]').innerHTML=footG(F.foot,(1-Math.cos(Math.PI*time/F.sp))/2);return}if(F.duo){svg.querySelectorAll('[data-duo]').forEach((g,i)=>drawPose(g,F.dP[i],time/F.sp*(i?1.12:1),i?1.4:1));return}drawPose(svg,F.P,time/F.sp,1)}
+function drawPose(svg,P,tm,fat){const n=P.length;
+ const tt=tm%n,i=Math.floor(tt),u=(1-Math.cos(Math.PI*(tt-i)))/2,a=P[i],b=P[(i+1)%n];
  const Q={};for(const k in a)if(b[k])Q[k]=[a[k][0]+(b[k][0]-a[k][0])*u,a[k][1]+(b[k][1]-a[k][1])*u];
  if(!Q.m&&Q.s&&Q.p)Q.m=[(Q.s[0]+Q.p[0])/2,(Q.s[1]+Q.p[1])/2];
  if(Q.h&&Q.s)Q.n=[Q.s[0]+(Q.h[0]-Q.s[0])*.45,Q.s[1]+(Q.h[1]-Q.s[1])*.45];
@@ -1222,7 +1245,7 @@ function drawFig(svg,time){const F=FIG[svg.dataset.fig];if(!F)return;if(F.foot){
   const A=Q[q[0]],B=Q[q[1]],w=SEGW[q];
   const hasT=(q==='ft'&&a.t)||(q==='FT'&&a.T);
   if(!A||!B||!w||((q==='ft'||q==='FT')&&!hasT)){el.setAttribute('d','');continue}
-  el.setAttribute('d',capD(A,B,w[0],w[1],q==='sn'||q==='ft'||q==='FT'?0:1.6))}}
+  el.setAttribute('d',capD(A,B,w[0]*fat,w[1]*fat,q==='sn'||q==='ft'||q==='FT'?0:1.6))}}
 const live=new Set(),heroFigs=new Set();let playerFig=null;
 function loop(now){if(!reduce)for(const svg of heroFigs)drawFig(svg,now/1000);for(const svg of live){if(svg===playerFig&&S.paused)continue;drawFig(svg,now/1000)}requestAnimationFrame(loop)}
 function mountFig(box,id){box.innerHTML=FIG[id]?figSVG(id):id.startsWith('photo:')?'<img alt="Foto der Übung" src="/_blob/'+esc(id.slice(6))+'">':'<div class="nofig">Keine Figur hinterlegt</div>';const svg=box.querySelector('svg');if(svg)drawFig(svg,reduce?FIG[id].sp:0);return svg}
@@ -1295,6 +1318,16 @@ const META={
  knieBrust:["boden","Rücken|Hüfte","Macht den unteren Rücken lang und nimmt Druck von den Lendenwirbeln. Sanft genug für Tage, an denen der Rücken zwickt."],
  schulterQuer:["stehen","Schultern|Rücken","Löst die hintere Schulter und den Bereich zwischen den Schulterblättern, der bei Bildschirmarbeit fest wird."],
  nackenSchraeg:["boden","Nacken|Schultern","Erreicht den Muskel zwischen Nacken und Schulterblatt, der oft für Verspannungen am oberen Schulterblatt sorgt. Passt zu deinen Baustellen Nacken und Schulterblatt."],
+ duoApfel:["stehen","Beine|Schultern","Macht warm und weckt den ganzen Körper."],
+ duoFrosch:["stehen","Beine|Gesäß","Kräftigt Beine und Gesäß. Dein Sohn übt Springen und Landen."],
+ duoStorch:["stehen","Gleichgewicht|Waden & Füße","Trainiert Gleichgewicht und Füße, bei euch beiden."],
+ duoBaum:["stehen","Rumpf|Wirbelsäule","Dehnt die Körperseiten."],
+ duoBaer:["boden","Rumpf|Schultern","Kräftigt Bauch und Schultern. Der Bärengang fordert deinen Sohn von Kopf bis Fuß."],
+ duoKatze:["boden","Wirbelsäule|Rücken","Macht den Rücken beweglich."],
+ duoFlug:["boden","Rücken|Gesäß","Kräftigt die ganze Rückseite."],
+ duoBruecke:["boden","Gesäß|Rücken","Kräftigt das Gesäß und entlastet den unteren Rücken."],
+ duoSchmett:["boden","Hüfte","Dehnt die Hüfte und hilft dir beim Weg zum Boden."],
+ duoMaus:["boden","Rücken","Bringt euch beide zur Ruhe."],
  fussSitz:["boden","Waden & Füße","Die Grundübung für das Fußgewölbe. Im Sitzen lernst du die Spannung, ohne dass Gewicht auf dem Fuß liegt."],
  fussEin:["stehen","Waden & Füße|Gleichgewicht","Hier muss das Gewölbe dein ganzes Gewicht tragen. So kommt die Kraft beim Gehen und Laufen an."],
  fussInnen:["boden","Waden & Füße","Kräftigt den hinteren Schienbeinmuskel. Seine Sehne zieht das Fußgewölbe von oben hoch."],
@@ -1436,14 +1469,14 @@ function seeded(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charC
 function lastDoneMap(){const m={},tk=todayKey();for(const k in days){if(k>=tk)continue;for(const it of days[k].items||[])if(!m[it.id]||m[it.id]<k)m[it.id]=k}return m}
 const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const mixN=()=>prefs.mix&&prefs.mix.d===todayKey()?prefs.mix.n:0;
-const planKey=()=>['h3',(window.__pzOpen?window.__pzOpen().join('+'):''),todayKey(),focus().n,prefs.sp.join('+'),prefs.mode,prefs.pos,prefs.min,REST(),mixN(),EX.filter(e=>inView(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
+const planKey=()=>['h4',(window.__pzOpen?window.__pzOpen().join('+'):''),todayKey(),focus().n,prefs.sp.join('+'),prefs.mode,prefs.pos,prefs.min,REST(),mixN(),EX.filter(e=>inView(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
 let planFresh=false;
 function build(){
  const key=planKey();const cache=ls.get('plan',{});
  if(cache.k===key&&Array.isArray(cache.list)&&cache.list.every(id=>byId[id])){planFresh=false;return cache.list}
  const list=makePlan();ls.set('plan',{k:key,list});planFresh=true;return list}
 function makePlan(){
- const pool=EX.filter(e=>inView(e)&&isOn(e)&&!(window.__pzStop&&window.__pzStop(e)));
+ const pool=EX.filter(e=>!e.duo&&inView(e)&&isOn(e)&&!(window.__pzStop&&window.__pzStop(e)));
  if(!pool.length) return [];
  const F=focus(),rnd=seeded(planKey()),last=lastDoneMap(),tk=todayKey();
  const pzT=prefs.mode!=='stretching'&&window.__pzTargets?window.__pzTargets(pool,last,tk):new Set();
@@ -1524,7 +1557,7 @@ function render(){
  }else{
   const rest=S.phase==='rest';
   $('phase').textContent=S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?(S.pre?'Mach dich bereit':'Pause · gleich: '+e.n):S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length);
-  {const t=window.__pzTag?window.__pzTag(e.id):null;const tg=$('pzTag');tg.hidden=!t||S.phase==='finished';if(t){tg.textContent='● '+t.f;tg.style.setProperty('--c',t.c)}}
+  {const t=e.kid?{f:'Dein Sohn: '+e.kid,c:'#EE8A5A'}:window.__pzTag?window.__pzTag(e.id):null;const tg=$('pzTag');tg.hidden=!t||S.phase==='finished';if(t){tg.textContent='● '+t.f;tg.style.setProperty('--c',t.c)}}
   $('exName').textContent=e.n.replace(/\s*\([^)]*\)/g,'').trim();$('exCue').textContent=e.t;
   if(S.howFor!==S.idx){S.howFor=S.idx;$('play').classList.remove('how');$('howBtn').setAttribute('aria-expanded','false')}
   renderFb();
@@ -1592,7 +1625,7 @@ function startTimer(sec){S.total=sec;S.left=sec;S.paused=false;clearInterval(tic
   if(S.phase==='work'&&e&&e.k==='time'&&!S.ten&&S.total>=25&&S.left<=10.1&&!(e.s&&Math.abs(S.left-S.total/2)<4)){S.ten=true;say('Noch zehn Sekunden',0)}
   if(S.left>0&&S.left<=3.05&&Math.abs(S.left-Math.round(S.left))<.13)beep(520,.08);
   if(S.left<=0){clearInterval(tick);S.phase==='work'?finishEx():beginWork()}else render()},200)}
-function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase='work';S.pre=false;S.fb=null;S.half=false;S.ten=false;beep(990,.2);say(e.n+'. '+sayAmt(e)+(e.s&&e.k==='time'?'. Erste Seite':''));
+function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase='work';S.pre=false;S.fb=null;S.half=false;S.ten=false;beep(990,.2);say(e.say||e.n+'. '+sayAmt(e)+(e.s&&e.k==='time'?'. Erste Seite':''));
  if(e.k==='time')startTimer(amount(e)*(e.s?2:1));else{clearInterval(tick)}render()}
 function finishEx(){if(S.idx<S.list.length-1)endTone();const id=S.list[S.idx];S.done.push(id);logDone(id);S.idx++;S.fb=S.list.indexOf(id,S.idx)<0?id:null;S.fbDone='';
  if(S.idx>=S.list.length){finish();return}
@@ -1602,7 +1635,7 @@ function finish(){clearInterval(tick);S.phase='finished';beep(880,.15);setTimeou
 const FIN=['Bodenlose Leistung.','Das war mal wieder bodenlos.','Einfach bodenlos.'];
 function showFin(){const L=ls.get('floor',{}),ks=Object.keys(L).sort(),lastF=ks.length?+L[ks[ks.length-1]].cm:null;
  let pool=FIN.slice();if(lastF!==null&&lastF<=0)pool=['Nicht mehr bodenlos. Aber immer noch stark.','Boden erreicht. Bodenlose Leistung.'];
- const prev=ls.get('finLast','');let ph=pool[Math.floor(Math.random()*pool.length)];if(ph===prev&&pool.length>1)ph=pool[(pool.indexOf(ph)+1)%pool.length];ls.set('finLast',ph);
+ const prev=ls.get('finLast','');let ph=pool[Math.floor(Math.random()*pool.length)];if(ph===prev&&pool.length>1)ph=pool[(pool.indexOf(ph)+1)%pool.length];ls.set('finLast',ph);if(S.prog==='duo')ph='Bodenlose Leistung, ihr zwei.';
  const words=ph.replace(/\.$/,'').split(' ');
  $('finT').innerHTML=words.map((w,i)=>'<span style="animation-delay:'+(1.25+i*.12).toFixed(2)+'s">'+esc(w)+(i===words.length-1?'<i>.</i>':'')+'</span>').join(' ');
  const n=S.done.length,sec=S.done.reduce((a,id)=>a+(byId[id]?secs(byId[id]):60),0);
@@ -1645,6 +1678,10 @@ const PROGS=[
       {t:'Auf einem Bein halten',how:'dreimal pro Woche',need:0,ids:['fussEin','halSpreiz','plStufe','fussInnen','hiphike','abdukt','fussEin','innenLock']}],
   r:['Mit <b>halber Kraft</b> anfangen und die Zehen nicht krallen.','<b>Krampf:</b> aufhören, Fuß anziehen und die Innenseite mit dem Daumen drücken.'],
   w:'Das Gewölbe wird von drei Seiten gehalten: von den kleinen Muskeln im Fuß, von den Sehnen aus dem Unterschenkel und von der Hüfte, die das Bein gerade führt. Die Stufen bauen aufeinander auf, damit deine Füße nicht überfordert werden.'},
+ {id:'duo',n:'Groß & Klein',d:'Tierspiel für dich und deinen Sohn',rest:12,
+  r:['<b>Er darf</b> mitmachen, pausieren und Quatsch machen. Es ist ein Spiel.','Beim Dehnen <b>nie nachhelfen</b>. Er bewegt sich nur so weit, wie er selbst mag.','Rutschfest: am besten beide <b>barfuß</b> und mit etwas Platz.'],
+  ids:['duoApfel','duoFrosch','duoStorch','duoBaum','duoBaer','duoKatze','duoFlug','duoBruecke','duoSchmett','duoMaus'],
+  w:'Ihr macht jede Übung nebeneinander: du die volle Version, dein Sohn eine kurze. Erst kommen Kraft und Gleichgewicht, dann Rücken und Gesäß, zum Schluss Dehnen und Ruhe. Die kleine orange Figur zeigt ihm, was er macht.'},
  {id:'full',n:'Ganzkörper-Stretch',d:'Einmal von Kopf bis Fuß dehnen',rest:8,
   r:['Ruhig atmen und nicht wippen.','Es darf <b>deutlich ziehen</b>, aber nicht wehtun.','Beim Ausatmen ein kleines Stück weiter.'],
   ids:['nacken','schulterQuer','brust','seitneig','quad','wadeD','ragdoll','hueftbeuger','graetsche','gesaess','drehLieg','kind'],
@@ -1745,8 +1782,8 @@ const archOpen=new Set();
 function renderCards(){
  const q=archQ.trim().toLowerCase();
  const hit=e=>!q||[e.n,e.f,e.t,e.c,e.why,zonesOf(e).join(' '),(e.fuer||[]).map(k=>SP[k].n+' '+SP[k].a).join(' ')].join(' ').toLowerCase().includes(q);
- const own=archF==='eigene';const all=EX.filter(e=>hit(e)&&(!own||e.own));let html='';
- $('archCount').textContent=EX.length+' Übungen · '+EX.filter(isOn).length+' aktiv';
+ const own=archF==='eigene';const all=EX.filter(e=>!e.duo&&hit(e)&&(!own||e.own));let html='';
+ {const l=EX.filter(e=>!e.duo);$('archCount').textContent=l.length+' Übungen · '+l.filter(isOn).length+' aktiv'}
  for(const [kat,title,desc,subs] of GROUPS){
   if(archF!=='alle'&&!own&&archF!==kat)continue;
   const inK=all.filter(e=>e.kategorie===kat);if(!inK.length)continue;
@@ -1763,7 +1800,7 @@ function renderCards(){
 const io=!reduce&&'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?live.add(en.target):live.delete(en.target))):null;
 $('cards').addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset&&d.dataset.id)d.open?archOpen.add(d.dataset.id):archOpen.delete(d.dataset.id)},true);
 $('cards').onclick=ev=>{const ed=ev.target.closest('[data-ed]');if(ed){openForm(ed.dataset.ed);return}const g=ev.target.closest('[data-go]');if(g){reset([g.dataset.go]);showTab('train');openPrep()}};
-$('cards').onchange=ev=>{const id=ev.target.dataset.on;if(!id)return;prefs.off=ev.target.checked?prefs.off.filter(x=>x!==id):[...new Set([...prefs.off,id])];savePrefs();ev.target.closest('.arow').classList.toggle('off',!ev.target.checked);$('archCount').textContent=EX.length+' Übungen · '+EX.filter(isOn).length+' aktiv';if(S.phase==='ready')reset()};
+$('cards').onchange=ev=>{const id=ev.target.dataset.on;if(!id)return;prefs.off=ev.target.checked?prefs.off.filter(x=>x!==id):[...new Set([...prefs.off,id])];savePrefs();ev.target.closest('.arow').classList.toggle('off',!ev.target.checked);{const l=EX.filter(e=>!e.duo);$('archCount').textContent=l.length+' Übungen · '+l.filter(isOn).length+' aktiv'}if(S.phase==='ready')reset()};
 setTog($('archMode'),archF);
 $('archMode').onclick=ev=>{const b=ev.target.closest('button[data-v]');if(!b)return;archF=b.dataset.v;ls.set('archF',archF);setTog($('archMode'),archF);renderCards()};
 $('archQ').oninput=ev=>{archQ=ev.target.value;renderCards()};
