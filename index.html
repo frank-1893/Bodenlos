@@ -736,10 +736,15 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 :root .play .ring .stage svg.fig[data-fig^="duo"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 :root .pztag.two{display:grid;gap:4px;border-radius:18px;padding:9px 14px;text-align:left;font-weight:500;background:var(--glass2);color:var(--ink);max-width:100%}:root .pztag.two[hidden]{display:none}
 :root .pztag.two span{display:block;padding-left:14px;text-indent:-14px;line-height:1.3}:root .pztag.two i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}:root .pztag.two b{font-weight:700}
+#fin .flab{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:350px;margin-top:18px;animation:spt .5s 2.1s ease-out both}#fin .flab[hidden]{display:none}#fin .flab p{width:100%;margin:0 0 2px;font-weight:700}
+#fin .flab button{margin:0;min-height:44px;padding:0 14px;border-radius:22px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);animation:none}#fin .flab button[aria-pressed=true]{background:#fff;color:#0B544E;border-color:#fff}#fin .flab button[aria-pressed=true]::before{content:"✓ "}
+#fin.lab svg.mk,#fin.lab .fwk{display:none}#fin.lab h2{margin-top:0;font-size:30px}#fin.lab .fst{margin-top:14px}#fin.lab #finOk{margin-top:18px}
+:root #fbB[hidden]{display:none}
+.fig.mq[data-fig="labCoss"] .fr{fill:var(--fb)}
 </style>
 </head>
 <body>
-<div id="fin" role="dialog" aria-modal="true" aria-labelledby="finT" hidden><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9E3"/><stop offset="1" stop-color="#F9DCCB"/></linearGradient></defs><rect width="100" height="100" fill="url(#fng)"/><g transform="translate(50 52) scale(.78) translate(-50 -56)"><line class="fl" x1="14" y1="92" x2="86" y2="92" stroke="#12302B" stroke-width="4" stroke-linecap="round" opacity=".3"/><path class="arc" pathLength="1" d="M32 89 V46 A19 19 0 0 1 70 46 V53" fill="none" stroke="#12302B" stroke-width="12" stroke-linecap="round"/><circle class="hd" cx="70" cy="66" r="8" fill="#12302B"/><circle class="dt" cx="70" cy="81" r="4.2" fill="#E8875A"/></g></svg><h2 id="finT"></h2><div class="fst" id="finS"></div><div class="fwk" id="finW"></div><button type="button" id="finOk">Fertig</button></div>
+<div id="fin" role="dialog" aria-modal="true" aria-labelledby="finT" hidden><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9E3"/><stop offset="1" stop-color="#F9DCCB"/></linearGradient></defs><rect width="100" height="100" fill="url(#fng)"/><g transform="translate(50 52) scale(.78) translate(-50 -56)"><line class="fl" x1="14" y1="92" x2="86" y2="92" stroke="#12302B" stroke-width="4" stroke-linecap="round" opacity=".3"/><path class="arc" pathLength="1" d="M32 89 V46 A19 19 0 0 1 70 46 V53" fill="none" stroke="#12302B" stroke-width="12" stroke-linecap="round"/><circle class="hd" cx="70" cy="66" r="8" fill="#12302B"/><circle class="dt" cx="70" cy="81" r="4.2" fill="#E8875A"/></g></svg><h2 id="finT"></h2><div class="fst" id="finS"></div><div class="fwk" id="finW"></div><div class="flab" id="finL" role="group" aria-label="Übungen für den Tagesplan" hidden></div><button type="button" id="finOk">Fertig</button></div>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9E3"/><stop offset="1" stop-color="#F9DCCB"/></linearGradient></defs><rect width="100" height="100" fill="url(#spg)"/><g transform="translate(50 52) scale(.78) translate(-50 -56)"><line class="fl" x1="14" y1="92" x2="86" y2="92" stroke="#12302B" stroke-width="4" stroke-linecap="round" opacity=".3"/><path class="arc" pathLength="1" d="M32 89 V46 A19 19 0 0 1 70 46 V53" fill="none" stroke="#12302B" stroke-width="12" stroke-linecap="round"/><circle class="hd" cx="70" cy="66" r="8" fill="#12302B"/><circle class="dt" cx="70" cy="81" r="4.2" fill="#E8875A"/></g></svg><b>Bodenlos<i>.</i></b><small id="spSub">Noch.</small></div>
 
 <div class="view" id="vTrain" data-view="train">
@@ -1066,6 +1071,14 @@ const BASE=[
  {id:"duoFlug2",duo:1,hard:1,me:"Arme als Y, T und W",n:"Kunstflug",c:"Kraft",k:"time",b:30,f:"Oberer Rücken, Schulterblätter",t:"Du: Bauchlage, die Arme nacheinander als Y, T und W anheben, jede Stellung 2 Sekunden. Der Nacken bleibt lang, der Blick geht zum Boden. Er: streckt die Arme aus und fliegt eine kleine Kurve.",kid:"kurz fliegen, dann landen",say:"Das Flugzeug startet. Arme ausstrecken, und los! Für dich: Arme als Y, T und W."},
  {id:"duoBruecke2",duo:1,hard:1,me:"einbeiniges Beckenheben",n:"Brücke auf einem Bein",c:"Kraft",k:"time",b:45,f:"Gesäß, Beinrückseite",t:"Du: Einbeiniges Beckenheben, das freie Bein ist gestreckt, das Becken bleibt waagerecht. Bei der Halbzeit das Bein wechseln. Er: hebt den Po, und du lässt ein Spielzeugauto darunter durchfahren.",kid:"3 Autos fahren durch",say:"Wir bauen eine Brücke. Po hoch, das Auto kommt! Für dich: einbeiniges Beckenheben."},
  {id:"duoSchmett2",duo:1,hard:1,me:"Grätsche, vorneigen und halten",kategorie:"stretching",n:"Schmetterling und Grätsche",c:"Dehnung",k:"time",b:45,f:"Innen- und Rückseite der Oberschenkel",t:"Du: In der Grätsche sitzen, Rücken lang, aus der Hüfte nach vorn neigen und ruhig halten. Nur bis zu einem angenehmen Zug. Er: klappt die Knie wie Flügel sanft auf und ab. Nicht nachdrücken.",kid:"sanft mit den Flügeln schlagen",say:"Wir sind Schmetterlinge und schlagen mit den Flügeln. Für dich: Grätsche, vorneigen und halten."},
+ {id:"labCoss",test:1,n:"Cossack Squat",c:"Kraft",k:"reps",b:5,s:1,f:"Oberschenkel, Gesäß, Adduktoren, Hüfte",t:"Sehr breit stehen, die ganzen Füße am Boden. Das Gewicht auf ein Bein verlagern und dort in die Hocke gehen, das andere Bein bleibt gestreckt. Nur so tief, wie Ferse und Knie es ohne Schmerz erlauben. Zum Einstieg am Türrahmen festhalten."},
+ {id:"labFlieg",test:1,n:"Hüft-Flieger",c:"Stabilität",k:"reps",b:5,s:1,f:"Seitliches Gesäß, Fußgewölbe, Gleichgewicht",t:"Auf einem Bein in die Standwaage gehen, Arme zur Seite. Becken und Brust langsam zur Seite aufdrehen, dann wieder schließen. Das Standknie bleibt ruhig und zeigt nach vorn. Mit einem Finger an der Wand wird es leichter."},
+ {id:"labFaust",test:1,n:"Langsame Faust-Liegestütze",c:"Kraft",k:"reps",b:6,f:"Brust, Trizeps, Schultern, Rumpf",t:"Auf den Knien und auf den Fäusten stützen, die Handgelenke bleiben gerade. In 4 Sekunden absenken, unten 1 Sekunde halten, zügig hochdrücken. Der Körper bleibt von Kopf bis Knie eine Linie."},
+ {id:"labWalk",test:1,n:"Fersen-Walkouts",c:"Kraft",k:"reps",b:5,f:"Beinrückseite, Gesäß",t:"Rückenlage, Becken heben, nur die Fersen am Boden. Mit kleinen Schritten die Fersen nach vorn wandern, bis die Beine fast gestreckt sind, dann zurück. Das Becken bleibt die ganze Zeit oben."},
+ {id:"labStern",test:1,n:"Seitstütz mit Beinheben",c:"Stabilität",k:"time",b:20,s:1,f:"Seitlicher Rumpf, seitliches Gesäß",t:"Seitstütz auf dem Unterarm. Steht die Linie, das obere Bein etwa hüftbreit anheben und halten. Das Becken sinkt nicht ab. Zu schwer? Dann das untere Knie ablegen."},
+ {id:"labSchiff",test:1,n:"Schiffchen (Hollow Hold)",c:"Stabilität",k:"time",b:20,f:"Tiefer Bauch, Hüftbeuger",t:"Rückenlage, den unteren Rücken fest in den Boden drücken. Schultern und Beine leicht anheben, die Arme lang nach hinten. Hebt sich der Rücken ab, die Knie anziehen. Wird der Nacken müde, den Kopf ablegen."},
+ {id:"labSchwimm",test:1,n:"Schwimmer in Bauchlage",c:"Kraft",k:"reps",b:6,f:"Oberer Rücken, Schulterblätter, Schultern",t:"Bauchlage, Blick zum Boden. Die Arme leicht anheben und in einem großen Bogen von vorn bis zu den Hüften führen, dann zurück. Sie berühren den Boden nicht. Etwa 6 Sekunden pro Runde."},
+ {id:"labGraet",test:1,n:"Beinheben im Sitzen",c:"Kraft",k:"reps",b:8,f:"Hüftbeuger, Bauch, Oberschenkel",t:"Mit gestreckten Beinen sitzen, der Rücken ist lang. Die Fäuste neben den Oberschenkeln abstützen. Beide Beine gestreckt einige Zentimeter anheben, 1 Sekunde halten, langsam ablegen. Zu schwer? Dann ein Bein nach dem anderen."},
  {id:"fussSitz",n:"Kurzer Fuß im Sitzen",c:"Stabilität",k:"reps",b:8,s:1,f:"Fußgewölbe, Fußmuskeln",t:"Barfuß sitzen, der Fuß steht flach. Den Großzehenballen Richtung Ferse ziehen, sodass sich das Gewölbe hebt. Die Zehen bleiben lang und krallen nicht. 3 Sekunden mit halber Kraft halten, lösen."},
  {id:"fussEin",n:"Einbeinstand mit Kurzem Fuß",c:"Stabilität",k:"time",b:30,s:1,f:"Fußgewölbe, Sprunggelenk, Gleichgewicht",t:"Barfuß neben einer Wand stehen. Das Gewölbe leicht heben, dann das andere Bein anheben. Ferse, Großzehenballen und Kleinzehenballen bleiben am Boden, das Knie zeigt geradeaus. Bei Bedarf mit einem Finger abstützen."},
  {id:"fussInnen",n:"Handtuch zwischen den Füßen drücken",c:"Kraft",k:"reps",b:10,f:"Hinterer Schienbeinmuskel, Fußgewölbe",t:"Barfuß sitzen, ein fest gerolltes Handtuch zwischen die Vorfüße legen. Die Fersen bleiben am Platz, die Knie bewegen sich nicht. Mit den Fußinnenseiten 5 Sekunden drücken, langsam lösen. Die Kraft kommt aus dem Fuß, nicht aus den Oberschenkeln."},
@@ -1169,6 +1182,14 @@ const FIG={
  duoBaum2:{sp:1.8,duo:['seit','='],at:[-14,92]},duoBaer2:{sp:1.7,vb:'-2 -8 208 116',duo:['deadbug','='],at:[25,118]},
  duoKatze2:{sp:1.7,vb:'-2 -8 208 116',duo:['birddog','='],at:[-16,118]},duoFlug2:{sp:1.6,vb:'-2 -8 208 116',duo:['ytw','='],at:[-22,118]},
  duoBruecke2:{sp:1.6,vb:'-2 -8 208 116',duo:['brueckeEin','='],at:[-18,116]},duoSchmett2:{sp:2.4,duo:['graetsche','='],at:[-28,85]},
+ labCoss:{sp:1.5,f:['h75,24 s75,37 e65,48 w73,54 E85,48 W77,54 p75,63 k61,81 f46,100 t38,100 K89,81 F104,100 T112,100','h54,42 s55,55 e47,66 w56,70 E66,66 W60,70 p51,82 k33,80 f46,100 t38,100 K77,90 F104,100 T112,100','h75,24 s75,37 e65,48 w73,54 E85,48 W77,54 p75,63 k61,81 f46,100 t38,100 K89,81 F104,100 T112,100','h96,42 s95,55 e84,66 w90,70 E103,66 W94,70 p99,82 k73,90 f46,100 t38,100 K117,80 F104,100 T112,100']},
+ labFlieg:{sp:1.9,f:['h116,50 s104,54 e105,68 w106,82 E103,42 W102,30 p78,60 k82,80 f80,100 t90,100 K57,59 F36,58','h115,46 s103,50 e95,60 w88,69 E112,38 W119,27 p78,58 k82,79 f80,100 t90,100 K57,53 F37,48']},
+ labFaust:{sp:2.4,f:['h112,63 s102,69 e103,84 w104,99 p68,86 k44,98 f28,90','h114,86 s103,90 e89,83 w103,99 p69,94 k44,98 f28,90']},
+ labWalk:{sp:1.1,f:['h28,92 s40,94 e56,98 w72,99 p78,79 k101,74 f110,100 t114,91','h28,92 s40,94 e56,98 w72,99 p79,82 k105,79 f123,100 t127,91','h28,92 s40,94 e56,98 w72,99 p80,86 k108,87 f135,100 t139,91','h28,92 s40,94 e56,98 w72,99 p79,82 k105,79 f123,100 t127,91']},
+ labStern:{sp:1.6,f:['h114,68 s104,74 e104,100 w118,100 E104,56 W104,38 p70,86 k50,93 f30,100 K50,82 F30,80','h114,67 s104,74 e104,100 w118,100 E104,56 W104,38 p70,85 k50,93 f30,100 K51,73 F33,60']},
+ labSchiff:{sp:2.2,f:['h40,84 s50,90 e36,80 w22,75 p80,97 k101,90 f123,84','h40,82 s50,89 e36,78 w22,72 p80,97 k101,88 f123,80']},
+ labSchwimm:{sp:1.7,f:['h120,86 s106,90 e121,85 w136,82 p70,97 k48,98 f26,99','h121,85 s106,89 e108,80 w110,70 p70,97 k48,98 f26,99','h121,85 s106,89 e92,86 w77,86 p70,97 k48,98 f26,99','h121,85 s106,89 e108,80 w110,70 p70,97 k48,98 f26,99']},
+ labGraet:{sp:1.5,f:['h54,55 s52,69 e60,83 w66,98 p48,96 k74,97 f100,98 t102,89','h56,55 s53,69 e61,83 w66,98 p48,96 k74,89 f99,82 t102,73']},
  fussSitz:{sp:2.5,foot:'kurz'},fussInnen:{sp:2,foot:'innen'},innenLock:{sp:2.5,foot:'lock'},
  fussEin:{sp:1.6,f:['h79,18 s80,30 e86,44 w96,50 E72,44 W64,51 p80,58 k81,79 f80,100 t90,100 K98,62 F98,82','h82,18 s81,30 e88,42 w99,46 E73,42 W63,47 p80,58 k81,79 f80,100 t90,100 K98,61 F98,81']},
  plStufe:{sp:3,foot:'stufe'},plDehn:{sp:2.5,foot:'pdehn'},hgIso:{sp:2,foot:'hIso'},fingerDehn:{sp:2.5,foot:'hFin'},
@@ -1414,6 +1435,14 @@ const META={
  duoFlug2:["boden","Rücken|Schultern","Die schwerere Fassung für dich. Kräftigt die ganze Rückseite."],
  duoBruecke2:["boden","Gesäß|Beine","Die schwerere Fassung für dich. Kräftigt das Gesäß und entlastet den unteren Rücken."],
  duoSchmett2:["boden","Hüfte|Beine","Die schwerere Fassung für dich. Dehnt die Hüfte und hilft dir beim Weg zum Boden."],
+ labCoss:["stehen","Beine|Gesäß|Hüfte","Verbindet Kraft und Beweglichkeit: ein Bein arbeitet tief, die Innenseite des anderen wird lang."],
+ labFlieg:["stehen","Gleichgewicht|Gesäß|Waden & Füße","Trainiert die Hüfte, die beim Gehen und Laufen Knie und Fuß gerade führt."],
+ labFaust:["boden","Brust & Arme|Schultern|Rumpf","Das langsame Absenken macht den Liegestütz deutlich schwerer. Die Faust hält dein Handgelenk gerade."],
+ labWalk:["boden","Beine|Gesäß","Kräftigt die Beinrückseite in der Länge, genau die Muskeln, die dich vom Boden trennen."],
+ labStern:["boden","Rumpf|Gesäß|Hüfte","Verbindet seitlichen Rumpf und seitliches Gesäß in einer Übung."],
+ labSchiff:["boden","Rumpf","Ganzkörperspannung aus dem Bauch, die nächste Stufe nach dem Käfer."],
+ labSchwimm:["boden","Rücken|Schultern","Kräftigt die Muskeln um die Schulterblätter auf dem ganzen Weg, ohne die Handgelenke zu belasten."],
+ labGraet:["boden","Hüfte|Rumpf","Mehr Kraft in der Beugung hilft dir, dich beim Vorbeugen aktiv Richtung Boden zu ziehen."],
  fussSitz:["boden","Waden & Füße","Die Grundübung für das Fußgewölbe. Im Sitzen lernst du die Spannung, ohne dass Gewicht auf dem Fuß liegt."],
  fussEin:["stehen","Waden & Füße|Gleichgewicht","Hier muss das Gewölbe dein ganzes Gewicht tragen. So kommt die Kraft beim Gehen und Laufen an."],
  fussInnen:["boden","Waden & Füße","Kräftigt den hinteren Schienbeinmuskel. Seine Sehne zieht das Fußgewölbe von oben hoch."],
@@ -1515,7 +1544,11 @@ if(!/^\d{4}-\d{2}-\d{2}$/.test(prefs.start||'')){const n=new Date();prefs.start=
 if(!['alle',...POS].includes(prefs.pos))prefs.pos='alle';
 const posOk=e=>prefs.pos==='alle'||!e.pos||e.pos===prefs.pos;
 const inView=e=>e.kategorie===prefs.mode;
+/* Laborübungen sind zuerst nicht im Tagesplan, bis man sie nach dem Testen aufnimmt */
+const LAB=['labCoss','labFlieg','labFaust','labWalk','labStern','labSchiff','labSchwimm','labGraet'];
+if(!prefs.lab){prefs.lab=1;prefs.off=[...new Set([...prefs.off,...LAB])];ls.set('prefs',prefs)}
 const isOn=e=>!prefs.off.includes(e.id);
+function labSet(id,on){prefs.off=prefs.off.filter(x=>x!==id);if(!on)prefs.off.push(id);savePrefs();const c=document.querySelector('[data-on="'+id+'"]');if(c){c.checked=on;c.closest('.arow').classList.toggle('off',!on)}}
 const savePrefs=()=>ls.set('prefs',prefs);
 
 /* dates */
@@ -1623,7 +1656,7 @@ function renderFb(){const box=$('fb'),e=S.fb&&byId[S.fb];
  $('fbQ').textContent='Wie war '+e.n+' ('+amtText(e)+')?';$('fbB').hidden=false}
 $('fbB').onclick=ev=>{const b=ev.target.closest('[data-fb]');if(!b||!S.fb)return;const d=+b.dataset.fb,id=S.fb;
  if(d){const doc=Object.assign({},over[id]||{id,own:!byIdBase[id]});doc.adj=Math.max(-5,Math.min(10,(doc.adj||0)+d));saveEx(id,doc);rebuild();renderCards()}
- const e=byId[id];S.fb=null;S.fbDone=d?'Gemerkt. Nächstes Mal: '+amtText(e)+'.':'Gut, die Menge bleibt.';render()};
+ const e=byId[id];if(e.test&&S.prog==='lab')labSet(id,d>=0);S.fb=null;S.fbDone=d?'Gemerkt. Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'Gut, die Menge bleibt.';if(e.test&&S.prog==='lab')S.fbDone=(d<0?'Bleibt noch draußen.':'Für den Tagesplan vorgemerkt.')+(d?' Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'');render()};
 function setRing(frac){$('arc').style.strokeDashoffset=C*(1-Math.max(0,Math.min(1,frac)))}
 
 function render(){
@@ -1728,11 +1761,13 @@ function showFin(){const L=ls.get('floor',{}),ks=Object.keys(L).sort(),lastF=ks.
  const st=$('hStreak')?$('hStreak').textContent:'0';
  $('finS').innerHTML='<div><b>'+n+'</b><small>'+(n===1?'Übung':'Übungen')+'</small></div><div><b>'+Math.max(1,Math.round(sec/60))+'</b><small>'+(Math.round(sec/60)<=1?'Minute':'Minuten')+'</small></div><div><b>'+st+'</b><small>'+(st==='1'?'Tag in Folge':'Tage in Folge')+'</small></div>';
  let wk='';try{const w=weekKinds();wk='Diese Woche: Stabi '+Math.min(w.s,3)+' von 3 · Dehnen '+Math.min(w.d,4)+' von 4'}catch(e){}$('finW').textContent=wk;
+ {const L2=S.prog==='lab'?[...new Set(S.done)].filter(id=>byId[id]&&byId[id].test):[],b=$('finL');b.hidden=!L2.length;$('fin').classList.toggle('lab',!!L2.length);b.innerHTML=L2.length?'<p>Was soll in deinen Tagesplan?</p>'+L2.map(id=>'<button type="button" data-lab="'+id+'" aria-pressed="'+isOn(byId[id])+'">'+esc(byId[id].n.replace(/ \(.*\)/,''))+'</button>').join(''):''}
  const f=$('fin');f.querySelectorAll('.cf').forEach(x=>x.remove());
  if(!reduce){const C=['#F6A57E','#E8875A','#CFE9E3','#9ED3C9','#FFFFFF','#F2C06B'];for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=120+Math.random()*190,c=document.createElement('span');c.className='cf';
   c.style.cssText='--c:'+C[i%C.length]+';--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r+60).toFixed(0)+'px;--r:'+(Math.random()*540-270).toFixed(0)+'deg;--d:'+(1.15+Math.random()*.25).toFixed(2)+'s';f.appendChild(c)}}
  f.hidden=false;f.querySelectorAll('*').forEach(x=>{x.style.animationName='none';void x.offsetWidth;x.style.animationName=''});
  setTimeout(()=>{if(!f.hidden)$('finOk').focus({preventScroll:true})},2400);return ph}
+$('finL').onclick=ev=>{const b=ev.target.closest('[data-lab]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';labSet(b.dataset.lab,on);b.setAttribute('aria-pressed',on)};
 $('finOk').onclick=()=>{$('fin').hidden=true;closePlay()};
 
 function reset(list){clearInterval(tick);if(!list)progRest=0;S={list:list||build(),idx:0,phase:'ready',left:0,total:0,done:[],paused:false,half:false,fb:null,fbDone:''};briefKey='';render()}
@@ -1758,6 +1793,10 @@ const PROGS=[
   r:['Handgelenke <b>gerade</b> halten, nie bis zum Anschlag.','Beim Dehnen soll es im <b>Muskel</b> ziehen, nicht im Gelenk.','<b>Kribbeln, Taubheit oder Schwellung:</b> aufhören und ärztlich abklären.'],
   ids:['fingerSpreiz','hgIso','hgflasche','hgDreh','faustWand','aussenrot','rudernTuch','fingerDehn','cmxqmwr6nikd','cmxm8jj3iq5e'],
   w:'Überbewegliche Handgelenke brauchen Muskeln, die sie führen. Zuerst lernst du, das Gelenk in der Mitte zu halten, dann kräftigst du die Unterarme. Stabile Schultern nehmen den Händen Arbeit ab. Gedehnt wird am Schluss und nur der Muskel.'},
+ {id:'lab',n:'Übungslabor',d:'Anspruchsvolle neue Übungen testen',rest:40,
+  r:['<b>Sauber vor schwer:</b> Hör auf, sobald die Technik nachlässt.','<b>Bewerte in der Pause.</b> „Passt“ und „Zu leicht“ merken die Übung für deinen Tagesplan vor, am Ende kannst du das ändern.','Bei <b>stechendem Schmerz</b> überspringen, vor allem in Knie, Nacken oder Zehe.'],
+  ids:['hip9090','schulterkreis',...['labCoss','labFlieg','labFaust','labWalk','labStern','labSchiff','labSchwimm','labGraet']],
+  w:'Zwei Übungen zum Warmwerden, dann acht neue, die mehr fordern als dein Tagesplan. So findest du heraus, welche dir liegen. Alle kommen ohne aufgestützte Handfläche und ohne Druck auf die abgeknickte Großzehe aus.'},
  {id:'arch',n:'Starkes Fußgewölbe',d:'In drei Stufen zu kräftigen Füßen',rest:8,alt:['plStufe'],ids:[],
   st:[{t:'Im Sitzen lernen',how:'täglich möglich',need:10,ids:['fussSitz','halSpreiz','fussSitz','halSpreiz','innenLock']},
       {t:'Im Stehen kräftigen',how:'dreimal pro Woche',need:9,ids:['fuss','halSpreiz','plStufe','fussInnen','abdukt','hiphike','innenLock']},
