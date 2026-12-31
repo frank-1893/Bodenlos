@@ -740,7 +740,7 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 #fin .flab button{margin:0;min-height:44px;padding:0 14px;border-radius:22px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);animation:none}#fin .flab button[aria-pressed=true]{background:#fff;color:#0B544E;border-color:#fff}#fin .flab button[aria-pressed=true]::before{content:"✓ "}
 #fin.lab svg.mk,#fin.lab .fwk{display:none}#fin.lab h2{margin-top:0;font-size:30px}#fin.lab .fst{margin-top:14px}#fin.lab #finOk{margin-top:18px}
 :root #fbB[hidden]{display:none}
-.fig.mq[data-fig="labCoss"] .fr{fill:var(--fb)}
+.fig.mq[data-fig="labCoss"] .fr,.fig.mq[data-fig="duoKrabbe"] .fr,.fig.mq[data-fig="duoAdler"] .kid .fr{fill:var(--fb)}
 </style>
 </head>
 <body>
@@ -1079,6 +1079,14 @@ const BASE=[
  {id:"labSchiff",test:1,n:"Schiffchen (Hollow Hold)",c:"Stabilität",k:"time",b:20,f:"Tiefer Bauch, Hüftbeuger",t:"Rückenlage, den unteren Rücken fest in den Boden drücken. Schultern und Beine leicht anheben, die Arme lang nach hinten. Hebt sich der Rücken ab, die Knie anziehen. Wird der Nacken müde, den Kopf ablegen."},
  {id:"labSchwimm",test:1,n:"Schwimmer in Bauchlage",c:"Kraft",k:"reps",b:6,f:"Oberer Rücken, Schulterblätter, Schultern",t:"Bauchlage, Blick zum Boden. Die Arme leicht anheben und in einem großen Bogen von vorn bis zu den Hüften führen, dann zurück. Sie berühren den Boden nicht. Etwa 6 Sekunden pro Runde."},
  {id:"labGraet",test:1,n:"Beinheben im Sitzen",c:"Kraft",k:"reps",b:8,f:"Hüftbeuger, Bauch, Oberschenkel",t:"Mit gestreckten Beinen sitzen, der Rücken ist lang. Die Fäuste neben den Oberschenkeln abstützen. Beide Beine gestreckt einige Zentimeter anheben, 1 Sekunde halten, langsam ablegen. Zu schwer? Dann ein Bein nach dem anderen."},
+ {id:"duoKrabbe",duo:1,lab:"labCoss",me:"Cossack Squat",n:"Krabbe am Strand",c:"Kraft",k:"time",b:45,f:"Oberschenkel, Gesäß, Adduktoren, Hüfte",t:"Du: Sehr breit stehen, die ganzen Füße am Boden. Das Gewicht auf ein Bein verlagern und dort in die Hocke gehen, das andere Bein bleibt gestreckt. Nur so tief, wie Ferse und Knie es ohne Schmerz erlauben. Zum Einstieg am Türrahmen festhalten. Er: steht breit, die Arme sind die Scheren, und verlagert das Gewicht von einem Bein aufs andere.",kid:"breit stehen und wackeln",say:"Jetzt sind wir Krabben! Hin und her, zwick zwack! Für dich: Cossack Squat."},
+ {id:"duoAdler",duo:1,lab:"labFlieg",me:"Hüft-Flieger",n:"Adler im Wind",c:"Stabilität",k:"time",b:45,f:"Seitliches Gesäß, Fußgewölbe, Gleichgewicht",t:"Du: Auf einem Bein in die Standwaage gehen, Arme zur Seite. Becken und Brust langsam zur Seite aufdrehen, dann wieder schließen. Das Standknie bleibt ruhig und zeigt nach vorn. Mit einem Finger an der Wand wird es leichter. Bei der Halbzeit wechselst du die Seite. Er: steht auf beiden Beinen und schlägt langsam mit den Armen. Wenn er mag, hebt er kurz ein Bein an deiner Hand.",kid:"mit den Flügeln schlagen, auf beiden Beinen",say:"Wir fliegen wie ein Adler. Flügel weit ausbreiten! Für dich: Hüft-Flieger."},
+ {id:"duoRobbe",duo:1,lab:"labFaust",me:"langsame Faust-Liegestütze",n:"Robbe mit Ball",c:"Kraft",k:"time",b:45,f:"Brust, Trizeps, Schultern, Rumpf",t:"Du: Auf den Knien und auf den Fäusten stützen, die Handgelenke bleiben gerade. In 4 Sekunden absenken, unten 1 Sekunde halten, zügig hochdrücken. Der Körper bleibt von Kopf bis Knie eine Linie. Er: liegt auf dem Bauch und drückt den Oberkörper mit den Armen hoch, dann legt er sich wieder ab.",kid:"aus der Bauchlage hochdrücken",say:"Die Robbe schaut nach dem Ball. Und hoch! Für dich: langsame Faust-Liegestütze auf den Knien."},
+ {id:"duoRaupe",duo:1,lab:"labWalk",me:"Fersen-Walkouts",n:"Raupe auf dem Blatt",c:"Kraft",k:"time",b:45,f:"Beinrückseite, Gesäß",t:"Du: Rückenlage, Becken heben, nur die Fersen am Boden. Mit kleinen Schritten die Fersen nach vorn wandern, bis die Beine fast gestreckt sind, dann zurück. Das Becken bleibt die ganze Zeit oben. Er: hebt den Po und tippelt mit den Füßen auf der Stelle. Zwischendurch legt er sich ab.",kid:"Po hoch und kleine Schritte machen",say:"Wir sind Raupen. Po hoch, und tipp, tapp, tipp, tapp! Für dich: Fersen-Walkouts."},
+ {id:"duoStern",duo:1,lab:"labStern",me:"Seitstütz mit Beinheben",n:"Seestern",c:"Stabilität",k:"time",b:40,f:"Seitlicher Rumpf, seitliches Gesäß",t:"Du: Seitstütz auf dem Unterarm. Steht die Linie, das obere Bein etwa hüftbreit anheben und halten. Das Becken sinkt nicht ab. Zu schwer? Dann das untere Knie ablegen. Bei der Halbzeit wechselst du die Seite. Er: liegt bequem auf der Seite und hebt das obere Bein, ein paar Mal hoch und runter. Dann dreht er sich um.",kid:"auf der Seite liegen, Bein hoch",say:"Wir sind Seesterne. Das Bein geht hoch, blubb, blubb! Für dich: Seitstütz mit Beinheben."},
+ {id:"duoBoot",duo:1,lab:"labSchiff",me:"Schiffchen",n:"Schaukelboot",c:"Stabilität",k:"time",b:30,f:"Tiefer Bauch, Hüftbeuger",t:"Du: Rückenlage, den unteren Rücken fest in den Boden drücken. Schultern und Beine leicht anheben, die Arme lang nach hinten. Hebt sich der Rücken ab, die Knie anziehen. Wird der Nacken müde, den Kopf ablegen. Er: liegt auf dem Rücken, umarmt die Knie und schaukelt sanft. Am besten auf einer weichen Matte.",kid:"Knie umarmen und schaukeln",say:"Das Boot schaukelt auf den Wellen. Knie festhalten! Für dich: Schiffchen."},
+ {id:"duoTaucher",duo:1,lab:"labSchwimm",me:"Schwimmer in Bauchlage",n:"Taucher",c:"Kraft",k:"time",b:45,f:"Oberer Rücken, Schulterblätter, Schultern",t:"Du: Bauchlage, Blick zum Boden. Die Arme leicht anheben und in einem großen Bogen von vorn bis zu den Hüften führen, dann zurück. Sie berühren den Boden nicht. Etwa 6 Sekunden pro Runde. Er: liegt auf dem Bauch und paddelt mit Armen und Beinen.",kid:"auf dem Bauch paddeln",say:"Wir tauchen zu den Fischen. Paddeln, paddeln! Für dich: Schwimmer in Bauchlage."},
+ {id:"duoBurg",duo:1,lab:"labGraet",me:"Beinheben im Sitzen",n:"Zugbrücke",c:"Kraft",k:"time",b:45,f:"Hüftbeuger, Bauch, Oberschenkel",t:"Du: Mit gestreckten Beinen sitzen, der Rücken ist lang. Die Fäuste neben den Oberschenkeln abstützen. Beide Beine gestreckt einige Zentimeter anheben, 1 Sekunde halten, langsam ablegen. Zu schwer? Dann ein Bein nach dem anderen. Er: sitzt mit angewinkelten Beinen, stützt sich hinten ab und hebt die Füße. Du lässt einen Ball darunter durchrollen.",kid:"Füße hoch, der Ball rollt durch",say:"Die Zugbrücke geht hoch, der Ball rollt durch! Für dich: Beinheben im Sitzen."},
  {id:"fussSitz",n:"Kurzer Fuß im Sitzen",c:"Stabilität",k:"reps",b:8,s:1,f:"Fußgewölbe, Fußmuskeln",t:"Barfuß sitzen, der Fuß steht flach. Den Großzehenballen Richtung Ferse ziehen, sodass sich das Gewölbe hebt. Die Zehen bleiben lang und krallen nicht. 3 Sekunden mit halber Kraft halten, lösen."},
  {id:"fussEin",n:"Einbeinstand mit Kurzem Fuß",c:"Stabilität",k:"time",b:30,s:1,f:"Fußgewölbe, Sprunggelenk, Gleichgewicht",t:"Barfuß neben einer Wand stehen. Das Gewölbe leicht heben, dann das andere Bein anheben. Ferse, Großzehenballen und Kleinzehenballen bleiben am Boden, das Knie zeigt geradeaus. Bei Bedarf mit einem Finger abstützen."},
  {id:"fussInnen",n:"Handtuch zwischen den Füßen drücken",c:"Kraft",k:"reps",b:10,f:"Hinterer Schienbeinmuskel, Fußgewölbe",t:"Barfuß sitzen, ein fest gerolltes Handtuch zwischen die Vorfüße legen. Die Fersen bleiben am Platz, die Knie bewegen sich nicht. Mit den Fußinnenseiten 5 Sekunden drücken, langsam lösen. Die Kraft kommt aus dem Fuß, nicht aus den Oberschenkeln."},
@@ -1190,6 +1198,14 @@ const FIG={
  labSchiff:{sp:2.2,f:['h40,84 s50,90 e36,80 w22,75 p80,97 k101,90 f123,84','h40,82 s50,89 e36,78 w22,72 p80,97 k101,88 f123,80']},
  labSchwimm:{sp:1.7,f:['h120,86 s106,90 e121,85 w136,82 p70,97 k48,98 f26,99','h121,85 s106,89 e108,80 w110,70 p70,97 k48,98 f26,99','h121,85 s106,89 e92,86 w77,86 p70,97 k48,98 f26,99','h121,85 s106,89 e108,80 w110,70 p70,97 k48,98 f26,99']},
  labGraet:{sp:1.5,f:['h54,55 s52,69 e60,83 w66,98 p48,96 k74,97 f100,98 t102,89','h56,55 s53,69 e61,83 w66,98 p48,96 k74,89 f99,82 t102,73']},
+ duoKrabbe:{sp:1.7,duo:['labCoss',['h75,20 s75,33 e61,38 w57,23 E89,38 W93,23 p75,60 k63,79 f56,100 t48,100 K87,79 F94,100 T102,100','h64,29 s65,42 e51,47 w47,32 E79,47 W83,32 p65,68 k48,82 f56,100 t48,100 K83,84 F94,100 T102,100','h75,20 s75,33 e61,38 w57,23 E89,38 W93,23 p75,60 k63,79 f56,100 t48,100 K87,79 F94,100 T102,100','h86,29 s85,42 e71,47 w67,32 E99,47 W103,32 p85,68 k67,84 f56,100 t48,100 K102,82 F94,100 T102,100']],at:[-16,88]},
+ duoAdler:{sp:2,duo:['labFlieg',['h80,20 s80,33 e95,26 w110,17 E65,26 W50,17 p80,60 k83,80 f85,100 t94,100 K77,80 F75,100 T84,100','h80,24 s80,37 e95,42 w109,50 E65,42 W51,50 p80,63 k84,81 f85,100 t94,100 K78,81 F75,100 T84,100']],at:[-22,84]},
+ duoRobbe:{sp:2.2,vb:'-2 -8 208 116',duo:['labFaust',['h120,89 s107,94 e112,98 w122,99 p72,97 k50,98 f28,99','h113,56 s104,69 e107,84 w108,99 p72,95 k50,98 f28,99']],at:[-10,96]},
+ duoRaupe:{sp:1.1,vb:'-2 -8 208 116',duo:['labWalk',['h28,92 s40,94 e56,98 w72,99 p79,79 k100,73 f108,100 t116,100 K98,64 F108,87 T116,87','h28,92 s40,94 e56,98 w72,99 p79,79 k98,64 f108,87 t116,87 K100,73 F108,100 T116,100']],at:[-21,122]},
+ duoStern:{sp:1.7,vb:'-2 -8 208 116',duo:['labStern',['h28,86 s40,92 e42,78 w30,80 E54,92 W64,96 p78,95 k100,94 f122,94 K98,98 F118,97','h28,86 s40,92 e42,78 w30,80 E54,92 W64,96 p78,94 k94,76 f110,58 K98,98 F118,97']],at:[-10,108]},
+ duoBoot:{sp:1.7,vb:'-2 -8 208 116',duo:['labSchiff',['h42,82 s54,90 e70,84 w82,76 p80,95 k86,70 f98,80 t104,74','h60,54 s64,69 e78,72 w91,72 p84,95 k100,75 f108,92 t116,88']],at:[-8,108]},
+ duoTaucher:{sp:1.5,vb:'-2 -8 208 116',duo:['labSchwimm',['h120,86 s106,91 e121,84 w135,76 E118,97 W131,99 p70,97 k48,96 f27,88 K48,98 F27,99','h120,86 s106,91 e118,97 w131,99 E121,84 W135,76 p70,97 k48,98 f27,99 K48,96 F27,88']],at:[-22,116]},
+ duoBurg:{sp:1.7,duo:['labGraet',['h52,58 s51,72 e42,86 w34,98 p50,96 k70,80 f86,98 t95,98','h48,60 s48,74 e40,87 w34,98 p50,96 k74,80 f96,80 t104,76']],at:[-22,76]},
  fussSitz:{sp:2.5,foot:'kurz'},fussInnen:{sp:2,foot:'innen'},innenLock:{sp:2.5,foot:'lock'},
  fussEin:{sp:1.6,f:['h79,18 s80,30 e86,44 w96,50 E72,44 W64,51 p80,58 k81,79 f80,100 t90,100 K98,62 F98,82','h82,18 s81,30 e88,42 w99,46 E73,42 W63,47 p80,58 k81,79 f80,100 t90,100 K98,61 F98,81']},
  plStufe:{sp:3,foot:'stufe'},plDehn:{sp:2.5,foot:'pdehn'},hgIso:{sp:2,foot:'hIso'},fingerDehn:{sp:2.5,foot:'hFin'},
@@ -1279,6 +1295,15 @@ const HAT={
  duoBruecke:['',pa('M-13 -8C-13 -24 13 -24 13 -8Z',YE)+li('M-15 -8L15 -8','#D99A1C',2.6)+li('M0 -19L0 -10','#D99A1C',2)],
  duoSchmett:['',li('M-4 -17C-5 -24 -9 -26 -11 -26M4 -17C5 -24 9 -26 11 -26','#7C5AA6',1.6)+ci(-11,-26,2,'#7C5AA6')+ci(11,-26,2,'#7C5AA6')],
  duoMaus:[[-12,12].map(x=>ci(x,-14,8,'#9AA5AB')+ci(x,-14,4.8,'#F0B7B7')).join(''),'']};
+Object.assign(HAT,{
+ duoKrabbe:['',li('M-6 -15L-8 -23M6 -15L8 -23',RO,2.4)+[-8,8].map(x=>ci(x,-25,4,'#fff')+ci(x+.6,-25,2,'#1E2B26')).join('')],
+ duoAdler:['',pa('M-12 -8C-14 -20 -6 -24 -8 -26C-2 -24 2 -26 4 -24C10 -22 14 -16 12 -8L7 -12L3 -9L-1 -12L-6 -9Z','#fff','stroke="#B9C6CA" stroke-width=".8"')+pa('M0 -2L13 0C13 3 11 4 9 5L1 2Z',YE)],
+ duoRobbe:['',el(0,0,4.500,3.200,'#2B3436')+li('M-6 1L-15 -1M-6 3L-14 5M6 1L15 -1M6 3L14 5','#5B6B73',1)],
+ duoRaupe:['',li('M-4 -17L-8 -26M4 -17L8 -26',GD,1.8)+ci(-8,-27,2.600,RO)+ci(8,-27,2.600,RO)],
+ duoStern:['',pa('M0 -28L3 -20L11 -20L5 -15L7 -8L0 -12L-7 -8L-5 -15L-11 -20L-3 -20Z',YE)],
+ duoBoot:['',pa('M-11 -12C-11 -22 11 -22 11 -12Z','#fff','stroke="#B9C6CA" stroke-width=".8"')+li('M-12 -12L12 -12','#3F7FBF',3.4)],
+ duoTaucher:['',li('M10 0C17 0 16 -12 16 -24',YE,2.6)+'<rect x="-10" y="-9" width="20" height="9" rx="4" fill="#BFE3F2" fill-opacity=".65" stroke="#2478A8" stroke-width="2"/>'],
+ duoBurg:['',pa('M-11 -12L-13 -25L-6 -18L0 -27L6 -18L13 -25L11 -12Z',YE)+ci(0,-16,1.800,RO)]});
 /* Bausteine */
 const apple=(x,y,k)=>k<.05?'':at(x,y,'scale('+k.toFixed(2)+')',pa('M0 -3C2 -5 6 -4 5.5 .5C5 4 2.500 6 0 5C-2.500 6 -5 4 -5.500 .5C-6 -4 -2 -5 0 -3Z',RO)+li('M0 -3L.6 -6',BR,1.1)+el(3,-6,2.6,1.3,GR,-20)),
  cloud=(x,y,k)=>at(x,y,'scale('+k+')','<g style="fill:'+CL+'"><circle cx="-9" cy="0" r="6"/><circle cx="0" cy="-4" r="8.500"/><circle cx="10" cy="0" r="6"/><rect x="-14" y="-1" width="29" height="7" rx="3.500"/></g>'),
@@ -1317,6 +1342,29 @@ const SCENE={
  duoMaus:{fest:'<path d="M62 18A17 17 0 1 0 80 42A14 14 0 0 1 62 18Z" fill="'+YE+'"/>'+pa('M101 104L101 95L119 90L119 104Z',YE)+ci(106,99,1.800,'#D99A1C')+ci(114,96,2.200,'#D99A1C')+ci(113,102,1.300,'#D99A1C'),
   b:t=>[[100,20],[126,34],[152,18],[34,52],[112,54],[172,46]].map(([x,y],i)=>at(x,y,'scale('+(.65+.35*Math.sin(t*1.5+i*1.7)).toFixed(2)+')',pa('M0 -5L1.300 -1.300L5 0L1.300 1.300L0 5L-1.300 1.300L-5 0L-1.300 -1.300Z',YE))).join(''),
   f:t=>[0,1,2].map(i=>{const z=(t*.3+i/3)%1;return '<text x="'+(166+12*z+3*Math.sin(z*9)).toFixed(1)+'" y="'+(84-34*z).toFixed(1)+'" font-size="'+(6+7*z).toFixed(1)+'" font-weight="800" style="fill:light-dark(#4C7F9B,#A8D3E8)" opacity="'+Math.sin(Math.PI*z).toFixed(2)+'">z</text>'}).join('')}};
+const fish=(x,y,c,f,k)=>at(x,y,'scale('+(f?-k:k)+' '+k+')',el(0,0,7,4,c)+pa('M-5 0L-11 -4L-11 4Z',c)+ci(3.500,-1,1,'#1E2B26')),
+ star=(x,y,k,c)=>at(x,y,'scale('+k+')',pa('M0 -6L1.700 -2L6 -2L2.600 .8L4 5L0 2.600L-4 5L-2.600 .8L-6 -2L-1.700 -2Z',c)),
+ weed=(x,h,t)=>li('M'+x+' 104C'+(x-5+2*Math.sin(t))+' '+(104-h*.35)+' '+(x+6+2*Math.sin(t))+' '+(104-h*.65)+' '+(x+3*Math.sin(t+1)).toFixed(1)+' '+(104-h),GR,2.6),
+ bubbles=t=>[0,1,2,3,4,5].map(i=>{const z=(t*.16+i/6)%1;return '<circle cx="'+(20+i*33+4*Math.sin(t*2+i)).toFixed(1)+'" cy="'+(98-92*z).toFixed(1)+'" r="'+(1.6+i%3)+'" fill="none" stroke="'+BL+'" stroke-width="1.3" opacity="'+Math.min(1,3-3*z).toFixed(2)+'"/>'}).join(''),
+ wave=(y,t,a,o,w0,w1)=>{let d='M'+w0+' '+y;for(let x=w0;x<w1;x+=5)d+='L'+(x+5)+' '+(y+a*Math.sin((x+5)/9+t)).toFixed(1);return pa(d+'L'+w1+' 107L'+w0+' 107Z',BL,'opacity="'+o+'"')};
+Object.assign(SCENE,{
+ duoKrabbe:{fest:'<ellipse cx="90" cy="104" rx="62" ry="5" fill="#EBCF9A"/>'+star(98,103,.7,'#E8703F')+el(106,103,3.500,2,'#F7CDB6'),b:t=>sun(100,8,t),
+  f:(t,a,k)=>{const x=90+10*Math.sin(t*1.1);return at(x,99,'',li('M-5 2L-8 5M-3 3L-5 6M5 2L8 5M3 3L5 6M-6 -1L-9 -5M6 -1L9 -5',RO,1.3)+el(0,0,6.500,4,RO)+ci(-9.500,-6,2.200,RO)+ci(9.500,-6,2.200,RO)+ci(-2,-4.500,1.200,'#1E2B26')+ci(2,-4.500,1.200,'#1E2B26'))+word(132,30,'Zwick!',Math.sin(t*2)*2-.6)}},
+ duoAdler:{fest:'<g style="fill:light-dark(#C9DDD8,#2E4742)"><path d="M28 104L74 52L112 104Z"/><path d="M84 104L124 44L154 104Z"/></g>',b:t=>cloud(150-(t*7)%120,12,.9)+cloud(150-(t*7+66)%120,30,.7),
+  f:(t,a,k)=>{const x=92+26*Math.cos(t*.7),y=14+6*Math.sin(t*1.4),w=5*Math.sin(t*5);return li('M'+(x-9).toFixed(1)+' '+(y-w).toFixed(1)+'Q'+(x-4).toFixed(1)+' '+(y-3).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'Q'+(x+4).toFixed(1)+' '+(y-3).toFixed(1)+' '+(x+9).toFixed(1)+' '+(y-w).toFixed(1),BR,2.4)+word(132,36,'Huiii!',Math.sin(t*1.5)*2-.6)}},
+ duoRobbe:{fest:'',b:t=>wave(99,t,1.600,.9,2,202)+pa('M8 104L14 98L98 98L104 104Z','light-dark(#E6F3F8,#B9D3DE)')+pa('M108 104L113 99L184 99L190 104Z','light-dark(#E6F3F8,#B9D3DE)'),
+  f:(t,a,k)=>{const y=26+34*k.v;return at(165,y,'rotate('+(t*90%360).toFixed(0)+')',ci(0,0,8,RO)+pa('M0 -8A8 8 0 0 1 6.900 4L0 0Z','#fff')+pa('M0 8A8 8 0 0 1 -6.900 -4L0 0Z',YE))+word(132,56,'Öh öh!',(k.v-.5)*3)}},
+ duoRaupe:{fest:grass(4)+grass(200),b:t=>at(100,34,'',pa('M-46 6C-24 -22 24 -22 48 0C22 22 -24 20 -46 6Z',GR)+li('M-46 6C-16 -2 18 -4 46 0M-14 0L-6 -10M10 -2L18 -11M-10 1L0 11M14 -1L24 8',GD,1.6)),
+  f:(t,a,k)=>{const x0=66+(t*7)%72;let h='';for(let i=0;i<6;i++){const y=26-4.500*Math.abs(Math.sin(t*2.2-i*.55));h+=ci(x0-i*6.500,y,5,i%2?'#8CCB6A':'#6FB552')}h+=ci(x0+1.500,24-4.500*Math.abs(Math.sin(t*2.2)),1.100,'#1E2B26');return h+word(166,72,'Tipp tapp!',Math.sin(t*2.4)*2-.3)}},
+ duoStern:{fest:star(196,101,.8,YE)+star(6,102,.7,'#F2A7C3'),b:t=>weed(116,34,t)+weed(192,42,t+2)+weed(4,28,t+1)+bubbles(t),
+  f:t=>{const z=(t*.12)%2,x=z<1?16+170*z:186-170*(z-1),y=(t*.07+.5)%2;return fish(x,22+5*Math.sin(t*2),'#F08A4B',z>=1,1.1)+fish(180-((t*13)%170),44+4*Math.sin(t*1.6),'#7C6FD8',true,.8)+word(168,56,'Blubb!',Math.sin(t*1.8)*2-.6)}},
+ duoBoot:{fest:'',b:t=>at(100,58+2*Math.sin(t*1.3),'rotate('+(5*Math.sin(t*1.1)).toFixed(1)+')',pa('M-24 8L24 8L16 20L-16 20Z',BR)+li('M0 8L0 -34',BR,2.4)+pa('M3 -32L22 2L3 2Z',RO)+pa('M-3 -26L-17 2L-3 2Z','light-dark(#F7E3CF,#E9D9C6)'))+wave(76,t*1.2,2,.45,2,202)+sun(166,8,t),
+  f:t=>wave(101,-t*1.4,1.800,.85,2,202)+[0,1].map(i=>{const x=(t*10+i*70)%190,y=14+i*14;return li('M'+(x-6).toFixed(1)+' '+y+'q3 -4 6 0q3 -4 6 0','light-dark(#7B8F95,#B9C9CD)',1.6)}).join('')},
+ duoTaucher:{fest:star(106,101,.8,RO),b:t=>weed(112,30,t)+weed(200,44,t+1)+weed(2,36,t+2)+bubbles(t)+wave(-2,t,1.800,0,2,202)+at(60+10*Math.sin(t*.4),30,'',pa('M-26 4C-26 -16 16 -18 28 0C34 -2 36 -8 40 -12C42 -6 42 2 38 6C30 16 -22 18 -26 4Z','#5B8FB5')+pa('M-24 7C-14 16 14 15 26 8C14 10 -10 10 -24 7Z','#DCEAF2')+ci(-15,0,1.800,'#1E2B26')+li('M-6 -13C-8 -20 -12 -20 -14 -18M-6 -13C-5 -20 -1 -21 1 -18',BL,1.6)),
+  f:t=>fish(200-((t*20)%200),56+4*Math.sin(t*2),'#F08A4B',true,.9)+fish((t*15)%200,70+3*Math.sin(t*1.5),YE,false,.7)+word(168,42,'Blubb!',Math.sin(t*1.6)*2-.6)},
+ duoBurg:{fest:'<g style="fill:light-dark(#CBD5D8,#3F5054)"><path d="M46 104V28h5v5h5v-5h5v5h5v-5h5V104Z"/><path d="M109 104V28h5v5h5v-5h5v5h5v-5h5V104Z"/><path d="M71 104V52h6v5h6v-5h6v5h6v-5h6v5h8V104Z"/></g><path d="M80 104V84a10 10 0 0 1 20 0V104Z" style="fill:light-dark(#8FA0A5,#22302F)"/>',
+  b:t=>[[58.5,28,RO],[121.5,28,YE]].map(([x,y,c],i)=>li('M'+x+' '+y+'V8',BR,1.6)+pa('M'+x+' 8Q'+(x+7)+' '+(8+3*Math.sin(t*4+i)).toFixed(1)+' '+(x+14)+' '+(11+2*Math.sin(t*4+i+1)).toFixed(1)+'L'+x+' 16Z',c)).join(''),
+  f:(t,a,k)=>{const x=94+52*Math.sin(t*.9);return at(x,99.500,'rotate('+(x*14%360).toFixed(0)+')',ci(0,0,5,'#3F7FBF')+li('M-5 0Q0 -3 5 0M0 -5Q3 0 0 5','#DFF1F8',1.1))+word(136,60,'Hoch!',(k.v-.45)*3)}}});
 const duoSVG=id=>{const [a,b,flip]=FIG[id].at,h=HAT[dBase(id)],kid=mqG(1).replace(KIDH,()=>KIDH.replace('>','>'+h[0]).replace(/<\/g>$/,h[1]+'</g>'));return '<svg class="fig mq" viewBox="'+(FIG[id].vb||'14 -8 152 116')+'" data-fig="'+id+'" aria-hidden="true">'+SCENE[dBase(id)].fest+'<g data-sb></g><line class="fl" x1="-20" y1="104.5" x2="216" y2="104.5"/><g><g data-duo="0" transform="translate('+a+' 0)">'+mqG(0)+'</g><g data-duo="1" class="kid" transform="translate('+b+' 41.8) scale('+(flip?-.6:.6)+' .6)">'+kid+'</g></g><g data-sf></g></svg>'};
 function drawScene(svg,id,time){const F=FIG[id],Z=SCENE[dBase(id)];if(svg._t0==null)svg._t0=time;
  const ph=m=>{const q=time/m,c=q%2;return {c,v:(1-Math.cos(Math.PI*c))/2,n:Math.floor(q/2+.5)-Math.floor(svg._t0/m/2+.5)}},a=ph(F.sp),k=ph(F.ks);
@@ -1443,6 +1491,14 @@ const META={
  labSchiff:["boden","Rumpf","Ganzkörperspannung aus dem Bauch, die nächste Stufe nach dem Käfer."],
  labSchwimm:["boden","Rücken|Schultern","Kräftigt die Muskeln um die Schulterblätter auf dem ganzen Weg, ohne die Handgelenke zu belasten."],
  labGraet:["boden","Hüfte|Rumpf","Mehr Kraft in der Beugung hilft dir, dich beim Vorbeugen aktiv Richtung Boden zu ziehen."],
+ duoKrabbe:["stehen","Beine|Gesäß|Hüfte","Verbindet Kraft und Beweglichkeit: ein Bein arbeitet tief, die Innenseite des anderen wird lang."],
+ duoAdler:["stehen","Gleichgewicht|Gesäß|Waden & Füße","Trainiert die Hüfte, die beim Gehen und Laufen Knie und Fuß gerade führt."],
+ duoRobbe:["boden","Brust & Arme|Schultern|Rumpf","Das langsame Absenken macht den Liegestütz deutlich schwerer. Die Faust hält dein Handgelenk gerade."],
+ duoRaupe:["boden","Beine|Gesäß","Kräftigt die Beinrückseite in der Länge, genau die Muskeln, die dich vom Boden trennen."],
+ duoStern:["boden","Rumpf|Gesäß|Hüfte","Verbindet seitlichen Rumpf und seitliches Gesäß in einer Übung."],
+ duoBoot:["boden","Rumpf","Ganzkörperspannung aus dem Bauch, die nächste Stufe nach dem Käfer."],
+ duoTaucher:["boden","Rücken|Schultern","Kräftigt die Muskeln um die Schulterblätter auf dem ganzen Weg, ohne die Handgelenke zu belasten."],
+ duoBurg:["boden","Hüfte|Rumpf","Mehr Kraft in der Beugung hilft dir, dich beim Vorbeugen aktiv Richtung Boden zu ziehen."],
  fussSitz:["boden","Waden & Füße","Die Grundübung für das Fußgewölbe. Im Sitzen lernst du die Spannung, ohne dass Gewicht auf dem Fuß liegt."],
  fussEin:["stehen","Waden & Füße|Gleichgewicht","Hier muss das Gewölbe dein ganzes Gewicht tragen. So kommt die Kraft beim Gehen und Laufen an."],
  fussInnen:["boden","Waden & Füße","Kräftigt den hinteren Schienbeinmuskel. Seine Sehne zieht das Fußgewölbe von oben hoch."],
@@ -1656,7 +1712,7 @@ function renderFb(){const box=$('fb'),e=S.fb&&byId[S.fb];
  $('fbQ').textContent='Wie war '+e.n+' ('+amtText(e)+')?';$('fbB').hidden=false}
 $('fbB').onclick=ev=>{const b=ev.target.closest('[data-fb]');if(!b||!S.fb)return;const d=+b.dataset.fb,id=S.fb;
  if(d){const doc=Object.assign({},over[id]||{id,own:!byIdBase[id]});doc.adj=Math.max(-5,Math.min(10,(doc.adj||0)+d));saveEx(id,doc);rebuild();renderCards()}
- const e=byId[id];if(e.test&&S.prog==='lab')labSet(id,d>=0);S.fb=null;S.fbDone=d?'Gemerkt. Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'Gut, die Menge bleibt.';if(e.test&&S.prog==='lab')S.fbDone=(d<0?'Bleibt noch draußen.':'Für den Tagesplan vorgemerkt.')+(d?' Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'');render()};
+ const e=byId[id];if(e.lab)labSet(e.lab,d>=0);S.fb=null;S.fbDone=d?'Gemerkt. Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'Gut, die Menge bleibt.';if(e.lab)S.fbDone=(d<0?'Bleibt noch draußen.':'Für den Tagesplan vorgemerkt.')+(d?' Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'');render()};
 function setRing(frac){$('arc').style.strokeDashoffset=C*(1-Math.max(0,Math.min(1,frac)))}
 
 function render(){
@@ -1740,7 +1796,7 @@ function startTimer(sec){S.total=sec;S.left=sec;S.paused=false;clearInterval(tic
  tick=setInterval(()=>{const now=performance.now();if(S.paused){last=now;return}S.left-=(now-last)/1000;last=now;
   const e=byId[S.list[S.idx]];
   if(S.phase==='work'&&e&&e.s&&!S.half&&S.left<=S.total/2){S.half=true;sideTone();say('Seitenwechsel',450)}
-  if(S.phase==='work'&&e&&!e.s&&e.k==='time'&&S.total>=40&&!S.half&&S.left<=S.total/2){S.half=true;say('Halbzeit',0)}
+  if(S.phase==='work'&&e&&!e.s&&e.k==='time'&&(S.total>=40||/Halbzeit/.test(e.t))&&!S.half&&S.left<=S.total/2){S.half=true;const w=/Halbzeit/.test(e.t);if(w)sideTone();say(w?'Halbzeit. Für dich: Seitenwechsel':'Halbzeit',w?450:0)}
   if(S.phase==='work'&&e&&e.k==='time'&&!S.ten&&S.total>=25&&S.left<=10.1&&!(e.s&&Math.abs(S.left-S.total/2)<4)){S.ten=true;say('Noch zehn Sekunden',0)}
   if(S.left>0&&S.left<=3.05&&Math.abs(S.left-Math.round(S.left))<.13)beep(520,.08);
   if(S.left<=0){clearInterval(tick);S.phase==='work'?finishEx():beginWork()}else render()},200)}
@@ -1754,14 +1810,14 @@ function finish(){clearInterval(tick);S.phase='finished';beep(880,.15);setTimeou
 const FIN=['Bodenlose Leistung.','Das war mal wieder bodenlos.','Einfach bodenlos.'];
 function showFin(){const L=ls.get('floor',{}),ks=Object.keys(L).sort(),lastF=ks.length?+L[ks[ks.length-1]].cm:null;
  let pool=FIN.slice();if(lastF!==null&&lastF<=0)pool=['Nicht mehr bodenlos. Aber immer noch stark.','Boden erreicht. Bodenlose Leistung.'];
- const prev=ls.get('finLast','');let ph=pool[Math.floor(Math.random()*pool.length)];if(ph===prev&&pool.length>1)ph=pool[(pool.indexOf(ph)+1)%pool.length];ls.set('finLast',ph);if(S.prog==='duo')ph='Bodenlose Leistung, ihr zwei.';
+ const prev=ls.get('finLast','');let ph=pool[Math.floor(Math.random()*pool.length)];if(ph===prev&&pool.length>1)ph=pool[(pool.indexOf(ph)+1)%pool.length];ls.set('finLast',ph);if(S.prog==='duo'||S.prog==='kraft')ph='Bodenlose Leistung, ihr zwei.';
  const words=ph.replace(/\.$/,'').split(' ');
  $('finT').innerHTML=words.map((w,i)=>'<span style="animation-delay:'+(1.25+i*.12).toFixed(2)+'s">'+esc(w)+(i===words.length-1?'<i>.</i>':'')+'</span>').join(' ');
  const n=S.done.length,sec=S.done.reduce((a,id)=>a+(byId[id]?secs(byId[id]):60),0);
  const st=$('hStreak')?$('hStreak').textContent:'0';
  $('finS').innerHTML='<div><b>'+n+'</b><small>'+(n===1?'Übung':'Übungen')+'</small></div><div><b>'+Math.max(1,Math.round(sec/60))+'</b><small>'+(Math.round(sec/60)<=1?'Minute':'Minuten')+'</small></div><div><b>'+st+'</b><small>'+(st==='1'?'Tag in Folge':'Tage in Folge')+'</small></div>';
  let wk='';try{const w=weekKinds();wk='Diese Woche: Stabi '+Math.min(w.s,3)+' von 3 · Dehnen '+Math.min(w.d,4)+' von 4'}catch(e){}$('finW').textContent=wk;
- {const L2=S.prog==='lab'?[...new Set(S.done)].filter(id=>byId[id]&&byId[id].test):[],b=$('finL');b.hidden=!L2.length;$('fin').classList.toggle('lab',!!L2.length);b.innerHTML=L2.length?'<p>Was soll in deinen Tagesplan?</p>'+L2.map(id=>'<button type="button" data-lab="'+id+'" aria-pressed="'+isOn(byId[id])+'">'+esc(byId[id].n.replace(/ \(.*\)/,''))+'</button>').join(''):''}
+ {const L2=S.prog==='kraft'?[...new Set(S.done.map(id=>byId[id]&&byId[id].lab).filter(Boolean))]:[],b=$('finL');b.hidden=!L2.length;$('fin').classList.toggle('lab',!!L2.length);b.innerHTML=L2.length?'<p>Was soll in deinen Tagesplan?</p>'+L2.map(id=>'<button type="button" data-lab="'+id+'" aria-pressed="'+isOn(byId[id])+'">'+esc(byId[id].n.replace(/ \(.*\)/,''))+'</button>').join(''):''}
  const f=$('fin');f.querySelectorAll('.cf').forEach(x=>x.remove());
  if(!reduce){const C=['#F6A57E','#E8875A','#CFE9E3','#9ED3C9','#FFFFFF','#F2C06B'];for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=120+Math.random()*190,c=document.createElement('span');c.className='cf';
   c.style.cssText='--c:'+C[i%C.length]+';--x:'+(Math.cos(a)*r).toFixed(0)+'px;--y:'+(Math.sin(a)*r+60).toFixed(0)+'px;--r:'+(Math.random()*540-270).toFixed(0)+'deg;--d:'+(1.15+Math.random()*.25).toFixed(2)+'s';f.appendChild(c)}}
@@ -1793,10 +1849,10 @@ const PROGS=[
   r:['Handgelenke <b>gerade</b> halten, nie bis zum Anschlag.','Beim Dehnen soll es im <b>Muskel</b> ziehen, nicht im Gelenk.','<b>Kribbeln, Taubheit oder Schwellung:</b> aufhören und ärztlich abklären.'],
   ids:['fingerSpreiz','hgIso','hgflasche','hgDreh','faustWand','aussenrot','rudernTuch','fingerDehn','cmxqmwr6nikd','cmxm8jj3iq5e'],
   w:'Überbewegliche Handgelenke brauchen Muskeln, die sie führen. Zuerst lernst du, das Gelenk in der Mitte zu halten, dann kräftigst du die Unterarme. Stabile Schultern nehmen den Händen Arbeit ab. Gedehnt wird am Schluss und nur der Muskel.'},
- {id:'lab',n:'Übungslabor',d:'Anspruchsvolle neue Übungen testen',rest:40,
-  r:['<b>Sauber vor schwer:</b> Hör auf, sobald die Technik nachlässt.','<b>Bewerte in der Pause.</b> „Passt“ und „Zu leicht“ merken die Übung für deinen Tagesplan vor, am Ende kannst du das ändern.','Bei <b>stechendem Schmerz</b> überspringen, vor allem in Knie, Nacken oder Zehe.'],
-  ids:['hip9090','schulterkreis',...['labCoss','labFlieg','labFaust','labWalk','labStern','labSchiff','labSchwimm','labGraet']],
-  w:'Zwei Übungen zum Warmwerden, dann acht neue, die mehr fordern als dein Tagesplan. So findest du heraus, welche dir liegen. Alle kommen ohne aufgestützte Handfläche und ohne Druck auf die abgeknickte Großzehe aus.'},
+ {id:'kraft',n:'Groß & Klein Kraft',d:'Du schwer, dein Sohn leicht, beide ähnlich',rest:25,
+  r:['<b>Du</b> machst die schwere Übung, <b>er</b> eine leichte, ähnliche. Er darf jederzeit pausieren.','Wird deine <b>Technik</b> unsauber, mach kurz Pause und steig wieder ein.','Bei <b>stechendem Schmerz</b> überspringen. Am Ende wählst du, was in deinen Tagesplan kommt.'],
+  ids:['duoApfel','duoKrabbe','duoAdler','duoRobbe','duoRaupe','duoStern','duoBoot','duoTaucher','duoBurg','duoMaus'],
+  w:'Ihr wärmt euch gemeinsam beim Äpfelpflücken auf. Dann kommen acht Übungen, die dich an Beinen, Rumpf, Rücken und Schultern richtig fordern. Dein Sohn macht dazu dieselbe Idee in leicht. Zum Schluss schläft die Maus.'},
  {id:'arch',n:'Starkes Fußgewölbe',d:'In drei Stufen zu kräftigen Füßen',rest:8,alt:['plStufe'],ids:[],
   st:[{t:'Im Sitzen lernen',how:'täglich möglich',need:10,ids:['fussSitz','halSpreiz','fussSitz','halSpreiz','innenLock']},
       {t:'Im Stehen kräftigen',how:'dreimal pro Woche',need:9,ids:['fuss','halSpreiz','plStufe','fussInnen','abdukt','hiphike','innenLock']},
