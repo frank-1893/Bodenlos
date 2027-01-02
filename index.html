@@ -798,6 +798,21 @@ svg.fig .pg,svg.fig .pc{display:none}
  #vTrain .wrap.narrow>.progw{grid-column:2;grid-row:2/-1}
  #vTrain .progw .progh{margin-top:14px}
 }
+
+/* Fortschritt: ein Feld je Übung, bei zwei Seiten mit Kerbe in der Mitte */
+.segs{display:flex;gap:4px;width:100%;max-width:340px;margin:0 auto}
+.segs.many{gap:2px}
+.segs span{position:relative;flex:1;height:6px;border-radius:3px;overflow:hidden;background:light-dark(rgba(18,48,43,.16),rgba(255,255,255,.2))}
+.segs span i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .25s linear}
+.segs span.on{flex:1.8}
+.segs span.on.two::after{content:"";position:absolute;left:calc(50% - 1.5px);top:0;width:3px;height:100%;background:var(--bg)}
+.play .ptop>.pprog{flex:1;min-width:0}
+.sides{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:light-dark(rgba(18,48,43,.08),rgba(255,255,255,.1));margin:2px auto 2px}
+.sides[hidden]{display:none}
+.sides span{padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute)}
+.sides span.on{background:var(--acc);color:light-dark(#fff,#0B1F1B)}
+.sides span.ok{color:var(--acc)}.sides span.ok::before{content:"✓ "}
+@media(min-width:700px) and (min-height:560px){.segs{max-width:560px}.segs span{height:8px;border-radius:4px}.sides span{font-size:17px;padding:8px 20px}}
 </style>
 </head>
 <body>
@@ -855,7 +870,7 @@ svg.fig .pg,svg.fig .pc{display:none}
 <div class="play" id="play" hidden role="dialog" aria-modal="true" aria-label="Training">
  <div class="ptop">
   <button type="button" class="icb" id="close" aria-label="Training beenden"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-  <div class="pprog"><div class="phase" id="phase">Bereit</div><div class="bar"><i id="qbar" style="width:0%"></i></div></div>
+  <div class="pprog"><div class="phase" id="phase">Bereit</div><div class="segs" id="qsegs" aria-hidden="true"></div></div>
   <button type="button" class="icb vbtn" id="voice" aria-pressed="true" aria-label="Sprachansage"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="von" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="voff" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <a class="vid icb" id="exVid" target="_blank" rel="noopener noreferrer" hidden aria-label="Video ansehen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></a>
  </div>
@@ -866,7 +881,8 @@ svg.fig .pg,svg.fig .pc{display:none}
   </div>
  </div>
  <div class="info">
-  <div class="readout"><span class="big" id="big">8</span><span class="unit" id="unit">Wdh.</span></div>
+  <div class="readout"><span class="big" id="big">8</span><span class="unit" id="unit">Sekunden</span></div>
+  <div class="sides" id="sides" hidden><span>1. Seite</span><span>2. Seite</span></div>
   <span class="pztag" id="pzTag" hidden></span>
   <h2 id="exName">Liegestütz</h2>
   <button type="button" class="howbtn" id="howBtn" aria-expanded="false">Anleitung <span aria-hidden="true">⌄</span></button>
@@ -1020,8 +1036,7 @@ svg.fig .pg,svg.fig .pc{display:none}
    <label class="wide">Name<input type="text" id="fN" maxlength="60" placeholder="z. B. Schulterblatt-Zieher"></label>
    <div class="wide"><div style="font-size:14px;font-weight:600;margin-bottom:4px">Kategorie <small>Arbeitet der Muskel in der Endposition: Mobi &amp; Stabi. Hängt er passiv drin: Stretching.</small></div>
     <div class="kat" role="radiogroup" aria-label="Kategorie"><label><input type="radio" name="fKat" id="fKatM" value="mobi_stabi"><span>Mobi &amp; Stabi</span></label><label><input type="radio" name="fKat" id="fKatS" value="stretching"><span>Stretching</span></label></div></div>
-   <label>Art<select id="fK"><option value="reps">Wiederholungen</option><option value="time">Sekunden halten</option></select></label>
-   <label>Menge<input type="number" id="fB" min="1" max="600" value="10"></label>
+   <label>Sekunden<input type="number" id="fB" min="5" max="600" step="5" value="30"></label>
    <label class="chk"><input type="checkbox" id="fS"> je Seite</label>
    <div class="wide"><div style="font-size:14px;font-weight:600;margin-bottom:4px">Position</div>
     <div class="kat" role="radiogroup" aria-label="Position"><label><input type="radio" name="fPos" id="fPosS" value="stehen"><span>Im Stehen</span></label><label><input type="radio" name="fPos" id="fPosB" value="boden"><span>Sitzen &amp; Liegen</span></label></div></div>
@@ -1077,7 +1092,7 @@ const BASE=[
  {id:'nacken',kategorie:'stretching',n:'Nacken seitlich',c:'Dehnung',k:'time',b:30,s:1,f:'Seitlicher Nacken, Schultern',t:'Aufrecht stehen oder sitzen. Kopf zur Seite neigen, die Hand liegt locker auf dem Kopf, die andere Schulter sinkt nach unten.'},
  {id:"kinntuck",n:"Kinn-Rückzug (Chin Tuck)",c:"Stabilität",k:"reps",b:10,f:"Tiefe Halsbeuger, Nacken",t:"Aufrecht stehen oder sitzen, Blick geradeaus. Das Kinn waagerecht nach hinten schieben, als wolltest du ein Doppelkinn machen. 5 Sekunden halten, lösen."},
  {id:"wallslide",n:"Wall Slides",c:"Mobilität",k:"reps",b:10,f:"Schultern, oberer Rücken",t:"Rücken, Hinterkopf und Unterarme an die Wand. Arme in W-Haltung langsam nach oben schieben, ohne dass Rücken oder Arme die Wand verlassen. Wieder herunterziehen."},
- {id:"ytw",n:"Y-T-W in Bauchlage",c:"Kraft",k:"reps",b:6,f:"Oberer Rücken, Schulterblätter",t:"Bauchlage, Stirn knapp über dem Boden. Die Arme nacheinander als Y, T und W anheben, Daumen zeigen nach oben. Jede Position 2 Sekunden halten. Eine Runde zählt als eine Wiederholung."},
+ {id:"ytw",n:"Y-T-W in Bauchlage",c:"Kraft",k:"reps",b:6,f:"Oberer Rücken, Schulterblätter",t:"Bauchlage, Stirn knapp über dem Boden. Die Arme nacheinander als Y, T und W anheben, Daumen zeigen nach oben. Jede Position 2 Sekunden halten."},
  {id:"openbook",n:"Open Book",c:"Mobilität",k:"reps",b:8,s:1,f:"Brustwirbelsäule, Brust",t:"Seitenlage, Knie angewinkelt und übereinander. Die Arme liegen gestreckt vor dir. Den oberen Arm im Bogen nach hinten öffnen, Blick folgt der Hand, Knie bleiben zusammen. Zurück."},
  {id:"hip9090",n:"90/90 Hüftwechsel",c:"Mobilität",k:"reps",b:8,f:"Hüftrotation, Gesäß",t:"Aufrecht sitzen, Füße breit aufgestellt, Hände hinter dir. Beide Knie gleichzeitig zur einen Seite zum Boden kippen, dann zur anderen. Oberkörper bleibt aufrecht."},
  {id:"copenhagen",n:"Copenhagen Plank (kurz)",c:"Stabilität",k:"time",b:20,s:1,f:"Adduktoren, seitlicher Rumpf",t:"Seitstütz auf dem Unterarm, das Knie des oberen Beins liegt auf einer Stuhlfläche. Hüfte anheben, bis der Körper gerade ist, und halten. Leichter: näher an den Stuhl rutschen."},
@@ -1101,7 +1116,7 @@ const BASE=[
  {id:"fuss",n:"Kurzer Fuß",c:"Stabilität",k:"reps",b:10,s:1,f:"Fußgewölbe, Fußmuskeln",t:"Barfuß stehen. Den Fußballen Richtung Ferse ziehen, ohne die Zehen zu krallen, sodass das Längsgewölbe steigt. 5 Sekunden halten, lösen."},
  {id:"kobra",n:"Kobra (Press-up)",c:"Mobilität",k:"reps",b:10,f:"Lendenwirbelsäule, Bauch",t:"Bauchlage, Hände unter den Schultern. Oberkörper mit den Armen hochdrücken, Becken und Gesäß bleiben locker am Boden. Kurz halten, ausatmen, zurück."},
  {id:"hgflasche",n:"Handgelenk heben mit Flasche",c:"Kraft",k:"reps",b:12,s:1,f:"Unterarme, Handgelenke",t:"Sitzen, Unterarm auf dem Oberschenkel, Hand ragt über das Knie, Handrücken oben. Eine volle Wasserflasche halten und das Handgelenk langsam heben und senken. Danach mit Handfläche nach oben wiederholen."},
- {id:"hgkreis",n:"Handgelenk-Kreisen",c:"Mobilität",k:"reps",b:8,f:"Handgelenke, Unterarme",t:"Arme nach vorn strecken, Fäuste locker. Die Handgelenke in kleinen, sauberen Kreisen bewegen, langsam und ohne Schmerz. Nicht bis zum Anschlag. 8 Kreise in jede Richtung."},
+ {id:"hgkreis",n:"Handgelenk-Kreisen",c:"Mobilität",k:"reps",b:8,f:"Handgelenke, Unterarme",t:"Arme nach vorn strecken, Fäuste locker. Die Handgelenke in kleinen, sauberen Kreisen bewegen, langsam und ohne Schmerz. Nicht bis zum Anschlag. Nach der Hälfte die Richtung wechseln."},
  {id:"hgwipp",n:"Handgelenk-Wippen im Vierfüßler",c:"Mobilität",k:"reps",b:10,f:"Handgelenke, Unterarme",t:"Vierfüßlerstand, Hände unter den Schultern. Das Gewicht langsam nach vorn über die Hände schieben und wieder zurück. Nur so weit, wie es angenehm bleibt. Bei Schmerz auf Fäuste wechseln."},
  {id:"zehyoga",n:"Zehen-Yoga",c:"Stabilität",k:"reps",b:10,f:"Großzehe, Fußmuskeln",t:"Barfuß sitzen oder stehen. Die große Zehe heben, die anderen Zehen bleiben am Boden. Dann umgekehrt: große Zehe drückt in den Boden, die anderen heben sich. Langsam im Wechsel."},
  {id:"grosszeh",n:"Großzehe mobilisieren",c:"Mobilität",k:"time",b:30,s:1,f:"Großzehengrundgelenk",t:"Sitzen, einen Fuß aufs andere Knie legen. Die große Zehe mit der Hand umfassen und sanft nach oben und unten bewegen, dabei leicht vom Fuß wegziehen. Nur im schmerzfreien Bereich."},
@@ -1641,12 +1656,24 @@ function clean(o){const r={};if(!o||typeof o!=='object')return r;
  r.v=/^https:\/\/\S+$/.test(o.v||'')?str(o.v,500):'';if(typeof o.fig==='string')r.fig=(FIG[o.fig]&&!o.fig.startsWith('x_'))||o.fig==='own'||o.fig==='photo'?o.fig:'';
  const an=checkAnim(o.anim);if(an)r.anim=an;if(typeof o.img==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(o.img))r.img=o.img;
  const adj=Math.round(+o.adj);if(adj>=-5&&adj<=10)r.adj=adj;if(POS.includes(o.pos))r.pos=o.pos;if(typeof o.why==='string')r.why=str(o.why,300);if(Array.isArray(o.fuer))r.fuer=[...new Set(o.fuer.filter(x=>SPK.includes(x)))];r.own=!!o.own;return r}
+/* Alles läuft nach Zeit: Wiederholungen werden in Sekunden umgerechnet. Übungen, die Seite für Seite pendeln, laufen am Stück. */
+const SECB={labFlieg:30,hueftcars:30,wgs:30,halSpreiz:20};
+const pendelt=e=>e.id==='labCoss'||/abwechselnd|zur anderen|Seite wechsel/.test(e.t||'');
+function toTime(e){if(e.k!=='reps')return e;const n=e.b,r5=(v,lo,hi)=>Math.min(hi,Math.max(lo,Math.round(v/5)*5));
+ if(e.s&&pendelt(e)){e.s=false;e.b=r5(n*6,40,45)}else e.b=SECB[e.id]&&n===(byIdBase[e.id]||{}).b?SECB[e.id]:e.s?r5(n*3.5,20,45):r5(n*3,30,60);e.k='time';return e}
+/* Seitenwechsel: wie viele Sekunden das Umsetzen braucht. Die Übungszeit steht so lange still. */
+const SW={nacken:.5,seitneig:.5,drehsitz:.5,schulterQuer:.5,nackenSchraeg:.5,hgIso:.5,fingerDehn:.5,unterarm:.5,fuss:.5,fussSitz:.5,halDruck:.5,birddog:.5,ausfall:.5,
+ einbein:2,fussEin:2,hueftcars:2,rdl1:2,quad:2,hamstand:2,adduktor:2,soleus:2,hgflasche:2,hgDreh:2,sohleRoll:2,brueckeEin:2,labFlieg:2,zehWand:2,wadeD:3,brust:3,piriSitz:3,grosszeh:3,halZug:3,halSesam:3,innenLock:3,plDehn:3,zehGreif:3,
+ wgs:4,gesaess:4,drehLieg:4,hiphike:4,halTuch:5,hamTuch:5,sprung:5,hueftbeuger:5,bulgar:5,seit:5,labStern:5,abdukt:6,openbook:6,taube:6,couch:8,copenhagen:8,
+ duoApfel2:2,duoStorch2:2,duoBruecke2:2,duoAdler:2,duoBaum2:5,duoStern:5};
+function swOf(e){if(!e.s&&!(e.duo&&/Halbzeit/.test(e.t)))return 0;if(SW[e.id]!=null)return SW[e.id];const x=((e.n||'')+' '+(e.t||'')).toLowerCase();
+ return /copenhagen|couch/.test(x)?8:/taube|pigeon|seitenlage/.test(x)?6:/kniestand|knie dich|kniend|seitstütz|split squat/.test(x)?5:/stufe|bank|wand/.test(x)?3:/unterarm|finger|nacken|seitneig/.test(x)?.5:e.pos==='stehen'||/beckenheben|knie zur brust/.test(x)?2:4}
 function rebuild(){
  for(const k in FIG)if(k.startsWith('x_'))delete FIG[k];
  for(const id in over){const an=checkAnim(over[id]&&over[id].anim);if(an)FIG['x_'+id]={sp:an.sp,f:an.frames,P:an.frames.map(parseFrame)}}
  const ex=BASE.map(b=>({...b,fig:b.id,v:'',...(over[b.id]?clean(over[b.id]):{}),own:false,id:b.id}));
  for(const id in over){const c=clean(over[id]);if(byIdBase[id]||!c.own||!c.n)continue;ex.push({c:'Stabilität',kategorie:'mobi_stabi',k:'reps',b:10,s:false,f:'',t:'',fig:'',...c,id})}
- EX=ex;byId=Object.fromEntries(EX.map(e=>[e.id,e]))}
+ ex.forEach(toTime);EX=ex;byId=Object.fromEntries(EX.map(e=>[e.id,e]))}
 const byIdBase=Object.fromEntries(BASE.map(e=>[e.id,e]));
 const figKey=e=>e.fig==='own'?(FIG['x_'+e.id]?'x_'+e.id:''):e.fig==='photo'?(e.img?'photo:'+e.img:''):(e.fig||'');
 
@@ -1686,7 +1713,7 @@ function deload(){const n=new Date();let st=prefs.start||todayKey();
  const [y,m,d]=st.split('-').map(Number);return (monIdx(n.getFullYear(),n.getMonth(),n.getDate())-monIdx(y,m-1,d))%4===3}
 const amount=e=>{const st=e.k==='time'?Math.max(5,e.b*.1):Math.max(1,e.b*.1);let v=(e.b+(e.adj||0)*st)*(deload()?.8:1);return e.k==='time'?Math.max(5,Math.round(v/5)*5):Math.max(1,Math.round(v))};
 const amtText=e=>{const a=amount(e);return e.k==='time'?a+' s'+(e.s?' je Seite':''):a+' Wdh.'+(e.s?' je Seite':'')};
-const secs=e=>{const a=amount(e)*(e.s?2:1);return e.k==='time'?a:a*3.2};
+const secs=e=>{const a=amount(e)*(e.s?2:1);return a+swOf(e)};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let days=ls.get('days',{});   // { 'YYYY-MM-DD': {date, items:[{id,t}]} }
 const FOCUS=[
@@ -1698,7 +1725,7 @@ const FOCUS=[
  {n:'Hüfte & Gesäß',z:['Hüfte','Gesäß','Beine'],w:'Langes Sitzen macht die Hüfte steif und schaltet das Gesäß ab. Heute bekommt die Körperrückseite Kraft und die Hüfte Bewegung.'},
  {n:'Erholung',z:['Rücken','Hüfte','Nacken'],easy:1,w:'Erholungstag: ruhiger, mit Fokus auf Beweglichkeit. Muskeln wachsen in der Pause, nicht im Training.'}];
 let progRest=0;
-const REST=()=>progRest||(prefs.mode==='stretching'?10:20);   // fixed pauses: 20 s between strength sets, 10 s to change stretch position
+const REST=()=>progRest||10;   // feste Pause: 10 s, danach geht es von allein weiter
 prefs.sp=['lauf','rad','buero'];
 const fzToday=()=>prefs.fz&&prefs.fz.d===todayKey()&&REG[prefs.fz.z]?prefs.fz.z:'';
 const focus=()=>{const z=fzToday();if(z.startsWith('sp:')){const k=z.slice(3);return {n:'Ausgleich '+SP[k].n,z:[],sport:k,own:1,w:SP[k].w}}return z?{n:z,z:REG[z],own:1,w:REGW[z]}:FOCUS[dow()]};
@@ -1707,7 +1734,7 @@ function seeded(str){let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charC
 function lastDoneMap(){const m={},tk=todayKey();for(const k in days){if(k>=tk)continue;for(const it of days[k].items||[])if(!m[it.id]||m[it.id]<k)m[it.id]=k}return m}
 const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const mixN=()=>prefs.mix&&prefs.mix.d===todayKey()?prefs.mix.n:0;
-const planKey=()=>['h4',(window.__pzOpen?window.__pzOpen().join('+'):''),todayKey(),focus().n,prefs.sp.join('+'),prefs.mode,prefs.pos,prefs.min,REST(),mixN(),EX.filter(e=>inView(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
+const planKey=()=>['h5',(window.__pzOpen?window.__pzOpen().join('+'):''),todayKey(),focus().n,prefs.sp.join('+'),prefs.mode,prefs.pos,prefs.min,REST(),mixN(),EX.filter(e=>inView(e)&&isOn(e)).map(e=>e.id+':'+amount(e)).join('.')].join('|');
 let planFresh=false;
 function build(){
  const key=planKey();const cache=ls.get('plan',{});
@@ -1776,6 +1803,8 @@ function renderFb(){const box=$('fb'),e=S.fb&&byId[S.fb];
 $('fbB').onclick=ev=>{const b=ev.target.closest('[data-fb]');if(!b||!S.fb)return;const d=+b.dataset.fb,id=S.fb;
  if(d){const doc=Object.assign({},over[id]||{id,own:!byIdBase[id]});doc.adj=Math.max(-5,Math.min(10,(doc.adj||0)+d));saveEx(id,doc);rebuild();renderCards()}
  const e=byId[id];if(e.lab)labSet(e.lab,d>=0);S.fb=null;S.fbDone=d?'Gemerkt. Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'Gut, die Menge bleibt.';if(e.lab)S.fbDone=(d<0?'Bleibt noch draußen.':'Für den Tagesplan vorgemerkt.')+(d?' Nächstes Mal: '+amtText(e).replace(/\.$/,'')+'.':'');render()};
+function segBar(){const b=$('qsegs'),n=S.list.length;if(b.children.length!==n)b.innerHTML='<span><i></i></span>'.repeat(n);b.classList.toggle('many',n>16);
+ [...b.children].forEach((c,i)=>{const e=byId[S.list[i]],now=i===S.idx&&S.phase==='work'&&S.total;c.className=(e&&e.s?'two':'')+(i===S.idx&&S.phase!=='finished'?' on':'');c.firstChild.style.width=(i<S.idx||S.phase==='finished'?100:now?Math.max(0,Math.min(100,100-S.left/S.total*100)):0)+'%'})}
 function setRing(frac){$('ring').style.setProperty('--p',Math.max(0,Math.min(1,frac)));$('arc').style.strokeDashoffset=C*(1-Math.max(0,Math.min(1,frac)))}
 
 function render(){
@@ -1794,17 +1823,21 @@ function render(){
   $('main').textContent='Fertig';$('pause').disabled=true;$('skip').disabled=true;$('exNext').textContent='';
  }else{
   const rest=S.phase==='rest';
-  $('phase').textContent=S.paused?'Pausiert · Übung '+(S.idx+1)+' von '+S.list.length:rest?(S.pre?'Mach dich bereit':'Pause · gleich: '+e.n):S.phase==='ready'?'Bereit · Übung '+(S.idx+1)+' von '+S.list.length:(e.s&&e.k==='time'?(S.half?'Zweite Seite':'Erste Seite'):'Übung '+(S.idx+1)+' von '+S.list.length);
+  const hold=S.phase==='work'&&S.hold>0,side=e.s&&S.phase==='work';
+  $('phase').textContent=(S.paused?'Pausiert · ':rest?(S.pre?'Gleich geht’s los · ':'Pause · gleich '):'')+'Übung '+(S.idx+1)+' von '+S.list.length;segBar();
+  {const sd=$('sides');sd.hidden=!e.s;if(e.s)[...sd.children].forEach((c,i)=>c.className=side?(i?(S.half?'on':''):(S.half?'ok':'on')):'')}
+  $('ring').classList.toggle('rest',rest||hold);
   {const t=window.__pzTag?window.__pzTag(e.id):null;const tg=$('pzTag');tg.hidden=!t||S.phase==='finished';if(t){tg.textContent='● '+t.f;tg.style.setProperty('--c',t.c)}tg.classList.toggle('two',!!e.kid);if(e.kid){tg.hidden=S.phase==='finished';tg.innerHTML='<span><i style="background:var(--acc)"></i><b>Du:</b> '+esc(e.me)+'</span><span><i style="background:#EE8A5A"></i><b>Dein Sohn:</b> '+esc(e.kid)+'</span>'}}
   $('exName').textContent=e.n.replace(/\s*\([^)]*\)/g,'').trim();$('exCue').textContent=e.t;
   if(S.howFor!==S.idx){S.howFor=S.idx;$('play').classList.remove('how');$('howBtn').setAttribute('aria-expanded','false')}
   renderFb();
   const w=$('exWhy');if(e.why){w.innerHTML='<span class="wc"><b>Wofür:</b> '+esc(e.why)+'</span>';w.hidden=false}else w.hidden=true;
   $('exTags').innerHTML=[e.c,e.f,amtText(e)].map(x=>'<span class="tag">'+esc(x)+'</span>').join('');
-  if(rest||(S.phase==='work'&&e.k==='time')){$('big').textContent=Math.ceil(S.left);$('unit').textContent='Sekunden';setRing(S.left/S.total)}
-  else{$('big').textContent=amount(e);$('unit').textContent=e.k==='time'?(e.s?'Sek. je Seite':'Sekunden'):(e.s?'Wdh. je Seite':'Wdh.');setRing(S.phase==='work'?1:0)}
+  if(hold&&S.holdT>=2){$('big').textContent=Math.ceil(S.hold);$('unit').textContent='Seite wechseln';setRing(S.hold/S.holdT)}
+  else if(rest||S.phase==='work'){const l=leftNow(e);$('big').textContent=Math.ceil(l);$('unit').textContent=hold?'Seite wechseln':'Sekunden';setRing(l/(side?S.total/2:S.total))}
+  else{$('big').textContent=amount(e);$('unit').textContent=e.s?'Sek. je Seite':'Sekunden';setRing(0)}
   $('main').textContent=S.phase==='ready'||S.pre?'Los':rest?'Weiter':'Fertig';
-  $('pause').disabled=S.phase==='ready'||(S.phase==='work'&&e.k==='reps');
+  $('pause').disabled=S.phase==='ready';
   $('pause').innerHTML=S.paused?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';$('pause').setAttribute('aria-label',S.paused?'Weiter':'Pause');
   const nx=rest?null:byId[S.list[S.idx+1]];$('exNext').textContent=nx?'Danach: '+nx.n:rest?'':'Letzte Übung';
   $('skip').disabled=false;
@@ -1847,7 +1880,7 @@ function renderQueue(){
  const uq=new Set(S.list).size;if(!S.prog&&S.list.length>1)$('startSub').textContent=n?uq+' Übungen · '+Math.max(1,Math.round(sec/60))+' Min.':'Keine passenden Übungen';$('start').disabled=!n;
  $('prepLine').textContent=S.prog?'Sonderprogramm':DAYN[dow()]+' · '+(prefs.mode==='stretching'?'Stretching: ':'')+focus().n;$('prepT').textContent=S.prog?progById[S.prog].n:'Deine Einheit';
  $('qinfo').textContent=d+' / '+n+' · ca. '+Math.floor(sec/60)+':'+pad(sec%60)+' Min.';
- $('qbar').style.width=(n?d/n*100:0)+'%';
+ segBar();
  if($('prep').hidden&&qKey)return;const qk=S.list.join(',')+'|'+S.idx+'|'+S.phase;if(qk===qKey)return;qKey=qk;
  $('queue').innerHTML=S.list.map((id,i)=>{const e=byId[id];const done=i<S.idx||S.phase==='finished';
   const cls=done?'done':(i===S.idx&&S.phase!=='ready'?'cur':'');
@@ -1855,16 +1888,22 @@ function renderQueue(){
  for(const b of $('queue').querySelectorAll('[data-qf]'))mountFig(b,b.dataset.qf);
 }
 
-function startTimer(sec){S.total=sec;S.left=sec;S.paused=false;clearInterval(tick);let last=performance.now();
- tick=setInterval(()=>{const now=performance.now();if(S.paused){last=now;return}S.left-=(now-last)/1000;last=now;
-  const e=byId[S.list[S.idx]];
-  if(S.phase==='work'&&e&&e.s&&!S.half&&S.left<=S.total/2){S.half=true;sideTone();say('Seitenwechsel',450)}
-  if(S.phase==='work'&&e&&!e.s&&e.k==='time'&&(S.total>=40||/Halbzeit/.test(e.t))&&!S.half&&S.left<=S.total/2){S.half=true;const w=/Halbzeit/.test(e.t);if(w)sideTone();say(w?'Halbzeit. Für dich: Seitenwechsel':'Halbzeit',w?450:0)}
-  if(S.phase==='work'&&e&&e.k==='time'&&!S.ten&&S.total>=25&&S.left<=10.1&&!(e.s&&Math.abs(S.left-S.total/2)<4)){S.ten=true;say('Noch zehn Sekunden',0)}
-  if(S.left>0&&S.left<=3.05&&Math.abs(S.left-Math.round(S.left))<.13)beep(520,.08);
+/* Restzeit, die gerade zählt: bei zwei Seiten die der aktuellen Seite */
+const leftNow=e=>S.phase==='work'&&e&&e.s&&!S.half?S.left-S.total/2:S.left;
+function startTimer(sec){S.total=sec;S.left=sec;S.hold=0;S.paused=false;clearInterval(tick);let last=performance.now();
+ tick=setInterval(()=>{const now=performance.now();if(S.paused){last=now;return}const dt=(now-last)/1000;last=now;
+  const e=byId[S.list[S.idx]],w=S.phase==='work'&&e;
+  if(S.hold>0){S.hold-=dt;if(S.hold<=0){S.hold=0;S.ten=false;beep(990,.2);if(S.holdT>=2)say(e.s?'Zweite Seite':'Weiter',150)}render();return}
+  S.left-=dt;
+  if(w&&!S.half&&S.left<=S.total/2){const sw=swOf(e);
+   if(sw){S.half=true;S.left=S.total/2;S.hold=S.holdT=sw;sideTone();say(e.s?'Seitenwechsel':'Für dich: Seitenwechsel',350);render();return}
+   if(/Hälfte die Richtung/.test(e.t)){S.half=true;say('Richtung wechseln',0)}else if(S.total>=40){S.half=true;say('Halbzeit',0)}}
+  const l=leftNow(e);
+  if(w&&!S.ten&&(e.s?S.total/2:S.total)>=30&&l<=10.1){S.ten=true;say('Noch zehn Sekunden',0)}
+  if(l>0&&l<=3.05&&Math.abs(l-Math.round(l))<.13)beep(520,.08);
   if(S.left<=0){clearInterval(tick);S.phase==='work'?finishEx():beginWork()}else render()},200)}
-function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase='work';S.pre=false;S.fb=null;S.half=false;S.ten=false;beep(990,.2);say(e.say||e.n+'. '+sayAmt(e)+(e.s&&e.k==='time'?'. Erste Seite':''));
- if(e.k==='time')startTimer(amount(e)*(e.s?2:1));else{clearInterval(tick)}render()}
+function beginWork(){const e=byId[S.list[S.idx]];if(!e){finish();return}S.phase='work';S.pre=false;S.fb=null;S.half=false;S.ten=false;beep(990,.2);say(e.say||e.n+'. '+sayAmt(e)+(e.s?'. Erste Seite':''));
+ startTimer(amount(e)*(e.s?2:1));render()}
 function finishEx(){if(S.idx<S.list.length-1)endTone();const id=S.list[S.idx];S.done.push(id);logDone(id);S.idx++;S.fb=S.list.indexOf(id,S.idx)<0?id:null;S.fbDone='';
  if(S.idx>=S.list.length){finish();return}
  S.phase='rest';S.ten=false;startTimer(REST());{const n=byId[S.list[S.idx]];say('Pause. Als Nächstes: '+(n?n.n:''),520)}render()}
@@ -2092,7 +2131,7 @@ function figOptions(e){const o=['<option value="">Keine Figur</option>'];
 function openForm(id,draft){formDraft=draft||null;
  editId=id||null;delArmed=false;const e=id?byId[id]:draft||null;$('fHint').hidden=!draft;
  $('fTitle').textContent=id?e.n+' bearbeiten':draft?'Neue Übung aus Bild':'Neue Übung';
- $('fN').value=e?e.n:'';$(((e?e.kategorie:prefs.mode)==='stretching')?'fKatS':'fKatM').checked=true;$('fK').value=e?e.k:'reps';$('fB').value=e?e.b:10;$('fS').checked=e?!!e.s:false;
+ $('fN').value=e?e.n:'';$(((e?e.kategorie:prefs.mode)==='stretching')?'fKatS':'fKatM').checked=true;$('fB').value=e?e.b:30;$('fS').checked=e?!!e.s:false;
  $('fF').value=e?e.f:'';$('fT').value=e?e.t:'';$('fV').value=e?e.v:'';$('fFig').innerHTML=figOptions(e);$('fFig').value=e&&e.fig?e.fig:'';
  $((e&&e.pos?e.pos:(prefs.pos==='boden'?'boden':'stehen'))==='boden'?'fPosB':'fPosS').checked=true;$('fWhy').value=e&&e.why?e.why:'';for(const k of SPK)$('fSp_'+k).checked=!!(e&&(e.fuer||[]).includes(k));
  const d=$('fDel');d.hidden=!id||(!e.own&&!over[id]);d.textContent=e&&e.own?'Übung löschen':'Auf Original zurücksetzen';
@@ -2126,7 +2165,7 @@ const buildPrompt=multi=>'Du bist ein erfahrener Personal Trainer. Auf '+(multi?
   '"erkannt": true oder false (false, wenn keine Übung zu erkennen ist),\n"n": kurzer Name der Übung (max. 40 Zeichen),\n'+
   '"kategorie": "mobi_stabi" oder "stretching". Regel: Arbeitet der Muskel in der Endposition aktiv (Kraft, Halten, kontrollierte Bewegung), dann "mobi_stabi". Hängt der Muskel passiv in der Dehnung und Schwerkraft, Boden, Wand oder Hände übernehmen die Arbeit, dann "stretching".\n'+
   '"pos": "stehen" wenn im Stehen ausgeführt, sonst "boden" (Sitzen, Liegen, Knien, Stütz),\n'+
-  '"k": "reps" für Wiederholungen oder "time" für Halten in Sekunden,\n"b": Zahl. Wiederholungen meist 8 bis 15, Halten bei Stabilität 20 bis 45, Dehnungen 30 bis 60. Steht im Bild eine Angabe, übernimm sie.\n'+
+  '"k": immer "time",\n"b": Dauer in Sekunden (je Seite, falls einseitig). Kraft und Stabilität meist 30 bis 45, Dehnungen 30 bis 60. Steht im Bild eine Zeit, übernimm sie. Stehen dort Wiederholungen, rechne mit etwa 3 Sekunden pro Wiederholung.\n'+
   '"s": true, wenn die Übung je Seite ausgeführt wird,\n'+
   '"f": was trainiert wird, kurz und kommagetrennt, möglichst mit diesen Begriffen: Rumpf, Rücken, Beine, Gesäß, Brust, Arme, Schultern, Hüfte, Wirbelsäule, Waden, Füße, Gleichgewicht, Nacken,\n'+
   '"t": Anleitung in 1 bis 2 Sätzen mit den wichtigsten Technikpunkten,\n"why": der Hintergedanke in einem Satz: wofür ist die Übung gut,\n"fuer": Liste, für wen die Übung als Ausgleich besonders sinnvoll ist, aus "lauf" (Läufer), "rad" (Radfahrer), "buero" (Büroarbeit), auch leer,\n'+
@@ -2144,7 +2183,7 @@ async function analyze(files){
  const v=await SAMPLE.json(buildPrompt(files.length>1),{images,modelTier:'complex'});
  if(!v||v.erkannt===false||!v.n)return null;
  const d=clean({...v,own:true});d.kategorie=KATS.includes(v.kategorie)?v.kategorie:prefs.mode;d.c=d.kategorie==='stretching'?'Dehnung':'Stabilität';
- d.k=d.k||'reps';d.b=d.b||(d.k==='time'?30:10);if(!d.pos)d.pos='boden';
+ d.k=d.k||'time';d.b=d.b||(d.k==='time'?30:10);if(!d.pos)d.pos='boden';toTime(d);
  d.photoBlob=await cropPerson(files[0],v.box);   // photo of the person as fallback picture
  d.fig=d.anim?'own':(d.photoBlob?'photo':d.fig||'');
  if(d.photoBlob&&!d.anim)d.img='pending';
@@ -2229,7 +2268,7 @@ $('exForm').onsubmit=async ev=>{ev.preventDefault();
  const kat=$('fKatS').checked?'stretching':'mobi_stabi';const prev=byId[id];
  const c=kat==='stretching'?'Dehnung':(prev&&prev.c!=='Dehnung'?prev.c:'Stabilität');
  const keep=prev||formDraft||{};
- const doc={id,own,n,c,kategorie:kat,adj:keep.adj||0,anim:keep.anim,img:keep.img,pos:$('fPosB').checked?'boden':'stehen',why:$('fWhy').value.trim(),fuer:SPK.filter(k=>$('fSp_'+k).checked),k:$('fK').value,b,s:$('fS').checked,f:$('fF').value.trim(),t:$('fT').value.trim(),v,fig:$('fFig').value};
+ const doc={id,own,n,c,kategorie:kat,adj:keep.adj||0,anim:keep.anim,img:keep.img,pos:$('fPosB').checked?'boden':'stehen',why:$('fWhy').value.trim(),fuer:SPK.filter(k=>$('fSp_'+k).checked),k:'time',b,s:$('fS').checked,f:$('fF').value.trim(),t:$('fT').value.trim(),v,fig:$('fFig').value};
  for(const k of ['anim','img'])if(!doc[k])delete doc[k];
  saveEx(id,doc);if(kat!==prefs.mode&&!(formDraft&&formDraft._rev!=null))setMode(kat);
  if(formDraft&&formDraft._rev!=null&&REV[formDraft._rev]){REV[formDraft._rev].state='saved';renderReview()}
